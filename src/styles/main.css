@@ -357,6 +357,16 @@
     color: var(--ink-secondary);
   }
 
+  .quiz-tip-strip {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding-block: 0.6rem;
+    padding-inline: 0.9rem;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+  }
+
   /* Quiz Progress Bar */
   .clarity-bar-card {
     background-color: var(--bg-surface);
@@ -816,6 +826,16 @@
     display: flex;
     flex-direction: column;
     gap: 0.95rem;
+  }
+
+  .focus-empty-card {
+    background-color: var(--accent-teal-soft);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding-block: 1.15rem;
+    padding-inline: 1.3rem;
+    font-size: 0.95rem;
+    color: var(--ink-primary);
   }
 
   .focus-card-header {

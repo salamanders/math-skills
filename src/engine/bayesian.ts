@@ -197,6 +197,11 @@ export function updateBeliefsForResponse(
   if (choice?.creditsPrimaryConcept) {
     // Student demonstrated the primary ACT setup and only slipped on an underlying/arithmetic step
     primary.p = applyLogOddsShift(primary.p, 0.55);
+    primary.evidence.push({
+      itemId: item.id,
+      kind: 'verified_solid',
+      note: 'Your setup was right on this one.',
+    });
     if (implicated && impId !== item.clusterId) {
       implicated.p = applyLogOddsShift(implicated.p, -1.65);
       implicated.stumbledFundamentalCount += 1;
@@ -321,10 +326,19 @@ export function rankClustersByROI(beliefs: BeliefMap): RankedCluster[] {
   });
 
   const sorted = rawList.sort((a, b) => b.roiScore - a.roiScore);
-  // Top 4 = the four highest-ROI clusters that are actually gaps (skip ones already likely solid)
+  // Top 4 = the four highest-ROI clusters with actual gap evidence (direct miss/rusty/unlearned,
+  // implicated basic-step slip, or meaningful drop below cold-start prior from shaky prerequisites).
+  // Untouched cold-start priors are excluded so a student who aces the quiz isn't assigned fake fixes.
   const top4Ids = new Set(
     sorted
-      .filter((r) => r.belief.p < GAP_THRESHOLD)
+      .filter((r) => {
+        if (r.belief.p >= GAP_THRESHOLD) return false;
+        const lastEv = r.belief.evidence[r.belief.evidence.length - 1];
+        if (lastEv?.kind === 'verified_solid') return false;
+        const hasNegativeEvidence = r.belief.evidence.some((e) => e.kind !== 'verified_solid');
+        const droppedBelowPrior = r.belief.p < COLD_START_PRIOR_BY_TIER[r.cluster.tier] - 0.05;
+        return hasNegativeEvidence || droppedBelowPrior;
+      })
       .slice(0, 4)
       .map((r) => r.cluster.id),
   );

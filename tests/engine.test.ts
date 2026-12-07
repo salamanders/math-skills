@@ -151,6 +151,75 @@ describe('Enhanced ACT Bayesian Prerequisite-Graph Engine', () => {
     expect(afterNonScreener.IES1.p).toBe(before.IES1.p);
   });
 
+  it('never re-asks a cluster in Stage 2 or Stage 3 after the student already marked it rusty or unlearned', () => {
+    for (const kind of ['rusty', 'unlearned'] as const) {
+      let beliefs = createInitialBeliefs();
+      const history: AnsweredRecord[] = [];
+      const markedClusters = new Set<string>();
+
+      while (true) {
+        const dec = selectNextQuestion(ALL_ITEMS, beliefs, history);
+        if (dec.done || !dec.nextItem) break;
+        const item = dec.nextItem;
+        if (dec.stage !== 'screener') {
+          expect(markedClusters.has(item.clusterId)).toBe(false);
+        }
+        markedClusters.add(item.clusterId);
+        beliefs = updateBeliefsForResponse(beliefs, item, kind, null);
+        history.push(createAnswerRecord(item, dec.stage, kind, null));
+      }
+      expect(history.length).toBeGreaterThanOrEqual(MIN_QUESTIONS);
+    }
+  });
+
+  it('serves fresh shuffled screeners on retake and stays deterministic per seed for Undo/Back', () => {
+    // Run 1 (default deterministic)
+    let beliefs1 = createInitialBeliefs();
+    const history1: AnsweredRecord[] = [];
+    for (let i = 0; i < 5; i++) {
+      const dec = selectNextQuestion(ALL_ITEMS, beliefs1, history1);
+      const item = dec.nextItem!;
+      beliefs1 = updateBeliefsForResponse(beliefs1, item, 'correct', item.correctIndex);
+      history1.push(createAnswerRecord(item, dec.stage, 'correct', item.correctIndex));
+    }
+    const run1Ids = new Set(history1.map((h) => h.itemId));
+
+    // Run 2 (seeded retake avoiding Run 1 IDs)
+    const retakeOpts = { avoidIds: run1Ids, seed: 4242 };
+    let beliefs2 = createInitialBeliefs();
+    const history2: AnsweredRecord[] = [];
+    for (let i = 0; i < 5; i++) {
+      const dec = selectNextQuestion(ALL_ITEMS, beliefs2, history2, retakeOpts);
+      expect(dec.nextItem).toBeTruthy();
+      expect(run1Ids.has(dec.nextItem!.id)).toBe(false);
+      // Same seed + history replays the exact same pick (Undo/Back stability)
+      const replay = selectNextQuestion(ALL_ITEMS, beliefs2, history2, retakeOpts);
+      expect(replay.nextItem?.id).toBe(dec.nextItem!.id);
+
+      beliefs2 = updateBeliefsForResponse(
+        beliefs2,
+        dec.nextItem!,
+        'correct',
+        dec.nextItem!.correctIndex,
+      );
+      history2.push(
+        createAnswerRecord(dec.nextItem!, dec.stage, 'correct', dec.nextItem!.correctIndex),
+      );
+    }
+
+    // Different seed changes the pillar ordering
+    const orderA = history2.map((h) => h.itemId);
+    const firstB = selectNextQuestion(ALL_ITEMS, createInitialBeliefs(), [], {
+      avoidIds: run1Ids,
+      seed: 99991,
+    }).nextItem!.id;
+    const firstC = selectNextQuestion(ALL_ITEMS, createInitialBeliefs(), [], {
+      avoidIds: run1Ids,
+      seed: 1337,
+    }).nextItem!.id;
+    expect(new Set([orderA[0], firstB, firstC]).size).toBeGreaterThan(1);
+  });
+
   it('validates that ITEM_BY_ID indexes every item uniquely', () => {
     expect(ITEM_BY_ID.size).toBe(ALL_ITEMS.length);
   });

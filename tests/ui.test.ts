@@ -48,9 +48,12 @@ describe('UI smoke (jsdom)', () => {
       if (history.length === 0) {
         expect(pctText).toBe('0%');
         expect(pct).toBe(0);
+        expect(el.querySelector('#quiz-ground-rules')?.textContent).toContain('scratch paper');
+        expect(el.querySelector('.quiz-subnote')?.textContent).toContain('no calculator');
       } else {
         expect(pct).toBeGreaterThan(prevPct);
         expect(pct).toBeLessThanOrEqual(95);
+        expect(el.querySelector('#quiz-ground-rules')).toBeNull();
       }
       prevPct = pct;
 
@@ -81,5 +84,31 @@ describe('UI smoke (jsdom)', () => {
     expect(el.querySelectorAll('.cluster-chip-btn')).toHaveLength(30);
     expect(el.querySelectorAll('.walkthrough-item')).toHaveLength(history.length);
     expect(el.textContent).not.toMatch(/undefined|NaN/);
+  });
+
+  it('renders an honest zero-gap report when every question is answered correctly', () => {
+    const el = document.createElement('div');
+    let beliefs = createInitialBeliefs();
+    const history: AnsweredRecord[] = [];
+    for (;;) {
+      const d = selectNextQuestion(ALL_ITEMS, beliefs, history);
+      if (d.done || !d.nextItem) break;
+      const item = d.nextItem;
+      beliefs = updateBeliefsForResponse(beliefs, item, 'correct', item.correctIndex);
+      history.push(createAnswerRecord(item, d.stage, 'correct', item.correctIndex));
+    }
+
+    renderReportView(el, {
+      history,
+      ranked: rankClustersByROI(beliefs),
+      itemById: ITEM_BY_ID,
+      isSharedView: false,
+      onRetake: () => {},
+      onCopyShareLink: async () => true,
+    });
+
+    expect(el.querySelectorAll('.focus-card')).toHaveLength(0);
+    expect(el.querySelector('.focus-empty-card')).not.toBeNull();
+    expect(el.querySelector('#main-heading')?.textContent).toBe('No clear gaps showed up!');
   });
 });

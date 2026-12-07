@@ -66,4 +66,28 @@ describe('Question bank rendering integrity', () => {
     }
     expect(bad).toEqual([]);
   });
+
+  it('contains no raw unrendered Markdown delimiters outside KaTeX math', () => {
+    const rawMd = /\*\*|\*(?=\S)|`/;
+    const stripMath = (s: string) =>
+      s.replace(/\\\$/g, '').replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, ' ');
+    const bad: string[] = [];
+    const check = (where: string, text: string) => {
+      if (rawMd.test(stripMath(text))) bad.push(where);
+    };
+    for (const c of CLUSTERS) {
+      check(`${c.id}.title`, c.title);
+      check(`${c.id}.summary`, c.summary);
+      c.checklist.forEach((b, i) => check(`${c.id}.check${i}`, b));
+    }
+    for (const it of ALL_ITEMS) {
+      check(`${it.id}.stem`, it.stem);
+      check(`${it.id}.solution`, it.solutionSteps);
+      it.choices.forEach((ch, i) => {
+        check(`${it.id}.choice${i}`, ch.text);
+        check(`${it.id}.note${i}`, ch.diagnosticNote);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
 });

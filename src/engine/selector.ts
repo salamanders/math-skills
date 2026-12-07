@@ -159,6 +159,33 @@ function targetTierFor(
 const tierFit = (tier: number, target: number, strength: number) =>
   1 / (1 + strength * Math.abs(tier - target));
 
+export interface SelectionOptions {
+  /** Item IDs from the previous run to softly deprioritize on retake. */
+  avoidIds?: ReadonlySet<string>;
+  /** Per-run seed enabling smart retake randomization while keeping Undo/Back deterministic. */
+  seed?: number;
+}
+
+/** Small deterministic PRNG (mulberry32) keyed by (seed, step) so Undo/Back replays identically. */
+function makeStepRng(seed: number, step: number): () => number {
+  let a = (seed ^ Math.imul(step + 1, 0x9e3779b1)) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffled<T>(list: ReadonlyArray<T>, rng: () => number): T[] {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 /**
  * Selects the next optimal question across the 3-stage diagnostic funnel:
  *   1. Stage 1 ('screener', Q1-Q5): 5 cross-domain broad layered screeners
@@ -169,11 +196,16 @@ export function selectNextQuestion(
   allItems: ReadonlyArray<DiagnosticItem>,
   beliefs: BeliefMap,
   history: ReadonlyArray<AnsweredRecord>,
+  options?: SelectionOptions,
 ): SelectionDecision {
   const answeredIds = new Set(history.map((h) => h.itemId));
   const itemById = new Map(allItems.map((it) => [it.id, it]));
   const clarityScore = computeClarityScore(beliefs, history);
   const count = history.length;
+  const avoidIds = options?.avoidIds;
+  const seed = options?.seed;
+  const rng = seed !== undefined ? makeStepRng(seed, count) : undefined;
+  const jitter = () => (rng ? 0.86 + 0.28 * rng() : 1);
 
   const confirmCount = history.filter((h) => h.stage === 'confirm' || h.phase === 2).length;
 
@@ -197,9 +229,14 @@ export function selectNextQuestion(
         .map((h) => itemById.get(h.itemId)?.screenerPillar)
         .filter((p): p is ScreenerPillar => Boolean(p)),
     );
-    const nextPillar = SCREENER_PILLAR_ORDER.find((p) => !answeredPillars.has(p));
+    // On retakes, shuffle the pillar order once per run (step 0) so Undo/Back stays consistent
+    const pillarOrder =
+      seed !== undefined ? shuffled(SCREENER_PILLAR_ORDER, makeStepRng(seed, 0)) : SCREENER_PILLAR_ORDER;
+    const nextPillar = pillarOrder.find((p) => !answeredPillars.has(p));
     if (nextPillar) {
-      const pillarPool = available.filter((it) => it.screenerPillar === nextPillar);
+      const rawPool = available.filter((it) => it.screenerPillar === nextPillar);
+      const freshPool = avoidIds ? rawPool.filter((it) => !avoidIds.has(it.id)) : [];
+      const pillarPool = freshPool.length > 0 ? freshPool : rawPool;
       if (pillarPool.length > 0) {
         // Coverage-greedy: prioritize trapping all four Grade 4-5 foundations first, then
         // lower primary tier (so Q4 doesn't default to a Tier-3 item), then total new skill coverage.
@@ -224,6 +261,7 @@ export function selectNextQuestion(
             return it ? [...fndTraps(it)] : [];
           }),
         );
+        const orderedPool = rng ? shuffled(pillarPool, rng) : pillarPool;
         const scoreScreener = (it: DiagnosticItem): [number, number, number] => [
           [...fndTraps(it)].filter((id) => !coveredFndTraps.has(id)).length,
           -(CLUSTER_BY_ID.get(it.clusterId)?.tier ?? 4),
@@ -234,7 +272,7 @@ export function selectNextQuestion(
           const sa = scoreScreener(a);
           return sb[0] !== sa[0] ? sb[0] > sa[0] : sb[1] !== sa[1] ? sb[1] > sa[1] : sb[2] > sa[2];
         };
-        const best = pillarPool.reduce((a, b) => (isBetter(b, a) ? b : a));
+        const best = orderedPool.reduce((a, b) => (isBetter(b, a) ? b : a));
         return { done: false, nextItem: best, stage: 'screener', clarityScore };
       }
     }
@@ -256,7 +294,12 @@ export function selectNextQuestion(
   if (!shouldConfirm) {
     // STAGE 2: Fast Reactive Isolation Probes (Phase 1 items)
     const phase1Pool = available.filter((it) => it.phase === 1 && !it.screenerPillar);
-    const candidates = phase1Pool.length > 0 ? phase1Pool : available.filter((it) => it.phase === 1);
+    const baseCandidates = phase1Pool.length > 0 ? phase1Pool : available.filter((it) => it.phase === 1);
+    const unskippedCandidates = baseCandidates.filter((it) => {
+      const cb = beliefs[it.clusterId];
+      return cb && !cb.unlearned && !cb.rusty;
+    });
+    const candidates = unskippedCandidates.length > 0 ? unskippedCandidates : baseCandidates;
 
     const domainCounts = new Map<string, number>();
     for (const h of history) {
@@ -286,6 +329,9 @@ export function selectNextQuestion(
       // Encourage domain breadth across untried branches
       const domSeen = domainCounts.get(rEntry.cluster.domain) ?? 0;
       score *= 1 + 0.18 / (1 + domSeen);
+      // On retakes, softly deprioritize items from the previous run and add gentle jitter
+      if (avoidIds?.has(item.id)) score *= 0.55;
+      score *= jitter();
 
       if (score > bestScore) {
         bestScore = score;
@@ -303,37 +349,47 @@ export function selectNextQuestion(
 
   // STAGE 3: Realistic Enhanced-ACT Confirmation (Phase 2 items targeting top ROI contenders)
   const phase2Pool = available.filter((it) => it.phase === 2);
-  const topContenders = ranked.slice(0, 7);
 
-  let bestConfirm: DiagnosticItem | null = null;
-  let bestConfirmScore = -Infinity;
+  const pickBestConfirm = (contenders: typeof ranked): DiagnosticItem | null => {
+    let best: DiagnosticItem | null = null;
+    let bestScore = -Infinity;
 
-  for (const item of phase2Pool) {
-    const rankIdx = topContenders.findIndex((r) => r.cluster.id === item.clusterId);
-    if (rankIdx === -1) continue;
-    const contender = topContenders[rankIdx];
-    const { p } = contender.belief;
-    // Don't re-confirm a cluster whose Phase-2 result is already decisive (avoids serving a
-    // struggling student a second, demoralizing fractions problem they have already missed)
-    if (contender.belief.phase2Tested && (p < 0.25 || p > 0.85)) continue;
-    const uncertainty = p * (1 - p) * 4; // 0..1
-    const unconfirmedBonus = contender.belief.phase2Tested ? 0.25 : 1.0;
-    const rankWeight = 1.6 - rankIdx * 0.16;
-    const score =
-      contender.roiScore *
-      rankWeight *
-      (0.45 + 0.55 * uncertainty) *
-      unconfirmedBonus *
-      tierFit(contender.cluster.tier, targetTier, 0.35);
-    if (score > bestConfirmScore) {
-      bestConfirmScore = score;
-      bestConfirm = item;
+    for (const item of phase2Pool) {
+      const rankIdx = contenders.findIndex((r) => r.cluster.id === item.clusterId);
+      if (rankIdx === -1) continue;
+      const contender = contenders[rankIdx];
+      const { p, rusty, unlearned, phase2Tested } = contender.belief;
+      // Don't re-ask a topic the student already tapped "Familiar, just rusty" or "Never learned" on,
+      // or a cluster whose Phase-2 result is already decisive.
+      if (unlearned || rusty) continue;
+      if (phase2Tested && (p < 0.25 || p > 0.85)) continue;
+      const uncertainty = p * (1 - p) * 4; // 0..1
+      const unconfirmedBonus = phase2Tested ? 0.25 : 1.0;
+      const rankWeight = Math.max(0.5, 1.6 - rankIdx * 0.16);
+      const freshness = avoidIds?.has(item.id) ? 0.55 : 1.0;
+      const score =
+        contender.roiScore *
+        rankWeight *
+        (0.45 + 0.55 * uncertainty) *
+        unconfirmedBonus *
+        tierFit(contender.cluster.tier, targetTier, 0.35) *
+        freshness *
+        jitter();
+      if (score > bestScore) {
+        bestScore = score;
+        best = item;
+      }
     }
-  }
+    return best;
+  };
+
+  let bestConfirm = pickBestConfirm(ranked.slice(0, 7)) ?? pickBestConfirm(ranked);
 
   if (!bestConfirm) {
-    const fallbackPool = phase2Pool.length > 0 ? phase2Pool : available;
-    bestConfirm = fallbackPool[0];
+    const rawFallback = phase2Pool.length > 0 ? phase2Pool : available;
+    const freshFallback = avoidIds ? rawFallback.filter((it) => !avoidIds.has(it.id)) : [];
+    const fallbackPool = freshFallback.length > 0 ? freshFallback : rawFallback;
+    bestConfirm = rng ? fallbackPool[Math.floor(rng() * fallbackPool.length)] : fallbackPool[0];
   }
 
   return {

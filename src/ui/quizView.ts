@@ -38,12 +38,19 @@ export function renderQuizView(container: HTMLElement, props: QuizViewProps): vo
     )
     .join('');
 
+  const firstQuestionTipHtml =
+    questionNumber === 1
+      ? `<p class="quiz-tip-strip" id="quiz-ground-rules"><strong>Quick tip:</strong> Grab scratch paper, skip the calculator — and tap <em>Just rusty</em> or <em>Never learned</em> anytime instead of guessing.</p>`
+      : '';
+
   container.innerHTML = `
     <div class="quiz-shell">
       <div class="quiz-intro-strip">
         <h1 id="main-heading" class="quiz-heading" tabindex="-1">Find your top 4 ACT math fixes</h1>
-        <p class="quiz-subnote">${MIN_QUESTIONS}–${MAX_QUESTIONS} questions · ~10–15 min · no grades, no timer</p>
+        <p class="quiz-subnote">${MIN_QUESTIONS}–${MAX_QUESTIONS} questions · ~10–15 min · no grades, no timer, no calculator</p>
       </div>
+
+      ${firstQuestionTipHtml}
 
       <div class="clarity-bar-card" role="status" aria-label="Quiz progress">
         <div class="clarity-meta-row">

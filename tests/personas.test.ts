@@ -160,6 +160,28 @@ describe('Persona simulations', () => {
     }
   });
 
+  it('assigns zero fake Top-4 fixes when a student aces every question (15/15)', () => {
+    const { history, top } = simulate(correct);
+    expect(history.length).toBe(MAX_QUESTIONS);
+    expect(top).toHaveLength(0);
+  });
+
+  it('never re-tests a skill the student already marked rusty or unlearned in Stage 2/3', () => {
+    for (const persona of [rustyAdult, overwhelmed]) {
+      const { asked, history } = simulate(persona);
+      const escaped = new Set<string>();
+      asked.forEach(({ item, stage }, idx) => {
+        if (stage !== 'screener') {
+          expect(escaped.has(item.clusterId)).toBe(false);
+        }
+        const kind = history[idx].responseKind;
+        if (kind === 'rusty' || kind === 'unlearned') {
+          escaped.add(item.clusterId);
+        }
+      });
+    }
+  });
+
   it('stays consistent under 10% careless slips / lucky guesses (30 seeded runs)', () => {
     const runs = 30;
     const rand = seeded(2026);

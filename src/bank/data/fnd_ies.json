@@ -91,7 +91,7 @@
     "id": "FND1-P2-1",
     "clusterId": "FND1",
     "phase": 2,
-    "stem": "A machinist starts with a titanium rod $\\frac{7}{3}$ meters long. After cutting off a $\\frac{1}{2}$-meter test coupon, the machinist slices the remaining rod into equal alignment pins, each $\\frac{1}{12}$ meter long. With no waste from the cuts, how many alignment pins are produced?",
+    "stem": "You start with a ribbon $\\frac{7}{3}$ meters long. After cutting off $\\frac{1}{2}$ meter for a gift, you cut the remaining ribbon into equal keychain straps, each $\\frac{1}{12}$ meter long. With no scraps left over, how many keychain straps can you make?",
     "choices": [
       {
         "label": "A",
@@ -109,7 +109,7 @@
         "label": "C",
         "text": "$22$",
         "misconceptionTag": null,
-        "diagnosticNote": "Correct: $\\frac{7}{3} - \\frac{1}{2} = \\frac{14}{6} - \\frac{3}{6} = \\frac{11}{6}$ meters remain, and $\\frac{11}{6} \\div \\frac{1}{12} = \\frac{11}{6} \\times 12 = 22$ pins."
+        "diagnosticNote": "Correct: $\\frac{7}{3} - \\frac{1}{2} = \\frac{14}{6} - \\frac{3}{6} = \\frac{11}{6}$ meters remain, and $\\frac{11}{6} \\div \\frac{1}{12} = \\frac{11}{6} \\times 12 = 22$ straps."
       },
       {
         "label": "D",
@@ -119,7 +119,7 @@
       }
     ],
     "correctIndex": 2,
-    "solutionSteps": "First subtract the coupon using a common denominator of $6$: $\\frac{7}{3} - \\frac{1}{2} = \\frac{14}{6} - \\frac{3}{6} = \\frac{11}{6}$ meters. Next divide by the pin length $\\frac{1}{12}$ meter by multiplying by the reciprocal: $\\frac{11}{6} \\times \\frac{12}{1} = 11 \\times 2 = 22$ pins.",
+    "solutionSteps": "First subtract the gift piece using a common denominator of $6$: $\\frac{7}{3} - \\frac{1}{2} = \\frac{14}{6} - \\frac{3}{6} = \\frac{11}{6}$ meters. Next divide by the strap length $\\frac{1}{12}$ meter by multiplying by the reciprocal: $\\frac{11}{6} \\times \\frac{12}{1} = 11 \\times 2 = 22$ straps.",
     "verification": {
       "mode": "expr",
       "target": "22",
@@ -135,7 +135,7 @@
     "id": "FND1-P2-2",
     "clusterId": "FND1",
     "phase": 2,
-    "stem": "During an endurance test, a survey drone spends $\\frac{1}{3}$ of its total flight time $t$, in minutes, ascending and $\\frac{1}{4}$ of its total flight time hovering. The combined time spent ascending and hovering is $14$ minutes, modeled by $\\frac{t}{3} + \\frac{t}{4} = 14$. What is the total flight time $t$, in minutes?",
+    "stem": "A camera drone spends $\\frac{1}{3}$ of its total flight time $t$, in minutes, climbing and $\\frac{1}{4}$ of its total flight time hovering. The combined time spent climbing and hovering is $14$ minutes, modeled by $\\frac{t}{3} + \\frac{t}{4} = 14$. What is the total flight time $t$, in minutes?",
     "choices": [
       {
         "label": "A",
@@ -267,7 +267,7 @@
     "id": "FND2-P2-1",
     "clusterId": "FND2",
     "phase": 2,
-    "stem": "Optical inspection sensors at a semiconductor fab flag $0.4\\%$ of all silicon wafers tested for surface micro-defects. In a production batch of $15{,}000$ wafers, how many wafers are flagged?",
+    "stem": "A sneaker factory finds small flaws in $0.4\\%$ of the shoes it inspects. Out of $15{,}000$ pairs inspected in a week, how many pairs are flagged?",
     "choices": [
       {
         "label": "A",
@@ -279,7 +279,7 @@
         "label": "B",
         "text": "$60$",
         "misconceptionTag": null,
-        "diagnosticNote": "Correct: $0.4\\% = \\frac{0.4}{100} = 0.004$, and $0.004 \\times 15{,}000 = 60$ wafers."
+        "diagnosticNote": "Correct: $0.4\\% = \\frac{0.4}{100} = 0.004$, and $0.004 \\times 15{,}000 = 60$ pairs."
       },
       {
         "label": "C",
@@ -295,7 +295,7 @@
       }
     ],
     "correctIndex": 1,
-    "solutionSteps": "Convert $0.4\\%$ to a decimal by dividing by $100$ (shifting two decimal places left): $0.4\\% = 0.004$. Multiply by the batch size: $0.004 \\times 15{,}000 = 4 \\times 15 = 60$.",
+    "solutionSteps": "Convert $0.4\\%$ to a decimal by dividing by $100$ (shifting two decimal places left): $0.4\\% = 0.004$. Multiply by the total inspected: $0.004 \\times 15{,}000 = 4 \\times 15 = 60$.",
     "verification": {
       "mode": "expr",
       "target": "60",
@@ -311,7 +311,7 @@
     "id": "FND2-P2-2",
     "clusterId": "FND2",
     "phase": 2,
-    "stem": "A square photovoltaic test module has a side length of $0.3$ meter. Its surface is partitioned into identical rectangular micro-cells, each with an area of $0.003$ square meter. How many micro-cells cover the test module?",
+    "stem": "A square solar panel has a side length of $0.3$ meter. Its surface is covered by identical small cells, each with an area of $0.003$ square meter. How many cells cover the panel?",
     "choices": [
       {
         "label": "A",
@@ -323,7 +323,7 @@
         "label": "B",
         "text": "$30$",
         "misconceptionTag": null,
-        "diagnosticNote": "Correct: the module area is $(0.3)^2 = 0.09\\text{ m}^2$, and $\\frac{0.09}{0.003} = \\frac{90}{3} = 30$ micro-cells."
+        "diagnosticNote": "Correct: the panel area is $(0.3)^2 = 0.09\\text{ m}^2$, and $\\frac{0.09}{0.003} = \\frac{90}{3} = 30$ cells."
       },
       {
         "label": "C",
@@ -339,7 +339,7 @@
       }
     ],
     "correctIndex": 1,
-    "solutionSteps": "Find the area of the square module: $(0.3)^2 = 0.3 \\times 0.3 = 0.09$ square meter. Divide by the area of one micro-cell by multiplying top and bottom by $1{,}000$: $\\frac{0.09}{0.003} = \\frac{90}{3} = 30$.",
+    "solutionSteps": "Find the area of the square panel: $(0.3)^2 = 0.3 \\times 0.3 = 0.09$ square meter. Divide by the area of one cell by multiplying top and bottom by $1{,}000$: $\\frac{0.09}{0.003} = \\frac{90}{3} = 30$.",
     "verification": {
       "mode": "expr",
       "target": "30",
@@ -355,7 +355,7 @@
     "id": "FND3-P1-1",
     "clusterId": "FND3",
     "phase": 1,
-    "stem": "An architectural CAD drawing scales a $4$-centimeter corridor width up to $6$ centimeters on a presentation board. Applying the same proportional scale factor, a $10$-centimeter room length scales up to how many centimeters?",
+    "stem": "You enlarge a photo so that a $4$-centimeter width becomes $6$ centimeters. Using the same scale factor, a $10$-centimeter length in the photo enlarges to how many centimeters?",
     "choices": [
       {
         "label": "A",
@@ -443,13 +443,13 @@
     "id": "FND3-P2-1",
     "clusterId": "FND3",
     "phase": 2,
-    "stem": "At an automated environmental monitoring station, Sensor A transmits barometric readings every $12$ minutes and Sensor B transmits air-quality readings every $18$ minutes. Both sensors transmit simultaneously at $8{:}00\\text{ a.m.}$ How many minutes after $8{:}00\\text{ a.m.}$ will the two sensors next transmit simultaneously?",
+    "stem": "Bus A stops at the school every $12$ minutes, and Bus B stops there every $18$ minutes. Both buses arrive together at $8{:}00\\text{ a.m.}$ How many minutes after $8{:}00\\text{ a.m.}$ will both buses next arrive together?",
     "choices": [
       {
         "label": "A",
         "text": "$6$",
         "misconceptionTag": "used_gcf_instead_of_lcm",
-        "diagnosticNote": "You found the greatest common factor $\\text{GCF}(12, 18) = 6$ instead of the least common multiple. Neither sensor transmits at $6$ minutes."
+        "diagnosticNote": "You found the greatest common factor $\\text{GCF}(12, 18) = 6$ instead of the least common multiple. Neither bus arrives at $6$ minutes."
       },
       {
         "label": "B",
@@ -467,11 +467,11 @@
         "label": "D",
         "text": "$216$",
         "misconceptionTag": "multiplied_cycles_without_dividing_by_gcf",
-        "diagnosticNote": "You multiplied $12 \\times 18 = 216$, which is a common multiple, not the *next* (least) simultaneous transmission at $36$ minutes."
+        "diagnosticNote": "You multiplied $12 \\times 18 = 216$, which is a common multiple, not the next (least) time both buses arrive together at $36$ minutes."
       }
     ],
     "correctIndex": 2,
-    "solutionSteps": "Repeating schedules realign at the least common multiple of their periods. Factor $12 = 2^2 \\cdot 3$ and $18 = 2 \\cdot 3^2$; taking the highest power of each prime gives $\\text{LCM}(12, 18) = 2^2 \\cdot 3^2 = 4 \\cdot 9 = 36$ minutes.",
+    "solutionSteps": "Repeating schedules realign at the least common multiple of their intervals. Factor $12 = 2^2 \\cdot 3$ and $18 = 2 \\cdot 3^2$; taking the highest power of each prime gives $\\text{LCM}(12, 18) = 2^2 \\cdot 3^2 = 4 \\cdot 9 = 36$ minutes.",
     "verification": {
       "mode": "expr",
       "target": "36",
@@ -531,7 +531,7 @@
     "id": "FND4-P1-1",
     "clusterId": "FND4",
     "phase": 1,
-    "stem": "Aluminum framing is installed along the entire outer boundary of a rectangular solar array panel measuring $8$ meters long by $3$ meters wide. How many meters of aluminum framing are required?",
+    "stem": "You are putting fencing around the entire outer edge of a rectangular garden that is $8$ meters long and $3$ meters wide. How many meters of fencing are needed?",
     "choices": [
       {
         "label": "A",
@@ -543,7 +543,7 @@
         "label": "B",
         "text": "$22$",
         "misconceptionTag": null,
-        "diagnosticNote": "Correct: framing the outer boundary requires the 1D perimeter $2(8 + 3) = 22$ meters."
+        "diagnosticNote": "Correct: fencing the outer boundary requires the 1D perimeter $2(8 + 3) = 22$ meters."
       },
       {
         "label": "C",
@@ -559,7 +559,7 @@
       }
     ],
     "correctIndex": 1,
-    "solutionSteps": "Framing along the outer boundary corresponds to the 1D perimeter of the rectangle: $P = 2(\\text{length} + \\text{width}) = 2(8 + 3) = 2(11) = 22$ meters.",
+    "solutionSteps": "Fencing along the outer edge corresponds to the 1D perimeter of the rectangle: $P = 2(\\text{length} + \\text{width}) = 2(8 + 3) = 2(11) = 22$ meters.",
     "verification": {
       "mode": "expr",
       "target": "22",
@@ -575,7 +575,7 @@
     "id": "FND4-P1-2",
     "clusterId": "FND4",
     "phase": 1,
-    "stem": "A laboratory centrifuge runs continuously for $2$ hours and $24$ minutes. Expressed as a decimal, for how many hours does the centrifuge run?",
+    "stem": "A movie lasts $2$ hours and $24$ minutes. Written as a decimal, how many hours long is the movie?",
     "choices": [
       {
         "label": "A",
@@ -621,7 +621,7 @@
     "id": "FND4-P2-1",
     "clusterId": "FND4",
     "phase": 2,
-    "stem": "Acoustic damping panels cover an entire rectangular recording-studio wall measuring $12$ feet wide by $9$ feet high. If the panels cost $20$ dollars per square yard, what is the total cost, in dollars, to cover the wall? (Note: $1\\text{ yard} = 3\\text{ feet}$.)",
+    "stem": "Carpet covers an entire rectangular bedroom floor measuring $12$ feet wide by $9$ feet long. If the carpet costs $20$ dollars per square yard, what is the total cost, in dollars, to cover the floor? (Note: $1\\text{ yard} = 3\\text{ feet}$.)",
     "choices": [
       {
         "label": "A",
@@ -649,7 +649,7 @@
       }
     ],
     "correctIndex": 0,
-    "solutionSteps": "Convert the linear dimensions to yards first (or divide square feet by $3^2 = 9$): $12\\text{ ft} = 4\\text{ yd}$ and $9\\text{ ft} = 3\\text{ yd}$. The wall area is $4 \\times 3 = 12$ square yards, so the cost is $12 \\times 20 = 240$ dollars.",
+    "solutionSteps": "Convert the linear dimensions to yards first (or divide square feet by $3^2 = 9$): $12\\text{ ft} = 4\\text{ yd}$ and $9\\text{ ft} = 3\\text{ yd}$. The floor area is $4 \\times 3 = 12$ square yards, so the cost is $12 \\times 20 = 240$ dollars.",
     "verification": {
       "mode": "expr",
       "target": "240",
@@ -665,7 +665,7 @@
     "id": "FND4-P2-2",
     "clusterId": "FND4",
     "phase": 2,
-    "stem": "A civil engineer encloses a rectangular stormwater retention basin using $56$ meters of safety fencing along its perimeter. If the length of the basin is $18$ meters, what is the area, in square meters, of the basin?",
+    "stem": "A dog park uses $56$ meters of fencing to enclose a rectangular play area around its perimeter. If the length of the play area is $18$ meters, what is its area, in square meters?",
     "choices": [
       {
         "label": "A",
@@ -842,7 +842,7 @@
     "clusterId": "IES1",
     "secondaryClusterId": "FND1",
     "phase": 2,
-    "stem": "In a calibration model for a cryogenic probe, the voltage offset $V$, in millivolts, at temperature $T$ (in $^\\circ\\text{C}$) is given by $V = 6 - \\frac{3}{4}(T - 4)$. What is the voltage offset $V$ when $T = -12$?",
+    "stem": "A greenhouse heater's power setting $V$ depends on the outdoor temperature $T$ (in $^\\circ\\text{C}$) according to $V = 6 - \\frac{3}{4}(T - 4)$. What is $V$ when $T = -12$?",
     "choices": [
       {
         "label": "A",
@@ -988,7 +988,7 @@
     "id": "IES2-P2-1",
     "clusterId": "IES2",
     "phase": 2,
-    "stem": "An audio equipment retailer marks up a $500$-dollar studio microphone by $20\\%$ in the first quarter, and then discounts that marked-up price by $20\\%$ during a second-quarter promotion. What is the promotional price, in dollars, of the microphone?",
+    "stem": "An online store raises the price of a $500$-dollar microphone by $20\\%$, and later discounts that new price by $20\\%$ during a sale. What is the sale price, in dollars?",
     "choices": [
       {
         "label": "A",
@@ -1012,7 +1012,7 @@
         "label": "D",
         "text": "$600$",
         "misconceptionTag": "stopped_after_first_percent_markup",
-        "diagnosticNote": "You computed the first-quarter marked-up price $500 \\times 1.20 = 600$ dollars, omitting the subsequent $20\\%$ discount."
+        "diagnosticNote": "You computed the marked-up price $500 \\times 1.20 = 600$ dollars, omitting the subsequent $20\\%$ discount."
       }
     ],
     "correctIndex": 0,
@@ -1032,7 +1032,7 @@
     "id": "IES2-P2-2",
     "clusterId": "IES2",
     "phase": 2,
-    "stem": "A structural marine adhesive mixes base resin and hardener by volume in a part-to-part ratio of $3 : 5$. How many milliliters of hardener are needed to prepare $240$ milliliters of mixed adhesive?",
+    "stem": "A fruit smoothie mixes mango juice and yogurt by volume in a part-to-part ratio of $3 : 5$. How many milliliters of yogurt are needed to make $240$ milliliters of smoothie?",
     "choices": [
       {
         "label": "A",
@@ -1044,7 +1044,7 @@
         "label": "B",
         "text": "$90$",
         "misconceptionTag": "solved_for_complementary_ratio_component",
-        "diagnosticNote": "You converted to $8$ total parts properly, but solved for the $3$-part base resin ($\\frac{3}{8} \\times 240 = 90$) instead of the $5$-part hardener ($150$)."
+        "diagnosticNote": "You converted to $8$ total parts properly, but solved for the $3$-part mango juice ($\\frac{3}{8} \\times 240 = 90$) instead of the $5$-part yogurt ($150$)."
       },
       {
         "label": "C",
@@ -1056,11 +1056,11 @@
         "label": "D",
         "text": "$150$",
         "misconceptionTag": null,
-        "diagnosticNote": "Correct: a $3 : 5$ ratio has $3 + 5 = 8$ total parts, so hardener makes up $\\frac{5}{8}$ of the mixture: $\\frac{5}{8} \\times 240 = 150$ milliliters."
+        "diagnosticNote": "Correct: a $3 : 5$ ratio has $3 + 5 = 8$ total parts, so yogurt makes up $\\frac{5}{8}$ of the smoothie: $\\frac{5}{8} \\times 240 = 150$ milliliters."
       }
     ],
     "correctIndex": 3,
-    "solutionSteps": "Add the parts in the $3 : 5$ ratio to get $3 + 5 = 8$ total parts. Hardener accounts for $\\frac{5}{8}$ of the total volume, so $\\frac{5}{8} \\times 240 = 5 \\times 30 = 150$ milliliters.",
+    "solutionSteps": "Add the parts in the $3 : 5$ ratio to get $3 + 5 = 8$ total parts. Yogurt accounts for $\\frac{5}{8}$ of the total volume, so $\\frac{5}{8} \\times 240 = 5 \\times 30 = 150$ milliliters.",
     "verification": {
       "mode": "expr",
       "target": "150",

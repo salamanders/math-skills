@@ -52,8 +52,8 @@ Estimates assume a typical 16-year-old reading math at ~120–150 words per minu
 4. **Layered screener escape attribution.** Tapping "rusty" or "never learned" on a layered screener (`screenerPillar` + `secondaryClusterId`) splits part of the downward log-odds shift onto `secondaryClusterId` without flagging it rusty/unlearned, and the quiz divider avoids steering students away from attempting problems when they remember how to start.
 5. **Readiness follows the whole prerequisite chain.** Readiness averages direct prerequisites and propagates inherited readiness down the chain so Ratios/Foundations aren't outranked by Tier-4 topics for struggling students.
 6. **Difficulty matching & demoting just-solved skills.** Stage-2 probes and Stage-3 confirmations aim at a target tier estimated from prior answers, and a skill whose latest direct evidence is `verified_solid` is demoted `×0.35`.
-7. **Top 4 only includes real gaps.** Recommendations filter to `p < 0.75` and Stage 3 skips re-confirming clusters whose Phase-2 belief is already decisive.
-8. **Simplified new-quiz reset & key-repeat guard.** Removed `localStorage` seen-question retake tracking and `preferUnseen` filtering ("Start new quiz" clears active quiz state and starts fresh); added an `e.repeat` guard on quiz keyboard shortcuts.
+7. **Top 4 only includes real gaps & skips rusty/unlearned repeats.** Recommendations require real gap evidence (`p < 0.75`, not just solved, and either direct/implicated negative evidence or a prerequisite-driven drop below prior) so a 15/15 run shows an honest zero-gap summary instead of 4 untested topics; Stage 2/3 skip clusters already marked "rusty" or "never learned", and Stage 3 skips clusters whose Phase-2 belief is already decisive.
+8. **Smart retake randomization & key-repeat guard.** Removed `localStorage` seen-question persistence, keeping lightweight in-memory `avoidIds` + a per-run PRNG seed on **"Retake with new questions"** so retakes shuffle screener pillars, serve fresh screeners, and gently rotate near-tied variants while staying deterministic for `← Back` undo; added an `e.repeat` guard on quiz keyboard shortcuts.
 
 ---
 
@@ -63,7 +63,7 @@ Estimates assume a typical 16-year-old reading math at ~120–150 words per minu
 
 | Synthetic pattern | Example Top 4 shown | Copy & UX notes |
 |---|---|---|
-| Swiss-cheese (`FND1`, `FND2`, `FND4` traps) | Fractions · Decimals/place value · Units/time · Function notation. Badge: "Basic skill slip" | Evidence explains *"Your setup was right, but this basic step tripped you up: …"* with a 3-bullet practice list. |
+| Swiss-cheese (`FND1`, `FND2`, `FND4` traps) | Fractions · Decimals/place value · Units/time · Linear/polynomial gaps. Badge: "Basic skill slip" | Evidence explains *"Your setup was right, but this basic step tripped you up: …"* with a 3-bullet practice list. |
 | Rusty adult (Tier 2–3 Alg/Geo/Fn marked rusty) | Angles/triangles · Function notation · Area/similarity · Quadratics. Badge: "Quick win · just rusty" | Clearly frames recommendations as quick brush-ups rather than new material. |
 | 31+ contender (misses Tier 3–4 ACT items) | Exponential growth · Circles · Domain/range · Matrices/complex numbers | Surfaces upper-level topics, though untested side branches (logs/trig) can only appear via priors/inference. |
 | Overwhelmed (blank past Grade 6) | Fractions · Decimals · Factors/multiples · Negative numbers | Encouraging framing without surfacing Tier-4 topics ahead of arithmetic basics. |
@@ -75,10 +75,10 @@ Estimates assume a typical 16-year-old reading math at ~120–150 words per minu
 ### Copy & code simplifications shipped
 
 - Progress bar: `"Results clarity: 8%"` → **`"Percent Complete: 0%"`** (monotonic with answered questions; internal clarity score kept only for early stopping).
-- Timing copy: updated to **`"~10–15 min"`** in `quizView.ts`, `index.html`, and `README.md`.
-- Stages & escape hints: plain-English labels (**"Quick mix / Zooming in / Real ACT-style"**, **"I've seen this, just forgot how"**, **"Haven't learned this yet — totally fine"**).
-- Report copy: softened unverified accuracy claims (`"Based on your answers, these look like the 4 highest-value math skills to review first."`) and replaced `"Retake with new questions"` with **`"Start new quiz"`**.
-- Skill map & walkthroughs: plain titles instead of internal codes, **"Builds on / Leads to"**, **"~63% sure you know it"**, and **"What went wrong:"** callouts.
+- Timing & ground rules: updated to **`"~10–15 min · no grades, no timer, no calculator"`** with a Question 1 scratch-paper / no-calculator tip strip, and de-jargoned the remaining `fnd_ies.json` word problems into everyday teen scenarios.
+- Stages & escape hints: plain-English labels (**"Quick mix / Zooming in / Real ACT-style"**, **"Don't remember how to start? Skip guessing — tap one of these"**).
+- Report copy: softened unverified accuracy claims (`"Based on your answers, these look like the 4 highest-value math skills to review first."`), added honest `0`-gap and `1–3`-gap headings/empty-state card, and wired **"Retake with new questions"** to smart in-memory randomization.
+- Skill map & walkthroughs: plain titles instead of internal codes, **"Builds on / Leads to"**, **"~63% sure you know it"**, and **"What went wrong:"** callouts (plus fixed two raw Markdown `*` strings).
 
 ---
 

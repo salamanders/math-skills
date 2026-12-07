@@ -16,6 +16,8 @@ type ThemePref = 'auto' | 'light' | 'dark';
 
 interface AppState {
   history: AnsweredRecord[];
+  lastRunIds: Set<string>;
+  runSeed: number | null;
   isSharedView: boolean;
   currentItem: DiagnosticItem | null;
   currentStage: QuizStage;
@@ -92,6 +94,8 @@ function bootstrap(): void {
 
   const state: AppState = {
     history: sharedHistory ?? loadActiveHistory(),
+    lastRunIds: new Set(),
+    runSeed: null,
     isSharedView: Boolean(sharedHistory),
     currentItem: null,
     currentStage: 'screener',
@@ -157,11 +161,18 @@ function bootstrap(): void {
         return;
       }
       state.confirmingRestart = false;
-      startFreshRun();
+      startFreshRun(false);
     });
   };
 
-  const startFreshRun = () => {
+  const startFreshRun = (randomizeFromPrevious: boolean) => {
+    if (randomizeFromPrevious && state.history.length > 0 && !state.isSharedView) {
+      state.lastRunIds = new Set(state.history.map((r) => r.itemId));
+      state.runSeed = Math.floor(Math.random() * 2147483647) || 1;
+    } else {
+      state.lastRunIds = new Set();
+      state.runSeed = null;
+    }
     state.history = [];
     state.isSharedView = false;
     saveActiveHistory([]);
@@ -206,22 +217,31 @@ function bootstrap(): void {
 
   const renderApp = () => {
     const beliefs = replayHistory(state.history, ITEM_BY_ID);
+    const selectionOpts =
+      state.runSeed !== null
+        ? { avoidIds: state.lastRunIds, seed: state.runSeed }
+        : undefined;
     const decision = state.isSharedView
       ? null
-      : selectNextQuestion(ALL_ITEMS, beliefs, state.history);
+      : selectNextQuestion(ALL_ITEMS, beliefs, state.history, selectionOpts);
 
     if (!decision || decision.done || !decision.nextItem) {
       state.currentItem = null;
+      const ranked = rankClustersByROI(beliefs);
+      const gapCount = ranked.filter((r) => r.status === 'priority_top4').length;
       document.title = state.isSharedView
         ? 'Shared results · ACT Math Gap Finder'
-        : 'Your top 4 · ACT Math Gap Finder';
+        : gapCount === 0
+          ? 'No clear gaps · ACT Math Gap Finder'
+          : `Your top ${gapCount} · ACT Math Gap Finder`;
       renderHeaderActions(false);
       renderReportView(mainEl, {
         history: state.history,
-        ranked: rankClustersByROI(beliefs),
+        ranked,
         itemById: ITEM_BY_ID,
         isSharedView: state.isSharedView,
-        onRetake: startFreshRun,
+        onRetake: () => startFreshRun(true),
+        onStartOwn: () => startFreshRun(false),
         onCopyShareLink: handleCopyShareLink,
       });
       return;

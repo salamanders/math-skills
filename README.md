@@ -15,7 +15,7 @@ Rather than relying on a brittle static decision tree ($2^N$ branching explosion
 - **Anti-Guessing Single-Tap Mechanics:** Every card pairs 4 misconception-mapped math choices (`A`–`D`) with two stigma-free escape buttons—**"Familiar, just rusty"** and **"Never learned / No idea"**—eliminating 25% blind-guess noise and separating quick brush-ups from unlearned material.
 - **Expected ACT Score ROI Ranking:** Ranks all 30 clusters by `Gap Probability × (Direct ACT Weight + Downstream Unlock Value) × Prerequisite Readiness × Quick-Win Modifiers` so students focus on the 4 highest-return topics they are ready to fix right now.
 - **100% Symbolic Math Verification (`scripts/verify_bank.py`):** Every item's correct answer and all 3 distractors are verified for exact mathematical accuracy and pairwise distinctness via Python + SymPy, alongside DAG acyclicity and blueprint weight checks.
-- **Zero-Login `localStorage` & Shareable Report URLs:** Auto-saves in-progress runs locally, clears saved state when starting a new quiz, and encodes completed reports into compact `?r=v1_...` links (plus a clean `@media print` PDF stylesheet) for tutors or parents.
+- **Zero-Login `localStorage` & Shareable Report URLs:** Auto-saves in-progress runs locally, clears saved state on reset, uses lightweight in-memory seeded randomization on retakes so fresh screeners and variants appear, and encodes completed reports into compact `?r=v1_...` links (plus a clean `@media print` PDF stylesheet) for tutors or parents.
 
 ---
 
@@ -123,7 +123,7 @@ The specification below preserves the complete design interview Questions & Answ
   - *(Recommended)* Zero-login `localStorage` + URL-shareable report: auto-save mid-quiz progress and seen-question history locally (so retakes serve fresh items), plus encode the final report into a shareable link / print view for a tutor or parent.
   - Pure stateless session: no `localStorage` history or shareable links—just run the quiz in memory with a basic copy/print summary at the end.
   - Cloud persistence (Firebase Auth + Firestore): let students sign in to save multiple diagnostic runs across devices over time.
-- **Selected Answer:** Zero-login `localStorage` + URL-shareable report: auto-save mid-quiz progress locally and encode the final report into a shareable link / print view for a tutor or parent. *(Updated: seen-question retake tracking was removed; starting a new quiz clears saved quiz memory.)*
+- **Selected Answer:** Zero-login `localStorage` + URL-shareable report: auto-save mid-quiz progress locally and encode the final report into a shareable link / print view for a tutor or parent. *(Updated: persistent `localStorage` seen-question tracking was replaced by lightweight in-memory retake randomization using the previous run's item IDs and a per-run seed.)*
 
 ### Q10. Question Bank Depth, Visuals & Symbolic Verification
 - **Question:** How should we construct and verify the offline question bank and math visuals?

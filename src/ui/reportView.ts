@@ -1,6 +1,6 @@
 import type { AnsweredRecord, DiagnosticItem } from '../bank/types';
 import type { RankedCluster } from '../engine/bayesian';
-import { CLUSTER_BY_ID } from '../engine/graph';
+import { ANCESTORS_BY_ID, CLUSTER_BY_ID } from '../engine/graph';
 import { escapeHtml, renderMathText } from '../utils/mathRender';
 import {
   impactText,
@@ -16,6 +16,7 @@ export interface ReportViewProps {
   itemById: ReadonlyMap<string, DiagnosticItem>;
   isSharedView: boolean;
   onRetake: () => void;
+  onStartOwn?: () => void;
   onCopyShareLink: () => Promise<boolean>;
 }
 
@@ -24,22 +25,28 @@ function evidenceNotes(entry: RankedCluster, ranked: ReadonlyArray<RankedCluster
   const notes = entry.belief.evidence.filter((e) => e.kind !== 'verified_solid').map((e) => e.note);
   if (notes.length > 0) return notes.slice(0, 2);
 
+  const prefix = entry.belief.directCount > 0 ? 'Flagged through related skills.' : 'Not asked directly.';
   const pOf = (id: string) => ranked.find((r) => r.cluster.id === id)?.belief.p ?? 1;
-  const shakyPrereq = [...entry.cluster.prereqs]
+  const shakyDirect = [...entry.cluster.prereqs]
     .filter((id) => pOf(id) < 0.5)
     .sort((a, b) => pOf(a) - pOf(b))[0];
-  if (shakyPrereq) {
-    const title = CLUSTER_BY_ID.get(shakyPrereq)?.title ?? shakyPrereq;
-    return [`Not asked directly. It builds on ${title}, which looks shaky — so this probably is too.`];
+  const shakyAncestor =
+    shakyDirect ??
+    [...(ANCESTORS_BY_ID.get(entry.cluster.id) ?? [])]
+      .filter((a) => pOf(a.id) < 0.5)
+      .sort((a, b) => a.distance - b.distance || pOf(a.id) - pOf(b.id))[0]?.id;
+  if (shakyAncestor) {
+    const title = CLUSTER_BY_ID.get(shakyAncestor)?.title ?? shakyAncestor;
+    return [`${prefix} It builds on ${title}, which looks shaky — so this probably is too.`];
   }
   if (entry.downstreamUnlockPts >= 0.5) {
-    return ['Not asked directly. It is a building block for other topics you missed.'];
+    return [`${prefix} It is a building block for other topics you missed.`];
   }
-  return ["Not asked directly. It's a common ACT topic we couldn't rule out in a short quiz."];
+  return [`${prefix} It's a common ACT topic we couldn't rule out in a short quiz.`];
 }
 
 export function renderReportView(container: HTMLElement, props: ReportViewProps): void {
-  const { history, ranked, itemById, isSharedView, onRetake, onCopyShareLink } = props;
+  const { history, ranked, itemById, isSharedView, onRetake, onStartOwn, onCopyShareLink } = props;
 
   const top = ranked.filter((r) => r.status === 'priority_top4');
   const inspectedClusterId = (top[0] ?? ranked[0]).cluster.id;
@@ -82,10 +89,43 @@ export function renderReportView(container: HTMLElement, props: ReportViewProps)
     })
     .join('');
 
-  const fewGapsNote =
-    top.length < 4
-      ? `<p class="report-lead">Only ${top.length} clear gap${top.length === 1 ? '' : 's'} showed up — nice work. Use the skill map below to pick extra topics.</p>`
+  let reportHeading = 'Your top 4 ACT math fixes';
+  let reportLead =
+    'Based on your answers, these look like the 4 highest-value math skills to review first. Start with #1 tonight — each one is about 1–2 hours of review.';
+
+  if (top.length === 0) {
+    reportHeading = 'No clear gaps showed up!';
+    reportLead =
+      'You handled everything this quiz threw at you — no obvious fixes to assign. To spot any remaining blind spots, tap an untested topic in the skill map below or retake with fresh questions.';
+  } else if (top.length < 4) {
+    reportHeading =
+      top.length === 1 ? 'Your top ACT math fix' : `Your top ${top.length} ACT math fixes`;
+    reportLead = `Only ${top.length} clear gap${top.length === 1 ? '' : 's'} showed up — nice work. Start with #1 tonight (about 1–2 hours of review), or tap any untested skill in the map below.`;
+  }
+
+  const untestedStretch = ranked
+    .filter((r) => r.belief.directCount === 0 && r.cluster.tier >= 3)
+    .slice(0, 3);
+
+  const stretchHint =
+    untestedStretch.length > 0
+      ? ` Optional stretch topics not asked in this run: ${untestedStretch
+          .map((r) => renderMathText(r.cluster.title))
+          .join(', ')}.`
       : '';
+
+  const prioritySectionHtml =
+    top.length > 0
+      ? `<section class="section-block" aria-label="Your top study priorities">
+          <ol class="focus-list" role="list">
+            ${focusCardsHtml}
+          </ol>
+        </section>`
+      : `<section class="section-block" aria-label="Quiz summary">
+          <div class="focus-empty-card">
+            <p><strong>Strong run:</strong> Nothing you tried flagged a gap worth drilling right now.${stretchHint}</p>
+          </div>
+        </section>`;
 
   const sharedBannerHtml = isSharedView
     ? `<div class="shared-banner">
@@ -101,27 +141,19 @@ export function renderReportView(container: HTMLElement, props: ReportViewProps)
       <div class="report-hero">
         <div class="report-hero-copy">
           <span class="report-eyebrow">Done · ${history.length} questions</span>
-          <h1 id="main-heading" class="report-heading" tabindex="-1">Your top 4 ACT math fixes</h1>
-          <p class="report-lead">
-            Based on your answers, these look like the 4 highest-value math skills to review first.
-            Start with #1 tonight — each one is about 1–2 hours of review.
-          </p>
-          ${fewGapsNote}
+          <h1 id="main-heading" class="report-heading" tabindex="-1">${escapeHtml(reportHeading)}</h1>
+          <p class="report-lead">${escapeHtml(reportLead)}</p>
         </div>
 
         <div class="report-toolbar">
           <button type="button" class="btn-primary" id="copy-share-link-btn">Copy link to share</button>
           <button type="button" class="btn-ghost" id="print-report-btn">Print / PDF</button>
-          <button type="button" class="btn-ghost" id="start-new-quiz-btn">Start new quiz</button>
+          <button type="button" class="btn-ghost" id="retake-fresh-btn">Retake with new questions</button>
           <span id="share-toast" class="toast-banner" role="status" aria-live="polite"></span>
         </div>
       </div>
 
-      <section class="section-block" aria-label="Your top study priorities">
-        <ol class="focus-list" role="list">
-          ${focusCardsHtml}
-        </ol>
-      </section>
+      ${prioritySectionHtml}
 
       ${renderSkillMapSection(ranked, inspectedClusterId)}
 
@@ -129,8 +161,8 @@ export function renderReportView(container: HTMLElement, props: ReportViewProps)
     </div>
   `;
 
-  container.querySelector('#start-new-quiz-btn')?.addEventListener('click', onRetake);
-  container.querySelector('#start-own-quiz-btn')?.addEventListener('click', onRetake);
+  container.querySelector('#retake-fresh-btn')?.addEventListener('click', onRetake);
+  container.querySelector('#start-own-quiz-btn')?.addEventListener('click', onStartOwn ?? onRetake);
   container.querySelector('#print-report-btn')?.addEventListener('click', () => window.print());
 
   const toast = container.querySelector<HTMLElement>('#share-toast');

@@ -386,7 +386,7 @@
       "checklist": [
         "Must-know unprovided ACT formulas: triangle $A = \\frac{1}{2}bh$, trapezoid $A = \\frac{b_1 + b_2}{2}h$",
         "Shaded composite area = outer bounding shape area minus unshaded inner pieces",
-        "Similar figures with linear side ratio $k$ have perimeter ratio $k$ and **area ratio $k^2$**"
+        "Similar figures with linear side ratio $k$ have perimeter ratio $k$ and area ratio $k^2$"
       ]
     },
     {
