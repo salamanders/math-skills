@@ -126,7 +126,10 @@ export function updateBeliefsForResponse(
   primary.directCount += 1;
   if (item.phase === 2) primary.phase2Tested = true;
 
-  const secondary = item.secondaryClusterId ? next[item.secondaryClusterId] : undefined;
+  const secondary =
+    item.secondaryClusterId && item.secondaryClusterId !== item.clusterId
+      ? next[item.secondaryClusterId]
+      : undefined;
 
   if (responseKind === 'correct') {
     primary.p = applyLogOddsShift(primary.p, item.phase === 2 ? 1.9 : 1.7);
@@ -139,18 +142,24 @@ export function updateBeliefsForResponse(
 
     // Upstream prerequisite credit propagation
     for (const anc of ANCESTORS_BY_ID.get(item.clusterId) ?? []) {
+      if (anc.id === item.secondaryClusterId) continue;
       const ancCluster = CLUSTER_BY_ID.get(anc.id);
       const ancBelief = next[anc.id];
       if (!ancBelief || !ancCluster) continue;
       // Swiss-cheese guard: whole-number algebra success says little about Grade 4-5 fraction/decimal skills
-      const guard = ancCluster.domain === 'FND' && anc.id !== item.secondaryClusterId ? 0.55 : 1.0;
+      const guard = ancCluster.domain === 'FND' ? 0.55 : 1.0;
       ancBelief.p = applyLogOddsShift(ancBelief.p, Math.pow(0.55, anc.distance - 1) * guard);
     }
     return next;
   }
 
   if (responseKind === 'rusty') {
-    primary.p = applyLogOddsShift(primary.p, -1.5);
+    if (item.screenerPillar && secondary) {
+      primary.p = applyLogOddsShift(primary.p, -1.3);
+      secondary.p = applyLogOddsShift(secondary.p, -0.35);
+    } else {
+      primary.p = applyLogOddsShift(primary.p, -1.5);
+    }
     primary.rusty = true;
     primary.evidence.push({
       itemId: item.id,
@@ -163,7 +172,12 @@ export function updateBeliefsForResponse(
   }
 
   if (responseKind === 'unlearned') {
-    primary.p = applyLogOddsShift(primary.p, -2.4);
+    if (item.screenerPillar && secondary) {
+      primary.p = applyLogOddsShift(primary.p, -2.0);
+      secondary.p = applyLogOddsShift(secondary.p, -0.65);
+    } else {
+      primary.p = applyLogOddsShift(primary.p, -2.4);
+    }
     primary.unlearned = true;
     primary.evidence.push({
       itemId: item.id,
@@ -180,16 +194,18 @@ export function updateBeliefsForResponse(
   const impId = choice?.implicatedClusterId;
   const implicated = impId ? next[impId] : undefined;
 
-  if (choice?.creditsPrimaryConcept && implicated && impId !== item.clusterId) {
-    // Factorized screener hit: student KNEW the primary ACT setup, stumbled on the fundamental
+  if (choice?.creditsPrimaryConcept) {
+    // Student demonstrated the primary ACT setup and only slipped on an underlying/arithmetic step
     primary.p = applyLogOddsShift(primary.p, 0.55);
-    implicated.p = applyLogOddsShift(implicated.p, -1.65);
-    implicated.stumbledFundamentalCount += 1;
-    implicated.evidence.push({
-      itemId: item.id,
-      kind: 'fundamental_stumble',
-      note: `Your setup was right, but this basic step tripped you up: ${choice.diagnosticNote}`,
-    });
+    if (implicated && impId !== item.clusterId) {
+      implicated.p = applyLogOddsShift(implicated.p, -1.65);
+      implicated.stumbledFundamentalCount += 1;
+      implicated.evidence.push({
+        itemId: item.id,
+        kind: 'fundamental_stumble',
+        note: `Your setup was right, but this basic step tripped you up: ${choice.diagnosticNote}`,
+      });
+    }
     return next;
   }
 

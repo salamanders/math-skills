@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_ITEMS, ITEM_BY_ID } from '../src/bank';
 import type { AnsweredRecord } from '../src/bank/types';
 import {
+  applyLogOddsShift,
   createAnswerRecord,
   createInitialBeliefs,
   rankClustersByROI,
@@ -21,11 +22,10 @@ describe('Enhanced ACT Bayesian Prerequisite-Graph Engine', () => {
   it('starts every cold-start run with 5 distinct broad layered screeners across all 5 pillars', () => {
     let beliefs = createInitialBeliefs();
     const history: AnsweredRecord[] = [];
-    const seen = new Set<string>();
     const pillarsSeen = new Set<string>();
 
     for (let step = 0; step < 5; step++) {
-      const decision = selectNextQuestion(ALL_ITEMS, beliefs, history, seen);
+      const decision = selectNextQuestion(ALL_ITEMS, beliefs, history);
       expect(decision.done).toBe(false);
       expect(decision.stage).toBe('screener');
       expect(decision.nextItem?.screenerPillar).toBeTruthy();
@@ -62,15 +62,14 @@ describe('Enhanced ACT Bayesian Prerequisite-Graph Engine', () => {
     expect(after[impId].stumbledFundamentalCount).toBe(1);
   });
 
-  it('converges within 11-15 questions and serves fresh unseen questions on a retake', () => {
+  it('converges within 11-15 questions and surfaces root foundation gaps', () => {
     // Simulated "COVID-cohort Swiss-cheese" student: knows whole-number setups, weak on FND1/FND2
     const weakSet = new Set(['FND1', 'FND2', 'IES2', 'ALG6']);
     let beliefs = createInitialBeliefs();
     const history1: AnsweredRecord[] = [];
-    const seen = new Set<string>();
 
     while (true) {
-      const dec = selectNextQuestion(ALL_ITEMS, beliefs, history1, seen);
+      const dec = selectNextQuestion(ALL_ITEMS, beliefs, history1);
       if (dec.done || !dec.nextItem) break;
       const item = dec.nextItem;
 
@@ -98,35 +97,14 @@ describe('Enhanced ACT Bayesian Prerequisite-Graph Engine', () => {
     const top4Ids = ranked.slice(0, 4).map((r) => r.cluster.id);
     // Foundational root bottlenecks FND1 or FND2 should surface directly in Top 4!
     expect(top4Ids.some((id) => id === 'FND1' || id === 'FND2')).toBe(true);
-
-    // Record run 1 items as seen, then start run 2 and verify all 5 opening screeners are brand new!
-    for (const h of history1) seen.add(h.itemId);
-
-    let beliefs2 = createInitialBeliefs();
-    const history2: AnsweredRecord[] = [];
-    for (let i = 0; i < 5; i++) {
-      const dec2 = selectNextQuestion(ALL_ITEMS, beliefs2, history2, seen);
-      expect(dec2.nextItem).toBeTruthy();
-      expect(seen.has(dec2.nextItem!.id)).toBe(false);
-      beliefs2 = updateBeliefsForResponse(
-        beliefs2,
-        dec2.nextItem!,
-        'correct',
-        dec2.nextItem!.correctIndex,
-      );
-      history2.push(
-        createAnswerRecord(dec2.nextItem!, dec2.stage, 'correct', dec2.nextItem!.correctIndex),
-      );
-    }
   });
 
   it('never recommends advanced Tier-4 Matrices/Logs ahead of unmastered core Algebra/Foundations for a struggling student', () => {
     let beliefs = createInitialBeliefs();
     const history: AnsweredRecord[] = [];
-    const seen = new Set<string>();
 
     while (true) {
-      const dec = selectNextQuestion(ALL_ITEMS, beliefs, history, seen);
+      const dec = selectNextQuestion(ALL_ITEMS, beliefs, history);
       if (dec.done || !dec.nextItem) break;
       beliefs = updateBeliefsForResponse(beliefs, dec.nextItem, 'unlearned', null);
       history.push(createAnswerRecord(dec.nextItem, dec.stage, 'unlearned', null));
@@ -137,6 +115,40 @@ describe('Enhanced ACT Bayesian Prerequisite-Graph Engine', () => {
       const tier = CLUSTER_BY_ID.get(entry.cluster.id)!.tier;
       expect(tier).toBeLessThanOrEqual(2);
     }
+  });
+
+  it('does not double-credit a secondaryClusterId that is also an upstream ancestor', () => {
+    const item = ITEM_BY_ID.get('STP2_P1_1')!;
+    const before = createInitialBeliefs();
+    const after = updateBeliefsForResponse(before, item, 'correct', item.correctIndex);
+
+    expect(after.FND1.p).toBeCloseTo(applyLogOddsShift(before.FND1.p, 1.15), 6);
+  });
+
+  it('credits the primary concept when creditsPrimaryConcept is set without an implicatedClusterId', () => {
+    const item = ITEM_BY_ID.get('GEO1_P1_1')!;
+    const before = createInitialBeliefs();
+    const after = updateBeliefsForResponse(before, item, 'wrong', 2);
+
+    expect(after.GEO1.p).toBeGreaterThan(before.GEO1.p);
+    expect(after.GEO1.evidence.some((e) => e.kind === 'misconception')).toBe(false);
+  });
+
+  it('splits rusty/unlearned uncertainty onto secondaryClusterId only on layered screeners', () => {
+    const screener = ITEM_BY_ID.get('GEO2_P1_1')!;
+    const nonScreener = ITEM_BY_ID.get('NQ3-P1-2')!;
+    const before = createInitialBeliefs();
+
+    const afterRusty = updateBeliefsForResponse(before, screener, 'rusty', null);
+    expect(afterRusty.FND2.p).toBeLessThan(before.FND2.p);
+    expect(afterRusty.FND2.rusty).toBe(false);
+
+    const afterUnlearned = updateBeliefsForResponse(before, screener, 'unlearned', null);
+    expect(afterUnlearned.FND2.p).toBeLessThan(afterRusty.FND2.p);
+    expect(afterUnlearned.FND2.unlearned).toBe(false);
+
+    const afterNonScreener = updateBeliefsForResponse(before, nonScreener, 'unlearned', null);
+    expect(afterNonScreener.IES1.p).toBe(before.IES1.p);
   });
 
   it('validates that ITEM_BY_ID indexes every item uniquely', () => {

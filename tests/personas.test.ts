@@ -12,8 +12,9 @@ import { CLUSTER_BY_ID } from '../src/engine/graph';
 import { MAX_QUESTIONS, MIN_QUESTIONS, selectNextQuestion } from '../src/engine/selector';
 
 /**
- * Empirical persona simulations: realistic 16-year-old (and one mid-20s) answer patterns are
- * played through the real selector + Bayesian engine, then the Top-4 report is checked.
+ * Synthetic persona consistency tests: idealized answer patterns are played through the
+ * selector and Bayesian engine to verify routing and ranking rules (not empirical accuracy
+ * against real students).
  */
 
 type Resp = { kind: ResponseKind; idx: 0 | 1 | 2 | 3 | null };
@@ -72,7 +73,7 @@ function simulate(persona: Persona, rand?: () => number, slip = 0) {
   const history: AnsweredRecord[] = [];
   const asked: Array<{ item: DiagnosticItem; stage: string }> = [];
   for (;;) {
-    const d = selectNextQuestion(ALL_ITEMS, beliefs, history, new Set());
+    const d = selectNextQuestion(ALL_ITEMS, beliefs, history);
     if (d.done || !d.nextItem) break;
     const item = d.nextItem;
     let r = persona(item);
@@ -106,9 +107,8 @@ describe('Persona simulations', () => {
         s.choices.filter((c) => c.creditsPrimaryConcept).map((c) => c.implicatedClusterId),
       ),
     );
-    for (const fnd of ['FND1', 'FND2', 'FND4']) expect(trapped.has(fnd)).toBe(true);
-    const touched = new Set(screeners.flatMap((s) => s.choices.map((c) => c.implicatedClusterId)));
-    expect(touched.has('FND3')).toBe(true);
+    for (const fnd of ['FND1', 'FND2', 'FND3', 'FND4']) expect(trapped.has(fnd)).toBe(true);
+    for (const s of screeners) expect(tier(s.clusterId)).toBeLessThanOrEqual(2);
   });
 
   it('(a) Swiss-cheese COVID cohort: surfaces the planted fraction/decimal/unit gaps, not advanced topics', () => {
@@ -160,7 +160,7 @@ describe('Persona simulations', () => {
     }
   });
 
-  it('stays robust to 10% careless slips / lucky guesses (seeded Monte Carlo)', () => {
+  it('stays consistent under 10% careless slips / lucky guesses (30 seeded runs)', () => {
     const runs = 30;
     const rand = seeded(2026);
     let swissHit = 0;

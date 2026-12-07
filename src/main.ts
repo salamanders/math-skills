@@ -10,43 +10,17 @@ import { renderQuizView } from './ui/quizView';
 import { renderReportView } from './ui/reportView';
 
 const STORAGE_ACTIVE_KEY = 'act_math_diag_active_v1';
-const STORAGE_SEEN_KEY = 'act_math_diag_seen_v1';
 const STORAGE_THEME_KEY = 'act_math_diag_theme_v1';
 
 type ThemePref = 'auto' | 'light' | 'dark';
 
 interface AppState {
   history: AnsweredRecord[];
-  seenIds: Set<string>;
   isSharedView: boolean;
   currentItem: DiagnosticItem | null;
   currentStage: QuizStage;
   theme: ThemePref;
   confirmingRestart: boolean;
-}
-
-function loadSeenIds(): Set<string> {
-  try {
-    const raw = localStorage.getItem(STORAGE_SEEN_KEY);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      return new Set(parsed.filter((x): x is string => typeof x === 'string'));
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return new Set();
-}
-
-function saveSeenIds(seen: Set<string>): void {
-  try {
-    // Keep most recent 95 items so pool rotates cleanly after multiple retakes
-    const arr = Array.from(seen).slice(-95);
-    localStorage.setItem(STORAGE_SEEN_KEY, JSON.stringify(arr));
-  } catch {
-    // ignore storage errors
-  }
 }
 
 function loadActiveHistory(): AnsweredRecord[] {
@@ -65,7 +39,11 @@ function loadActiveHistory(): AnsweredRecord[] {
 
 function saveActiveHistory(history: AnsweredRecord[]): void {
   try {
-    localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(history));
+    if (history.length === 0) {
+      localStorage.removeItem(STORAGE_ACTIVE_KEY);
+    } else {
+      localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(history));
+    }
   } catch {
     // ignore
   }
@@ -114,7 +92,6 @@ function bootstrap(): void {
 
   const state: AppState = {
     history: sharedHistory ?? loadActiveHistory(),
-    seenIds: loadSeenIds(),
     isSharedView: Boolean(sharedHistory),
     currentItem: null,
     currentStage: 'screener',
@@ -184,17 +161,7 @@ function bootstrap(): void {
     });
   };
 
-  const commitSeenFromHistory = (records: ReadonlyArray<AnsweredRecord>) => {
-    for (const r of records) {
-      state.seenIds.add(r.itemId);
-    }
-    saveSeenIds(state.seenIds);
-  };
-
   const startFreshRun = () => {
-    if (state.history.length > 0 && !state.isSharedView) {
-      commitSeenFromHistory(state.history);
-    }
     state.history = [];
     state.isSharedView = false;
     saveActiveHistory([]);
@@ -241,11 +208,10 @@ function bootstrap(): void {
     const beliefs = replayHistory(state.history, ITEM_BY_ID);
     const decision = state.isSharedView
       ? null
-      : selectNextQuestion(ALL_ITEMS, beliefs, state.history, state.seenIds);
+      : selectNextQuestion(ALL_ITEMS, beliefs, state.history);
 
     if (!decision || decision.done || !decision.nextItem) {
       state.currentItem = null;
-      if (!state.isSharedView) commitSeenFromHistory(state.history);
       document.title = state.isSharedView
         ? 'Shared results · ACT Math Gap Finder'
         : 'Your top 4 · ACT Math Gap Finder';
@@ -280,7 +246,7 @@ function bootstrap(): void {
   // Global single-key shortcuts during active quiz
   document.addEventListener('keydown', (e) => {
     if (!state.currentItem) return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     const target = e.target as HTMLElement | null;
     if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
 

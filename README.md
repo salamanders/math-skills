@@ -1,6 +1,6 @@
 # ACT Math Gap Finder — Reactive Bayesian Diagnostic
 
-An ultra-short (~5-minute, 11–15 question), zero-backend **reactive diagnostic quiz** that identifies a student's **Top 4 highest-payoff math focus areas** when preparing for the **Enhanced ACT Math** test (45 questions, 4 choices `A`–`D`, 41 scored items).
+An accessible, short (~10–15 minute, 11–15 question), zero-backend **reactive diagnostic quiz** that suggests a student's **Top 4 highest-payoff math focus areas** when preparing for the **Enhanced ACT Math** test (45 questions, 4 choices `A`–`D`, 41 scored items).
 
 Rather than relying on a brittle static decision tree ($2^N$ branching explosion) or live LLM calls per turn (latency, API keys, and potential algebra hallucinations), this app uses a **Client-Side Bayesian Prerequisite-Graph Engine** inspired by Knowledge Space Theory and Item Response Theory, backed by an **offline AI-curated and SymPy-verified 120-item bank** spanning **30 Grade 4–12 skill clusters**.
 
@@ -15,7 +15,7 @@ Rather than relying on a brittle static decision tree ($2^N$ branching explosion
 - **Anti-Guessing Single-Tap Mechanics:** Every card pairs 4 misconception-mapped math choices (`A`–`D`) with two stigma-free escape buttons—**"Familiar, just rusty"** and **"Never learned / No idea"**—eliminating 25% blind-guess noise and separating quick brush-ups from unlearned material.
 - **Expected ACT Score ROI Ranking:** Ranks all 30 clusters by `Gap Probability × (Direct ACT Weight + Downstream Unlock Value) × Prerequisite Readiness × Quick-Win Modifiers` so students focus on the 4 highest-return topics they are ready to fix right now.
 - **100% Symbolic Math Verification (`scripts/verify_bank.py`):** Every item's correct answer and all 3 distractors are verified for exact mathematical accuracy and pairwise distinctness via Python + SymPy, alongside DAG acyclicity and blueprint weight checks.
-- **Zero-Login `localStorage` & Shareable Report URLs:** Auto-saves in-progress runs, tracks previously seen questions so retakes serve fresh screeners and probes, and encodes completed reports into compact `?r=v1_...` links (plus a clean `@media print` PDF stylesheet) for tutors or parents.
+- **Zero-Login `localStorage` & Shareable Report URLs:** Auto-saves in-progress runs locally, clears saved state when starting a new quiz, and encodes completed reports into compact `?r=v1_...` links (plus a clean `@media print` PDF stylesheet) for tutors or parents.
 
 ---
 
@@ -29,7 +29,7 @@ npm install
 npm run verify:bank
 
 # Run Vitest (Bayesian propagation, 3-stage routing, URL codec, KaTeX/SVG bank rendering,
-# and 4 student-persona simulations incl. seeded slip/guess robustness)
+# and 4 synthetic persona consistency tests)
 npm test
 
 # Start local Vite dev server
@@ -90,7 +90,7 @@ The specification below preserves the complete design interview Questions & Answ
   - Ultra-short 7–10 questions max (~3–4 minutes): optimize strictly for speed, even if some of the 4 diagnosed gaps have to stay slightly broader topics.
   - Fixed 12-question length every time (~5–6 minutes) so the student sees a completely predictable "Question X of 12" progress bar.
   - Deeper 16–22 questions (~10–12 minutes) to thoroughly sample every ACT Math category and confirm all 4 gaps with multiple items.
-- **Selected Answer:** Dynamic stopping at 10–15 questions (~5–7 minutes): ~8–10 fast probes + ~3–5 ACT-style confirmation items, stopping early as soon as the top 4 gaps lock in with high confidence. *(Calibrated to 11–15 questions with the 5 upfront layered screeners in Q13.)*
+- **Selected Answer:** Dynamic stopping at 10–15 questions (~5–7 minutes): ~8–10 fast probes + ~3–5 ACT-style confirmation items, stopping early as soon as the top 4 gaps lock in with high confidence. *(Updated: calibrated to 11–15 questions with the 5 upfront layered screeners in Q13; most runs reach all 15 questions and take ~10–15 minutes, with the early-stopping rule retained for future tuning.)*
 
 ### Q6. Skill Graph Granularity & Top-4 Ranking Formula
 - **Question:** How granular should the skill graph be, and how should we select the student's Top 4 focus areas?
@@ -107,7 +107,7 @@ The specification below preserves the complete design interview Questions & Answ
   - *(Recommended)* Keep the quiz flow fast and judgment-free (show a live "Diagnostic Clarity" convergence indicator, no right/wrong popups mid-quiz), then unlock full question-by-question review and explanations at the end.
   - Show a brief subtle correct/incorrect indicator on submission without explanations, saving detailed explanations for the final report.
   - Pause after every missed/skipped question to show the worked explanation immediately so the student learns as they go.
-- **Selected Answer:** Keep the quiz flow fast and judgment-free (show a live "Diagnostic Clarity" convergence indicator, no right/wrong popups mid-quiz), then unlock full question-by-question review and explanations at the end.
+- **Selected Answer:** Keep the quiz flow fast and judgment-free (no right/wrong popups mid-quiz), then unlock full question-by-question review and explanations at the end. *(Updated: the visible bar shows monotonic `"Percent Complete"` starting at `0%`, while the internal clarity score is used only for the early-stopping check.)*
 
 ### Q8. Post-Quiz Diagnostic Report Scope
 - **Question:** What should the post-quiz diagnostic report and post-diagnosis experience include?
@@ -123,7 +123,7 @@ The specification below preserves the complete design interview Questions & Answ
   - *(Recommended)* Zero-login `localStorage` + URL-shareable report: auto-save mid-quiz progress and seen-question history locally (so retakes serve fresh items), plus encode the final report into a shareable link / print view for a tutor or parent.
   - Pure stateless session: no `localStorage` history or shareable links—just run the quiz in memory with a basic copy/print summary at the end.
   - Cloud persistence (Firebase Auth + Firestore): let students sign in to save multiple diagnostic runs across devices over time.
-- **Selected Answer:** Zero-login `localStorage` + URL-shareable report: auto-save mid-quiz progress and seen-question history locally (so retakes serve fresh items), plus encode the final report into a shareable link / print view for a tutor or parent.
+- **Selected Answer:** Zero-login `localStorage` + URL-shareable report: auto-save mid-quiz progress locally and encode the final report into a shareable link / print view for a tutor or parent. *(Updated: seen-question retake tracking was removed; starting a new quiz clears saved quiz memory.)*
 
 ### Q10. Question Bank Depth, Visuals & Symbolic Verification
 - **Question:** How should we construct and verify the offline question bank and math visuals?
@@ -167,4 +167,4 @@ All skill clusters and questions live in pure JSON so they can be modified or re
 
 1. **Skill Graph:** `src/engine/graph.json` — defines all 30 Grade 4–12 clusters, prerequisite DAG edges (`prereqs`), Enhanced ACT weights (`actWeight`, summing to `41.0`), and review checklists.
 2. **Question Bank:** `src/bank/data/{fnd_ies,nq,alg,fnc,geo,stp}.json` — 120 items (`4` per cluster: `2` Phase-1 probes/screeners + `2` Phase-2 Enhanced ACT items), including `verification` expressions checked symbolically by SymPy.
-3. **Validate After Any Edit:** Run `npm run check` (`python3 scripts/verify_bank.py && vitest run && tsc --noEmit && vite build`) to guarantee DAG acyclicity, mathematical accuracy, distractor uniqueness, and passing convergence simulations.
+3. **Validate After Any Edit:** Run `npm run check` (`python3 scripts/verify_bank.py && vitest run && tsc --noEmit && vite build`) to guarantee DAG acyclicity, mathematical accuracy, distractor uniqueness, and passing engine tests.

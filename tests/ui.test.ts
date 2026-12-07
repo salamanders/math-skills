@@ -18,7 +18,7 @@ describe('UI smoke (jsdom)', () => {
     const history: AnsweredRecord[] = [];
     let prevPct = -1;
     for (;;) {
-      const d = selectNextQuestion(ALL_ITEMS, beliefs, history, new Set());
+      const d = selectNextQuestion(ALL_ITEMS, beliefs, history);
       if (d.done || !d.nextItem) break;
       const answered: string[] = [];
       renderQuizView(el, {

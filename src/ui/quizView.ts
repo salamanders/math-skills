@@ -42,7 +42,7 @@ export function renderQuizView(container: HTMLElement, props: QuizViewProps): vo
     <div class="quiz-shell">
       <div class="quiz-intro-strip">
         <h1 id="main-heading" class="quiz-heading" tabindex="-1">Find your top 4 ACT math fixes</h1>
-        <p class="quiz-subnote">${MIN_QUESTIONS}–${MAX_QUESTIONS} questions · under 10 min · no grades, no timer</p>
+        <p class="quiz-subnote">${MIN_QUESTIONS}–${MAX_QUESTIONS} questions · ~10–15 min · no grades, no timer</p>
       </div>
 
       <div class="clarity-bar-card" role="status" aria-label="Quiz progress">
@@ -71,7 +71,7 @@ export function renderQuizView(container: HTMLElement, props: QuizViewProps): vo
           ${choicesHtml}
         </div>
 
-        <div class="escape-divider">Not sure? Don't guess — tap one of these instead</div>
+        <div class="escape-divider">Don't remember how to start? Skip guessing — tap one of these</div>
 
         <div class="escape-row">
           <button type="button" class="escape-btn" id="escape-rusty-btn">

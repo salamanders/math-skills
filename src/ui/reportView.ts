@@ -103,7 +103,7 @@ export function renderReportView(container: HTMLElement, props: ReportViewProps)
           <span class="report-eyebrow">Done · ${history.length} questions</span>
           <h1 id="main-heading" class="report-heading" tabindex="-1">Your top 4 ACT math fixes</h1>
           <p class="report-lead">
-            Out of 30 math skills, these should raise your ACT score the most for the time you put in.
+            Based on your answers, these look like the 4 highest-value math skills to review first.
             Start with #1 tonight — each one is about 1–2 hours of review.
           </p>
           ${fewGapsNote}
@@ -112,7 +112,7 @@ export function renderReportView(container: HTMLElement, props: ReportViewProps)
         <div class="report-toolbar">
           <button type="button" class="btn-primary" id="copy-share-link-btn">Copy link to share</button>
           <button type="button" class="btn-ghost" id="print-report-btn">Print / PDF</button>
-          <button type="button" class="btn-ghost" id="retake-fresh-btn">Retake with new questions</button>
+          <button type="button" class="btn-ghost" id="start-new-quiz-btn">Start new quiz</button>
           <span id="share-toast" class="toast-banner" role="status" aria-live="polite"></span>
         </div>
       </div>
@@ -129,7 +129,7 @@ export function renderReportView(container: HTMLElement, props: ReportViewProps)
     </div>
   `;
 
-  container.querySelector('#retake-fresh-btn')?.addEventListener('click', onRetake);
+  container.querySelector('#start-new-quiz-btn')?.addEventListener('click', onRetake);
   container.querySelector('#start-own-quiz-btn')?.addEventListener('click', onRetake);
   container.querySelector('#print-report-btn')?.addEventListener('click', () => window.print());
 

@@ -11,7 +11,7 @@ import {
   updateBeliefsForResponse,
   type BeliefMap,
 } from './bayesian';
-import { CLUSTERS } from './graph';
+import { CLUSTERS, CLUSTER_BY_ID } from './graph';
 
 export const MIN_QUESTIONS = 11;
 export const MAX_QUESTIONS = 15;
@@ -169,7 +169,6 @@ export function selectNextQuestion(
   allItems: ReadonlyArray<DiagnosticItem>,
   beliefs: BeliefMap,
   history: ReadonlyArray<AnsweredRecord>,
-  seenHistoricalIds: ReadonlySet<string>,
 ): SelectionDecision {
   const answeredIds = new Set(history.map((h) => h.itemId));
   const itemById = new Map(allItems.map((it) => [it.id, it]));
@@ -191,12 +190,6 @@ export function selectNextQuestion(
     return { done: true, nextItem: null, stage: 'confirm', clarityScore };
   }
 
-  // Helper preferring items not seen in previous retakes
-  const preferUnseen = (pool: DiagnosticItem[]): DiagnosticItem[] => {
-    const fresh = pool.filter((it) => !seenHistoricalIds.has(it.id));
-    return fresh.length > 0 ? fresh : pool;
-  };
-
   // STAGE 1: Upfront 5-pillar broad layered screeners
   if (count < SCREENER_PILLAR_ORDER.length) {
     const answeredPillars = new Set(
@@ -206,23 +199,42 @@ export function selectNextQuestion(
     );
     const nextPillar = SCREENER_PILLAR_ORDER.find((p) => !answeredPillars.has(p));
     if (nextPillar) {
-      const pillarPool = preferUnseen(
-        available.filter((it) => it.screenerPillar === nextPillar),
-      );
+      const pillarPool = available.filter((it) => it.screenerPillar === nextPillar);
       if (pillarPool.length > 0) {
-        // Coverage-greedy: serve the screener whose primary skill + trap-implicated skills
-        // overlap least with screeners already answered, so the 5 openers jointly trap all
-        // four Grade 4-5 foundations (fractions, decimals, scaling, units).
+        // Coverage-greedy: prioritize trapping all four Grade 4-5 foundations first, then
+        // lower primary tier (so Q4 doesn't default to a Tier-3 item), then total new skill coverage.
         const touched = (it: DiagnosticItem) =>
           new Set([it.clusterId, ...it.choices.flatMap((c) => c.implicatedClusterId ?? [])]);
+        const fndTraps = (it: DiagnosticItem) =>
+          new Set(
+            it.choices
+              .filter((c) => c.creditsPrimaryConcept && c.implicatedClusterId)
+              .map((c) => c.implicatedClusterId!)
+              .filter((id) => CLUSTER_BY_ID.get(id)?.domain === 'FND'),
+          );
         const covered = new Set(
           history.flatMap((h) => {
             const it = itemById.get(h.itemId);
             return it ? [...touched(it)] : [];
           }),
         );
-        const novelty = (it: DiagnosticItem) => [...touched(it)].filter((id) => !covered.has(id)).length;
-        const best = pillarPool.reduce((a, b) => (novelty(b) > novelty(a) ? b : a));
+        const coveredFndTraps = new Set(
+          history.flatMap((h) => {
+            const it = itemById.get(h.itemId);
+            return it ? [...fndTraps(it)] : [];
+          }),
+        );
+        const scoreScreener = (it: DiagnosticItem): [number, number, number] => [
+          [...fndTraps(it)].filter((id) => !coveredFndTraps.has(id)).length,
+          -(CLUSTER_BY_ID.get(it.clusterId)?.tier ?? 4),
+          [...touched(it)].filter((id) => !covered.has(id)).length,
+        ];
+        const isBetter = (b: DiagnosticItem, a: DiagnosticItem): boolean => {
+          const sb = scoreScreener(b);
+          const sa = scoreScreener(a);
+          return sb[0] !== sa[0] ? sb[0] > sa[0] : sb[1] !== sa[1] ? sb[1] > sa[1] : sb[2] > sa[2];
+        };
+        const best = pillarPool.reduce((a, b) => (isBetter(b, a) ? b : a));
         return { done: false, nextItem: best, stage: 'screener', clarityScore };
       }
     }
@@ -243,10 +255,8 @@ export function selectNextQuestion(
 
   if (!shouldConfirm) {
     // STAGE 2: Fast Reactive Isolation Probes (Phase 1 items)
-    const phase1Pool = preferUnseen(
-      available.filter((it) => it.phase === 1 && !it.screenerPillar),
-    );
-    const candidates = phase1Pool.length > 0 ? phase1Pool : preferUnseen(available.filter((it) => it.phase === 1));
+    const phase1Pool = available.filter((it) => it.phase === 1 && !it.screenerPillar);
+    const candidates = phase1Pool.length > 0 ? phase1Pool : available.filter((it) => it.phase === 1);
 
     const domainCounts = new Map<string, number>();
     for (const h of history) {
@@ -298,7 +308,7 @@ export function selectNextQuestion(
   let bestConfirm: DiagnosticItem | null = null;
   let bestConfirmScore = -Infinity;
 
-  for (const item of preferUnseen(phase2Pool)) {
+  for (const item of phase2Pool) {
     const rankIdx = topContenders.findIndex((r) => r.cluster.id === item.clusterId);
     if (rankIdx === -1) continue;
     const contender = topContenders[rankIdx];
@@ -322,7 +332,7 @@ export function selectNextQuestion(
   }
 
   if (!bestConfirm) {
-    const fallbackPool = preferUnseen(phase2Pool.length > 0 ? phase2Pool : available);
+    const fallbackPool = phase2Pool.length > 0 ? phase2Pool : available;
     bestConfirm = fallbackPool[0];
   }
 
