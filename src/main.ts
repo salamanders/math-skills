@@ -9,7 +9,6 @@ import { selectNextQuestion } from './engine/selector';
 import { renderQuizView } from './ui/quizView';
 import { renderReportView } from './ui/reportView';
 
-const STORAGE_ACTIVE_KEY = 'act_math_diag_active_v1';
 const STORAGE_THEME_KEY = 'act_math_diag_theme_v1';
 
 type ThemePref = 'auto' | 'light' | 'dark';
@@ -22,33 +21,6 @@ interface AppState {
   currentItem: DiagnosticItem | null;
   currentStage: QuizStage;
   theme: ThemePref;
-  confirmingRestart: boolean;
-}
-
-function loadActiveHistory(): AnsweredRecord[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_ACTIVE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      return parsed.filter((rec) => rec && typeof rec.itemId === 'string' && ITEM_BY_ID.has(rec.itemId));
-    }
-  } catch {
-    // ignore
-  }
-  return [];
-}
-
-function saveActiveHistory(history: AnsweredRecord[]): void {
-  try {
-    if (history.length === 0) {
-      localStorage.removeItem(STORAGE_ACTIVE_KEY);
-    } else {
-      localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(history));
-    }
-  } catch {
-    // ignore
-  }
 }
 
 function loadTheme(): ThemePref {
@@ -93,14 +65,13 @@ function bootstrap(): void {
   const sharedHistory = sharedToken ? decodeReportToken(sharedToken, ITEM_BY_ID) : null;
 
   const state: AppState = {
-    history: sharedHistory ?? loadActiveHistory(),
+    history: sharedHistory ?? [],
     lastRunIds: new Set(),
     runSeed: null,
     isSharedView: Boolean(sharedHistory),
     currentItem: null,
     currentStage: 'screener',
     theme: loadTheme(),
-    confirmingRestart: false,
   };
 
   applyTheme(state.theme);
@@ -126,42 +97,15 @@ function bootstrap(): void {
     });
   };
 
-  const renderHeaderActions = (inQuiz: boolean) => {
+  const renderHeaderActions = () => {
     const themeLabel = { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' }[state.theme];
-
-    const showRestart = inQuiz && state.history.length > 0;
-    const restartText = state.confirmingRestart ? 'Tap again to start over' : 'Start over';
-
-    headerActionsEl.innerHTML = `
-      ${
-        showRestart
-          ? `<button type="button" class="btn-ghost" id="header-reset-btn">${restartText}</button>`
-          : ''
-      }
-      <button type="button" class="btn-ghost" id="header-theme-btn">${themeLabel}</button>
-    `;
+    headerActionsEl.innerHTML = `<button type="button" class="btn-ghost" id="header-theme-btn">${themeLabel}</button>`;
 
     headerActionsEl.querySelector('#header-theme-btn')?.addEventListener('click', () => {
       const order: ThemePref[] = ['auto', 'light', 'dark'];
       state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
       applyTheme(state.theme);
-      renderHeaderActions(inQuiz);
-    });
-
-    headerActionsEl.querySelector('#header-reset-btn')?.addEventListener('click', () => {
-      if (!state.confirmingRestart) {
-        state.confirmingRestart = true;
-        renderHeaderActions(inQuiz);
-        setTimeout(() => {
-          if (state.confirmingRestart) {
-            state.confirmingRestart = false;
-            renderHeaderActions(state.currentItem !== null);
-          }
-        }, 3000);
-        return;
-      }
-      state.confirmingRestart = false;
-      startFreshRun(false);
+      renderHeaderActions();
     });
   };
 
@@ -175,7 +119,6 @@ function bootstrap(): void {
     }
     state.history = [];
     state.isSharedView = false;
-    saveActiveHistory([]);
 
     // Clean any shared report query/hash parameter from the URL
     if (window.location.search.includes('r=') || window.location.hash.startsWith('#r=')) {
@@ -188,18 +131,14 @@ function bootstrap(): void {
 
   const handleAnswer = (kind: ResponseKind, selectedIndex: 0 | 1 | 2 | 3 | null) => {
     if (!state.currentItem) return;
-    state.confirmingRestart = false;
     const rec = createAnswerRecord(state.currentItem, state.currentStage, kind, selectedIndex);
     state.history.push(rec);
-    saveActiveHistory(state.history);
     runWithTransition(() => renderApp());
   };
 
   const handleUndo = () => {
     if (state.history.length === 0 || state.isSharedView) return;
-    state.confirmingRestart = false;
     state.history.pop();
-    saveActiveHistory(state.history);
     runWithTransition(() => renderApp());
   };
 
@@ -234,7 +173,6 @@ function bootstrap(): void {
         : gapCount === 0
           ? 'No clear gaps · ACT Math Gap Finder'
           : `Your top ${gapCount} · ACT Math Gap Finder`;
-      renderHeaderActions(false);
       renderReportView(mainEl, {
         history: state.history,
         ranked,
@@ -251,7 +189,6 @@ function bootstrap(): void {
     state.currentStage = decision.stage;
     const qNum = state.history.length + 1;
     document.title = `Question ${qNum} · ACT Math Gap Finder`;
-    renderHeaderActions(true);
     renderQuizView(mainEl, {
       item: decision.nextItem,
       questionNumber: qNum,
@@ -296,6 +233,7 @@ function bootstrap(): void {
     }
   });
 
+  renderHeaderActions();
   renderApp();
 }
 
