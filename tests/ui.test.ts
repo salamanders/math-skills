@@ -16,6 +16,7 @@ describe('UI smoke (jsdom)', () => {
     const el = document.createElement('div');
     let beliefs = createInitialBeliefs();
     const history: AnsweredRecord[] = [];
+    let prevPct = -1;
     for (;;) {
       const d = selectNextQuestion(ALL_ITEMS, beliefs, history, new Set());
       if (d.done || !d.nextItem) break;
@@ -30,6 +31,29 @@ describe('UI smoke (jsdom)', () => {
         onUndo: () => {},
       });
       expect(el.querySelectorAll('.choice-btn')).toHaveLength(4);
+      expect(el.textContent).not.toContain('Results clarity');
+      expect(el.querySelector('.clarity-bar-card')?.getAttribute('aria-label')).toBe(
+        'Quiz progress',
+      );
+      expect(el.querySelector('.clarity-readout')?.textContent).toContain('Percent Complete:');
+
+      const pctText = el.querySelector('.clarity-pct')?.textContent ?? '';
+      const pctMatch = pctText.match(/^(\d+)%$/);
+      expect(pctMatch).not.toBeNull();
+      const pct = Number(pctMatch![1]);
+      expect(el.querySelector('.clarity-fill')?.getAttribute('style')).toContain(
+        `--clarity-width: ${pct}%;`,
+      );
+
+      if (history.length === 0) {
+        expect(pctText).toBe('0%');
+        expect(pct).toBe(0);
+      } else {
+        expect(pct).toBeGreaterThan(prevPct);
+        expect(pct).toBeLessThanOrEqual(95);
+      }
+      prevPct = pct;
+
       // Alternate "Never learned" and choice A so the report has a mix of outcomes
       const btn =
         history.length % 2

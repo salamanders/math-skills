@@ -357,7 +357,7 @@
     color: var(--ink-secondary);
   }
 
-  /* Live Diagnostic Clarity Meter */
+  /* Quiz Progress Bar */
   .clarity-bar-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-hairline);
@@ -411,7 +411,7 @@
 
   .clarity-fill {
     block-size: 100%;
-    inline-size: var(--clarity-width, 6%);
+    inline-size: var(--clarity-width, 0%);
     background-color: var(--accent-teal);
     border-radius: 999px;
     transition: inline-size 0.35s ease;

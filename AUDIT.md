@@ -81,11 +81,11 @@ Estimates assume a typical 16-year-old reading math at ~120–150 words per minu
 **Remaining weaknesses (not fixed):**
 - Checklist bullets average 113 characters and many trap explanations run 130–240 characters. They are accurate but wordy for a phone screen. A copy-editing pass on the bank (with SymPy re-verification) would help most.
 - There are no links to free practice resources (excluded by design choice Q8). A teen still has to find practice material for "Fractions" on their own.
-- The "Results clarity %" bar climbs slowly (single digits through Q5) because it is tied to entropy. That is honest, but it may feel stuck; the stage label ("Part 1 of 3 · Quick mix") now carries the sense of progress.
 
 ### Simplifications shipped
 
 **Copy (teen-readable):**
+- Progress bar: "Results clarity: 8%" on Question 1 → **"Percent Complete: 0%"** (climbs strictly with answered questions; entropy clarity remains internal to the stopping rule).
 - Stages: "Broad Cross-Domain Screener / Isolating Root Skill / ACT-Style Confirmation" → **"Quick mix / Zooming in / Real ACT-style"**.
 - Escape-button hints: **"I've seen this, just forgot how"** and **"Haven't learned this yet — totally fine"**.
 - Badges: "High-Leverage Foundation Fix / Foundation Unlock / Quick Win • Rusty Refresher / New Topic Gap / Core Concept Focus" → **"Basic skill slip / Building block / Quick win · just rusty / New topic / Core ACT topic"**.

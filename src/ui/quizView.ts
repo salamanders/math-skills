@@ -8,7 +8,7 @@ export interface QuizViewProps {
   item: DiagnosticItem;
   questionNumber: number;
   stage: QuizStage;
-  clarityScore: number;
+  clarityScore?: number;
   canUndo: boolean;
   onAnswer: (kind: ResponseKind, selectedIndex: 0 | 1 | 2 | 3 | null) => void;
   onUndo: () => void;
@@ -21,10 +21,12 @@ const STAGE_LABELS: Record<QuizStage, string> = {
 };
 
 export function renderQuizView(container: HTMLElement, props: QuizViewProps): void {
-  const { item, questionNumber, stage, clarityScore, canUndo, onAnswer, onUndo } = props;
+  const { item, questionNumber, stage, canUndo, onAnswer, onUndo } = props;
   const cluster = CLUSTER_BY_ID.get(item.clusterId);
   const domainLabel = (cluster && DOMAIN_BY_ID.get(cluster.domain)?.shortName) ?? 'ACT Math';
-  const displayClarity = Math.max(8, clarityScore);
+  const answeredCount = Math.max(0, questionNumber - 1);
+  const percentComplete =
+    answeredCount === 0 ? 0 : Math.min(95, Math.round((answeredCount / MAX_QUESTIONS) * 100));
 
   const choicesHtml = item.choices
     .map(
@@ -43,15 +45,15 @@ export function renderQuizView(container: HTMLElement, props: QuizViewProps): vo
         <p class="quiz-subnote">${MIN_QUESTIONS}–${MAX_QUESTIONS} questions · under 10 min · no grades, no timer</p>
       </div>
 
-      <div class="clarity-bar-card" role="status" aria-label="How clear your results are so far">
+      <div class="clarity-bar-card" role="status" aria-label="Quiz progress">
         <div class="clarity-meta-row">
           <span class="stage-tag">${escapeHtml(STAGE_LABELS[stage])}</span>
           <span class="clarity-readout">
-            Results clarity: <span class="clarity-pct">${displayClarity}%</span>
+            Percent Complete: <span class="clarity-pct">${percentComplete}%</span>
           </span>
         </div>
         <div class="clarity-track" aria-hidden="true">
-          <div class="clarity-fill" style="--clarity-width: ${displayClarity}%;"></div>
+          <div class="clarity-fill" style="--clarity-width: ${percentComplete}%;"></div>
         </div>
       </div>
 
