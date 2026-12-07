@@ -13,7 +13,7 @@
     "check": "npm run verify:bank && npm test && npm run build"
   },
   "dependencies": {
-    "katex": "^0.16.11"
+    "katex": "^0.18.2"
   },
   "devDependencies": {
     "@types/katex": "^0.16.7",
