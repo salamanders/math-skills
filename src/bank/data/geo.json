@@ -1,0 +1,1588 @@
+[
+  {
+    "id": "GEO1_P1_1",
+    "clusterId": "GEO1",
+    "phase": 1,
+    "stem": "In the figure shown, parallel lines $\\ell_1$ and $\\ell_2$ are intersected by a transversal. An obtuse interior angle at $\\ell_1$ measures $118^\\circ$, and the same-side interior acute angle at $\\ell_2$ measures $x^\\circ$. What is the value of $x$?",
+    "diagram": {
+      "kind": "parallel_transversal",
+      "alt": "Parallel lines l1 and l2 cut by a transversal with interior angles 118 degrees and x degrees on the same side",
+      "lineLabels": [
+        "ℓ₁",
+        "ℓ₂"
+      ],
+      "angleDeg": 62,
+      "topAngles": {
+        "br": "118°"
+      },
+      "bottomAngles": {
+        "tr": "x°"
+      }
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$28$",
+        "misconceptionTag": "complementary_90_instead_of_180",
+        "diagnosticNote": "Used $90^\\circ$ ($118 - 90 = 28$) instead of the $180^\\circ$ supplementary relationship for same-side interior angles."
+      },
+      {
+        "label": "B",
+        "text": "$62$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: consecutive interior angles between parallel lines are supplementary, so $x = 180 - 118 = 62$."
+      },
+      {
+        "label": "C",
+        "text": "$72$",
+        "misconceptionTag": "subtraction_borrowing_slip",
+        "diagnosticNote": "Set up $180 - 118$ properly, but made a tens-place borrowing slip ($72$ instead of $62$).",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$118$",
+        "misconceptionTag": "assumed_all_transversal_angles_equal",
+        "diagnosticNote": "Set the acute angle equal to the obtuse angle; parallel-line transversals make acute + obtuse $= 180^\\circ$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "When parallel lines are cut by a transversal, any acute angle and any obtuse angle are supplementary (sum to $180^\\circ$). Therefore $x + 118 = 180$, which gives $x = 62$.",
+    "verification": {
+      "mode": "expr",
+      "target": "62",
+      "choices": [
+        "28",
+        "62",
+        "72",
+        "118"
+      ]
+    }
+  },
+  {
+    "id": "GEO1_P1_2",
+    "clusterId": "GEO1",
+    "phase": 1,
+    "stem": "In isosceles triangle $\\triangle ABC$, sides $AB$ and $AC$ have equal length. If the vertex angle $\\angle A$ measures $44^\\circ$, what is the measure of base angle $\\angle B$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$44^\\circ$",
+        "misconceptionTag": "isosceles_wrong_equal_angles",
+        "diagnosticNote": "Matched $\\angle B$ to the vertex angle $\\angle A$; the equal angles in an isosceles triangle are opposite the equal sides ($\\angle B = \\angle C$)."
+      },
+      {
+        "label": "B",
+        "text": "$68^\\circ$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\angle B = \\angle C = \\frac{180^\\circ - 44^\\circ}{2} = \\frac{136^\\circ}{2} = 68^\\circ$."
+      },
+      {
+        "label": "C",
+        "text": "$92^\\circ$",
+        "misconceptionTag": "subtracted_vertex_twice",
+        "diagnosticNote": "Subtracted $44^\\circ$ twice from $180^\\circ$ ($180 - 88 = 92$) instead of subtracting once and halving."
+      },
+      {
+        "label": "D",
+        "text": "$136^\\circ$",
+        "misconceptionTag": "forgot_divide_by_two_base_angles",
+        "diagnosticNote": "Computed the combined sum of both base angles ($180^\\circ - 44^\\circ = 136^\\circ$) without dividing by $2$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Because $AB = AC$, the opposite base angles $\\angle B$ and $\\angle C$ are equal. Since a triangle's angles sum to $180^\\circ$, $2(\\angle B) + 44^\\circ = 180^\\circ \\implies 2(\\angle B) = 136^\\circ \\implies \\angle B = 68^\\circ$.",
+    "verification": {
+      "mode": "expr",
+      "target": "68",
+      "choices": [
+        "44",
+        "68",
+        "92",
+        "136"
+      ]
+    }
+  },
+  {
+    "id": "GEO1_P2_1",
+    "clusterId": "GEO1",
+    "secondaryClusterId": "ALG1",
+    "phase": 2,
+    "stem": "In $\\triangle ABC$ shown, side $\\overline{BC}$ is extended past vertex $C$ to form an exterior angle of $(5x - 15)^\\circ$. The two remote interior angles measure $\\angle A = (2x + 12)^\\circ$ and $\\angle B = (x + 23)^\\circ$. What is the degree measure of $\\angle A$?",
+    "diagram": {
+      "kind": "triangle_general",
+      "alt": "Triangle ABC with angle A = (2x+12) degrees, angle B = (x+23) degrees, and exterior angle at C = (5x-15) degrees",
+      "pts": [
+        [
+          40,
+          146
+        ],
+        [
+          172,
+          146
+        ],
+        [
+          98,
+          36
+        ]
+      ],
+      "vertexLabels": [
+        "B",
+        "C",
+        "A"
+      ],
+      "angleLabels": [
+        "(x+23)°",
+        "",
+        "(2x+12)°"
+      ],
+      "extraSegment": {
+        "from": [
+          172,
+          146
+        ],
+        "to": [
+          232,
+          146
+        ],
+        "label": "(5x-15)°"
+      }
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$25^\\circ$",
+        "misconceptionTag": "stopped_at_intermediate_x",
+        "diagnosticNote": "Solved the exterior-angle equation accurately for $x = 25$, but reported $x$ instead of plugging back into $\\angle A = 2x + 12$.",
+        "implicatedClusterId": "ALG1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$32^\\circ$",
+        "misconceptionTag": "algebra_sign_slip_transposing",
+        "diagnosticNote": "Set up $(2x + 12) + (x + 23) = 5x - 15$, but subtracted $15$ from $35$ instead of adding $15$ when solving for $x$ ($x = 10 \\implies \\angle A = 32^\\circ$).",
+        "implicatedClusterId": "ALG1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$52^\\circ$",
+        "misconceptionTag": "added_exterior_angle_to_180",
+        "diagnosticNote": "Set all three expressions summing to $180^\\circ$ ($8x + 20 = 180 \\implies x = 20$); an exterior angle equals the sum of the two remote interior angles.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "D",
+        "text": "$62^\\circ$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $(2x + 12) + (x + 23) = 5x - 15 \\implies 3x + 35 = 5x - 15 \\implies x = 25$, so $\\angle A = 2(25) + 12 = 62^\\circ$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "By the Exterior Angle Theorem, the exterior angle equals the sum of the two remote interior angles: $(2x + 12) + (x + 23) = 5x - 15$. Combining like terms gives $3x + 35 = 5x - 15$, so $2x = 50$ and $x = 25$. Substitute $x = 25$ into $\\angle A = 2(25) + 12 = 62^\\circ$.",
+    "verification": {
+      "mode": "expr",
+      "target": "62",
+      "choices": [
+        "25",
+        "32",
+        "52",
+        "62"
+      ]
+    }
+  },
+  {
+    "id": "GEO1_P2_2",
+    "clusterId": "GEO1",
+    "phase": 2,
+    "stem": "On a flat mosaic floor, a square, a regular pentagon ($5$ sides), and a regular hexagon ($6$ sides) meet edge-to-edge at a common vertex $P$ without overlapping. What is the degree measure of the open gap angle outside all three polygons at vertex $P$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$42^\\circ$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: interior angles are $90^\\circ$, $108^\\circ$, and $120^\\circ$, leaving a gap of $360^\\circ - (90^\\circ + 108^\\circ + 120^\\circ) = 42^\\circ$."
+      },
+      {
+        "label": "B",
+        "text": "$108^\\circ$",
+        "misconceptionTag": "stopped_at_single_polygon_angle",
+        "diagnosticNote": "Computed the interior angle of the regular pentagon ($\\frac{3 \\times 180^\\circ}{5} = 108^\\circ$) without finding the remaining gap around $360^\\circ$."
+      },
+      {
+        "label": "C",
+        "text": "$138^\\circ$",
+        "misconceptionTag": "exterior_360_over_n_instead_of_interior",
+        "diagnosticNote": "Used exterior angles $\\frac{360^\\circ}{n}$ ($90^\\circ, 72^\\circ, 60^\\circ$) instead of interior angles $\\frac{(n - 2)\\cdot 180^\\circ}{n}$."
+      },
+      {
+        "label": "D",
+        "text": "$318^\\circ$",
+        "misconceptionTag": "forgot_subtract_from_360_full_turn",
+        "diagnosticNote": "Summed the three interior angles ($90^\\circ + 108^\\circ + 120^\\circ = 318^\\circ$) and forgot to subtract from the $360^\\circ$ full turn at $P$."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Use $\\frac{(n - 2) \\times 180^\\circ}{n}$ for each regular polygon's interior angle: square $= 90^\\circ$, regular pentagon $= \\frac{3 \\times 180^\\circ}{5} = 108^\\circ$, and regular hexagon $= \\frac{4 \\times 180^\\circ}{6} = 120^\\circ$. Together they cover $90^\\circ + 108^\\circ + 120^\\circ = 318^\\circ$. Because a full turn around vertex $P$ is $360^\\circ$, the open gap is $360^\\circ - 318^\\circ = 42^\\circ$.",
+    "verification": {
+      "mode": "expr",
+      "target": "42",
+      "choices": [
+        "42",
+        "108",
+        "138",
+        "318"
+      ]
+    }
+  },
+  {
+    "id": "GEO2_P1_1",
+    "clusterId": "GEO2",
+    "secondaryClusterId": "FND2",
+    "screenerPillar": "geom_dec_meas",
+    "phase": 1,
+    "stem": "A triangle-shaped tile has legs of $0.3\\text{ m}$ and $0.4\\text{ m}$ that meet at a right angle, and a long side of $0.5\\text{ m}$, as shown. What is the area of the tile, in square meters?",
+    "diagram": {
+      "kind": "right_triangle",
+      "alt": "Right triangle with horizontal leg 0.4 m, vertical leg 0.3 m, and hypotenuse 0.5 m",
+      "sides": [
+        "0.4 m",
+        "0.3 m",
+        "0.5 m"
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$0.06$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $A = \\frac{1}{2}bh = \\frac{1}{2}(0.4)(0.3) = \\frac{1}{2}(0.12) = 0.06\\text{ m}^2$."
+      },
+      {
+        "label": "B",
+        "text": "$0.12$",
+        "misconceptionTag": "forgot_half_in_triangle_area",
+        "diagnosticNote": "Multiplied $0.3 \\times 0.4 = 0.12$ cleanly, but omitted the $\\frac{1}{2}$ factor in the triangle area formula $A = \\frac{1}{2}bh$.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "C",
+        "text": "$0.6$",
+        "misconceptionTag": "decimal_place_slip_product",
+        "diagnosticNote": "Applied the triangle area formula $A = \\frac{1}{2}bh$, but misplaced the decimal when multiplying $0.3 \\times 0.4$ as $1.2$ instead of $0.12$ before halving.",
+        "implicatedClusterId": "FND2",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$1.2$",
+        "misconceptionTag": "perimeter_instead_of_area",
+        "diagnosticNote": "Added all three side lengths ($0.3 + 0.4 + 0.5 = 1.2\\text{ m}$), which measures 1D outer perimeter rather than 2D surface area.",
+        "implicatedClusterId": "FND4"
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "The area of a right triangle uses its two perpendicular legs: $A = \\frac{1}{2}bh = \\frac{1}{2}(0.4)(0.3)$. Multiplying tenths by tenths yields hundredths ($0.4 \\times 0.3 = 0.12$), and taking half gives $0.06\\text{ m}^2$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(3, 50)",
+      "choices": [
+        "Rational(3, 50)",
+        "Rational(3, 25)",
+        "Rational(3, 5)",
+        "Rational(6, 5)"
+      ]
+    }
+  },
+  {
+    "id": "GEO2_P1_2",
+    "clusterId": "GEO2",
+    "phase": 1,
+    "stem": "Triangle $X$ and Triangle $Y$ are similar. Every side of Triangle $Y$ is $3$ times as long as the corresponding side of Triangle $X$. If the area of Triangle $X$ is $10\\text{ cm}^2$, what is the area of Triangle $Y$, in $\\text{cm}^2$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$13$",
+        "misconceptionTag": "additive_instead_of_multiplicative_scale",
+        "diagnosticNote": "Added $10 + 3 = 13$ instead of scaling multiplicatively by the squared scale factor.",
+        "implicatedClusterId": "FND3"
+      },
+      {
+        "label": "B",
+        "text": "$30$",
+        "misconceptionTag": "linear_scale_instead_of_k_squared",
+        "diagnosticNote": "Multiplied area by the linear ratio $k = 3$; because both base and height triple, 2D area scales by $k^2 = 9$."
+      },
+      {
+        "label": "C",
+        "text": "$60$",
+        "misconceptionTag": "doubled_scale_factor_instead_of_squaring",
+        "diagnosticNote": "Multiplied by $2k = 6$ instead of squaring the scale factor ($k^2 = 3^2 = 9$)."
+      },
+      {
+        "label": "D",
+        "text": "$90$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: with linear scale factor $k = 3$, area scales by $k^2 = 3^2 = 9$, giving $10 \\times 9 = 90\\text{ cm}^2$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "When similar 2D figures have a linear side ratio of $k = 3$, both base and height multiply by $3$, so area scales by $k^2 = 3^2 = 9$. Therefore, $\\text{Area}(Y) = 10 \\times 9 = 90\\text{ cm}^2$.",
+    "verification": {
+      "mode": "expr",
+      "target": "90",
+      "choices": [
+        "13",
+        "30",
+        "60",
+        "90"
+      ]
+    }
+  },
+  {
+    "id": "GEO2_P2_1",
+    "clusterId": "GEO2",
+    "secondaryClusterId": "IES2",
+    "phase": 2,
+    "stem": "In $\\triangle ABC$ shown, segment $\\overline{DE}$ is parallel to base $\\overline{AC}$, where $D$ lies on $\\overline{AB}$ and $E$ lies on $\\overline{BC}$. Given $BD = 4$, $DA = 6$, and the area of $\\triangle DBE$ is $16\\text{ cm}^2$, what is the area of trapezoid $ACED$, in $\\text{cm}^2$?",
+    "diagram": {
+      "kind": "triangle_general",
+      "alt": "Triangle ABC with top vertex B and segment DE parallel to base AC",
+      "pts": [
+        [
+          45,
+          152
+        ],
+        [
+          225,
+          152
+        ],
+        [
+          135,
+          28
+        ]
+      ],
+      "vertexLabels": [
+        "A",
+        "C",
+        "B"
+      ],
+      "extraSegment": {
+        "from": [
+          99,
+          78
+        ],
+        "to": [
+          171,
+          78
+        ],
+        "label": "DE"
+      }
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$24$",
+        "misconceptionTag": "linear_ratio_instead_of_area_square",
+        "diagnosticNote": "Scaled area linearly by $\\frac{10}{4} = 2.5$ ($16 \\times 2.5 = 40$) before subtracting $16$, forgetting to square the similarity ratio."
+      },
+      {
+        "label": "B",
+        "text": "$36$",
+        "misconceptionTag": "part_to_part_similarity_ratio",
+        "diagnosticNote": "Used the part-to-part segment ratio $\\frac{6}{4}$ instead of the full triangle side ratio $\\frac{BA}{BD} = \\frac{4 + 6}{4} = \\frac{10}{4}$.",
+        "implicatedClusterId": "IES2"
+      },
+      {
+        "label": "C",
+        "text": "$84$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\frac{BA}{BD} = \\frac{10}{4} = \\frac{5}{2}$, so $\\text{Area}(\\triangle ABC) = 16 \\times \\frac{25}{4} = 100\\text{ cm}^2$ and trapezoid $ACED = 100 - 16 = 84\\text{ cm}^2$."
+      },
+      {
+        "label": "D",
+        "text": "$100$",
+        "misconceptionTag": "forgot_subtract_inner_triangle",
+        "diagnosticNote": "Found the full area of $\\triangle ABC$ ($100\\text{ cm}^2$) accurately, but forgot to subtract $\\triangle DBE$ ($16\\text{ cm}^2$) to isolate trapezoid $ACED$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Because $\\overline{DE} \\parallel \\overline{AC}$, $\\triangle ABC \\sim \\triangle DBE$. The full side of $\\triangle ABC$ is $BA = BD + DA = 4 + 6 = 10$, so the linear scale factor is $k = \\frac{10}{4} = \\frac{5}{2}$. Area scales by $k^2 = \\frac{25}{4}$, giving $\\text{Area}(\\triangle ABC) = 16 \\times \\frac{25}{4} = 100\\text{ cm}^2$. Subtracting the top triangle leaves $\\text{Area}(ACED) = 100 - 16 = 84\\text{ cm}^2$.",
+    "verification": {
+      "mode": "expr",
+      "target": "84",
+      "choices": [
+        "24",
+        "36",
+        "84",
+        "100"
+      ]
+    }
+  },
+  {
+    "id": "GEO2_P2_2",
+    "clusterId": "GEO2",
+    "phase": 2,
+    "stem": "A rectangular courtyard measuring $18\\text{ ft}$ by $12\\text{ ft}$ encloses a trapezoidal flowerbed with parallel bases of lengths $7\\text{ ft}$ and $11\\text{ ft}$ and a perpendicular height of $6\\text{ ft}$. The rest of the courtyard is paved with stone. What is the area, in square feet, of the stone-paved portion?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$54$",
+        "misconceptionTag": "computed_inner_shape_only",
+        "diagnosticNote": "Computed the trapezoid flowerbed area ($54\\text{ ft}^2$) and stopped before subtracting it from the $216\\text{ ft}^2$ courtyard."
+      },
+      {
+        "label": "B",
+        "text": "$108$",
+        "misconceptionTag": "forgot_divide_by_two_trapezoid",
+        "diagnosticNote": "Forgot to divide by $2$ in the trapezoid formula ($(7 + 11) \\times 6 = 108$), leading to $216 - 108 = 108$."
+      },
+      {
+        "label": "C",
+        "text": "$162$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: rectangle area $18 \\times 12 = 216\\text{ ft}^2$ minus trapezoid area $\\frac{7 + 11}{2} \\times 6 = 54\\text{ ft}^2$ equals $162\\text{ ft}^2$."
+      },
+      {
+        "label": "D",
+        "text": "$270$",
+        "misconceptionTag": "added_cutout_instead_of_subtracting",
+        "diagnosticNote": "Added the inner flowerbed area to the bounding rectangle ($216 + 54 = 270$) instead of subtracting the unshaded cutout."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "First find the outer rectangular courtyard area: $18 \\times 12 = 216\\text{ ft}^2$. Next find the inner trapezoid area using $A = \\frac{b_1 + b_2}{2}h = \\frac{7 + 11}{2} \\times 6 = 9 \\times 6 = 54\\text{ ft}^2$. Subtract the flowerbed from the courtyard: $216 - 54 = 162\\text{ ft}^2$.",
+    "verification": {
+      "mode": "expr",
+      "target": "162",
+      "choices": [
+        "54",
+        "108",
+        "162",
+        "270"
+      ]
+    }
+  },
+  {
+    "id": "GEO3_P1_1",
+    "clusterId": "GEO3",
+    "secondaryClusterId": "FND2",
+    "screenerPillar": "geom_dec_meas",
+    "phase": 1,
+    "stem": "A right triangle has legs of $0.6\\text{ m}$ and $0.8\\text{ m}$, as shown. What is the length of the hypotenuse $c$?",
+    "diagram": {
+      "kind": "right_triangle",
+      "alt": "Right triangle with horizontal leg 0.8 m, vertical leg 0.6 m, and hypotenuse c",
+      "sides": [
+        "0.8 m",
+        "0.6 m",
+        "c"
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\sqrt{0.28}\\text{ m}$",
+        "misconceptionTag": "pythag_subtracted_legs_instead_of_adding",
+        "diagnosticNote": "Subtracted $0.8^2 - 0.6^2 = 0.64 - 0.36 = 0.28$ as if $0.8\\text{ m}$ were the hypotenuse instead of adding the squared legs."
+      },
+      {
+        "label": "B",
+        "text": "$1.0\\text{ m}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $c = \\sqrt{0.6^2 + 0.8^2} = \\sqrt{0.36 + 0.64} = \\sqrt{1.00} = 1.0\\text{ m}$."
+      },
+      {
+        "label": "C",
+        "text": "$1.4\\text{ m}$",
+        "misconceptionTag": "added_legs_without_squaring",
+        "diagnosticNote": "Added the two decimal lengths ($0.6 + 0.8 = 1.4$) cleanly, omitting the squaring and square-root steps of $a^2 + b^2 = c^2$.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "D",
+        "text": "$\\sqrt{10}\\text{ m}$",
+        "misconceptionTag": "decimal_squaring_place_slip",
+        "diagnosticNote": "Set up $c = \\sqrt{a^2 + b^2}$ properly, but misplaced the decimal when squaring tenths ($0.6^2 \\to 3.6$ and $0.8^2 \\to 6.4$, giving $\\sqrt{10}$ instead of $\\sqrt{1.00}$).",
+        "implicatedClusterId": "FND2",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Apply the Pythagorean Theorem $a^2 + b^2 = c^2$: $(0.6)^2 + (0.8)^2 = 0.36 + 0.64 = 1.00$. Taking the square root gives $c = \\sqrt{1.00} = 1.0\\text{ m}$ (also recognizable as a $3\\text{-}4\\text{-}5$ right triangle scaled by $0.2$).",
+    "verification": {
+      "mode": "expr",
+      "target": "1",
+      "choices": [
+        "sqrt(Rational(28, 100))",
+        "1",
+        "Rational(7, 5)",
+        "sqrt(10)"
+      ]
+    }
+  },
+  {
+    "id": "GEO3_P1_2",
+    "clusterId": "GEO3",
+    "phase": 1,
+    "stem": "In the $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ right triangle shown, the hypotenuse has length $12$. What is the length $h$ of the leg opposite the $60^\\circ$ angle?",
+    "diagram": {
+      "kind": "right_triangle",
+      "alt": "Right triangle with 60-degree angle at bottom-left, opposite vertical leg h, and hypotenuse 12",
+      "sides": [
+        "",
+        "h",
+        "12"
+      ],
+      "angleAt": {
+        "corner": "bl",
+        "label": "60°"
+      }
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$6$",
+        "misconceptionTag": "short_leg_instead_of_long_leg_30_60_90",
+        "diagnosticNote": "Found the short leg opposite $30^\\circ$ ($\\frac{12}{2} = 6$) without multiplying by $\\sqrt{3}$ for the longer leg opposite $60^\\circ$."
+      },
+      {
+        "label": "B",
+        "text": "$6\\sqrt{2}$",
+        "misconceptionTag": "confused_45_45_90_with_30_60_90",
+        "diagnosticNote": "Used $\\sqrt{2}$ from the $45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ$ triangle instead of $\\sqrt{3}$ for a $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ triangle."
+      },
+      {
+        "label": "C",
+        "text": "$6\\sqrt{3}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: in a $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ triangle ($s : s\\sqrt{3} : 2s$), $2s = 12 \\implies s = 6$, so the leg opposite $60^\\circ$ is $6\\sqrt{3}$."
+      },
+      {
+        "label": "D",
+        "text": "$12\\sqrt{3}$",
+        "misconceptionTag": "multiplied_hypotenuse_by_sqrt3",
+        "diagnosticNote": "Multiplied the hypotenuse $12$ directly by $\\sqrt{3}$ instead of halving the hypotenuse to find the short leg $s = 6$ first."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "A $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ right triangle has side ratio $s : s\\sqrt{3} : 2s$ opposite $30^\\circ$, $60^\\circ$, and $90^\\circ$. Since the hypotenuse is $2s = 12$, the short leg is $s = 6$, and the leg opposite $60^\\circ$ is $h = 6\\sqrt{3}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "6*sqrt(3)",
+      "choices": [
+        "6",
+        "6*sqrt(2)",
+        "6*sqrt(3)",
+        "12*sqrt(3)"
+      ]
+    }
+  },
+  {
+    "id": "GEO3_P2_1",
+    "clusterId": "GEO3",
+    "secondaryClusterId": "NQ2",
+    "phase": 2,
+    "stem": "In the standard $(x, y)$ coordinate plane shown, what is the exact distance between point $A(-2, 5)$ and point $B(4, -1)$?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Coordinate plane showing segment connecting A(-2, 5) and B(4, -1)",
+      "xRange": [
+        -5,
+        7
+      ],
+      "yRange": [
+        -3,
+        7
+      ],
+      "curves": [
+        {
+          "type": "polyline",
+          "points": [
+            [
+              -2,
+              5
+            ],
+            [
+              4,
+              -1
+            ]
+          ],
+          "accent": true
+        }
+      ],
+      "points": [
+        {
+          "x": -2,
+          "y": 5,
+          "label": "A(-2, 5)"
+        },
+        {
+          "x": 4,
+          "y": -1,
+          "label": "B(4, -1)"
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$2\\sqrt{5}$",
+        "misconceptionTag": "dropped_negative_in_coord_subtraction",
+        "diagnosticNote": "Dropped negative signs when subtracting coordinates ($4 - 2 = 2$ and $5 - 1 = 4 \\implies \\sqrt{20} = 2\\sqrt{5}$) instead of $4 - (-2) = 6$ and $-1 - 5 = -6$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$6\\sqrt{2}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $d = \\sqrt{(4 - (-2))^2 + (-1 - 5)^2} = \\sqrt{36 + 36} = \\sqrt{72} = 6\\sqrt{2}$."
+      },
+      {
+        "label": "C",
+        "text": "$12$",
+        "misconceptionTag": "split_radical_over_addition",
+        "diagnosticNote": "Split the square root across addition ($\\sqrt{36 + 36} \\to 6 + 6 = 12$) or added horizontal and vertical grid steps instead of straight-line distance.",
+        "implicatedClusterId": "NQ2"
+      },
+      {
+        "label": "D",
+        "text": "$36\\sqrt{2}$",
+        "misconceptionTag": "forgot_sqrt_when_factoring_perfect_square",
+        "diagnosticNote": "Found $\\sqrt{72} = \\sqrt{36 \\cdot 2}$ accurately, but pulled $36$ outside the radical without taking its square root ($\\sqrt{36} = 6$).",
+        "implicatedClusterId": "NQ2",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Find the horizontal and vertical legs: $\\Delta x = 4 - (-2) = 6$ and $\\Delta y = -1 - 5 = -6$. By the distance formula, $d = \\sqrt{6^2 + (-6)^2} = \\sqrt{36 + 36} = \\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "6*sqrt(2)",
+      "choices": [
+        "2*sqrt(5)",
+        "6*sqrt(2)",
+        "12",
+        "36*sqrt(2)"
+      ]
+    }
+  },
+  {
+    "id": "GEO3_P2_2",
+    "clusterId": "GEO3",
+    "phase": 2,
+    "stem": "A $25\\text{-foot}$ rigid ladder leans against a vertical wall with its base $7\\text{ feet}$ from the bottom of the wall. If the top of the ladder slides $4\\text{ feet}$ down the wall, how many feet farther from the wall does the base of the ladder move?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$4$",
+        "misconceptionTag": "assumed_equal_vertical_horizontal_slide",
+        "diagnosticNote": "Assumed a $4\\text{-foot}$ drop along the wall causes an equal $4\\text{-foot}$ horizontal shift along the ground."
+      },
+      {
+        "label": "B",
+        "text": "$8$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: initial height is $\\sqrt{25^2 - 7^2} = 24\\text{ ft}$; dropping $4\\text{ ft}$ gives height $20\\text{ ft}$ and new base $\\sqrt{25^2 - 20^2} = 15\\text{ ft}$, moving $15 - 7 = 8\\text{ ft}$ farther."
+      },
+      {
+        "label": "C",
+        "text": "$15$",
+        "misconceptionTag": "gave_new_total_instead_of_change",
+        "diagnosticNote": "Solved accurately for the new distance from the wall ($15\\text{ ft}$), forgetting to subtract the initial $7\\text{ ft}$ to find how much farther it moved."
+      },
+      {
+        "label": "D",
+        "text": "$20$",
+        "misconceptionTag": "stopped_at_new_vertical_height",
+        "diagnosticNote": "Stopped at the ladder's new vertical height up the wall ($24 - 4 = 20\\text{ ft}$) instead of solving for the horizontal base shift."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Initially, the ladder forms a right triangle with hypotenuse $25\\text{ ft}$ and horizontal leg $7\\text{ ft}$, so the initial height up the wall is $\\sqrt{25^2 - 7^2} = \\sqrt{625 - 49} = \\sqrt{576} = 24\\text{ ft}$. Sliding down $4\\text{ ft}$ reduces the height to $20\\text{ ft}$. The new base distance is $\\sqrt{25^2 - 20^2} = \\sqrt{625 - 400} = \\sqrt{225} = 15\\text{ ft}$, which is $15 - 7 = 8\\text{ ft}$ farther from the wall.",
+    "verification": {
+      "mode": "expr",
+      "target": "8",
+      "choices": [
+        "4",
+        "8",
+        "15",
+        "20"
+      ]
+    }
+  },
+  {
+    "id": "GEO4_P1_1",
+    "clusterId": "GEO4",
+    "phase": 1,
+    "stem": "In the circle shown with radius $r = 9\\text{ cm}$, a central angle measures $120^\\circ$. What is the length, in centimeters, of the minor arc intercepted by the $120^\\circ$ angle?",
+    "diagram": {
+      "kind": "circle_sector",
+      "alt": "Circle of radius 9 cm with a 120-degree central angle",
+      "radiusLabel": "r = 9 cm",
+      "centralAngleDeg": 120,
+      "angleLabel": "120°",
+      "shadeSector": false
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$3\\pi$",
+        "misconceptionTag": "used_pi_r_instead_of_2_pi_r",
+        "diagnosticNote": "Omitted the factor of $2$ in circumference $C = 2\\pi r$ (computed $\\frac{120}{360} \\cdot \\pi(9) = 3\\pi$)."
+      },
+      {
+        "label": "B",
+        "text": "$6\\pi$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: arc length $= \\frac{120^\\circ}{360^\\circ} \\cdot 2\\pi(9) = \\frac{1}{3}(18\\pi) = 6\\pi\\text{ cm}$."
+      },
+      {
+        "label": "C",
+        "text": "$18\\pi$",
+        "misconceptionTag": "full_circumference_forgot_angle_fraction",
+        "diagnosticNote": "Computed the full circle circumference $2\\pi(9) = 18\\pi$ without multiplying by $\\frac{120^\\circ}{360^\\circ} = \\frac{1}{3}$."
+      },
+      {
+        "label": "D",
+        "text": "$27\\pi$",
+        "misconceptionTag": "sector_area_instead_of_arc_length",
+        "diagnosticNote": "Used the 2D sector area formula $\\frac{1}{3}\\pi r^2 = 27\\pi$ instead of 1D arc length $\\frac{1}{3}(2\\pi r)$.",
+        "implicatedClusterId": "FND4"
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "A $120^\\circ$ central angle spans $\\frac{120^\\circ}{360^\\circ} = \\frac{1}{3}$ of the circle. Since the full circumference is $C = 2\\pi r = 2\\pi(9) = 18\\pi\\text{ cm}$, the intercepted arc length is $\\frac{1}{3}(18\\pi) = 6\\pi\\text{ cm}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "6*pi",
+      "choices": [
+        "3*pi",
+        "6*pi",
+        "18*pi",
+        "27*pi"
+      ]
+    }
+  },
+  {
+    "id": "GEO4_P1_2",
+    "clusterId": "GEO4",
+    "phase": 1,
+    "stem": "The circle graphed in the standard $(x, y)$ coordinate plane shown has center $(3, -2)$ and radius $5$. Which of the following is an equation of this circle?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Circle in the coordinate plane centered at (3, -2) with radius 5 passing through (8, -2)",
+      "xRange": [
+        -5,
+        11
+      ],
+      "yRange": [
+        -8,
+        4
+      ],
+      "curves": [
+        {
+          "type": "circle",
+          "h": 3,
+          "k": -2,
+          "r": 5,
+          "accent": true
+        }
+      ],
+      "points": [
+        {
+          "x": 3,
+          "y": -2,
+          "label": "(3, -2)"
+        },
+        {
+          "x": 8,
+          "y": -2,
+          "label": "(8, -2)"
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$(x - 3)^2 + (y + 2)^2 = 25$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $(x - h)^2 + (y - k)^2 = r^2$ with $(h, k) = (3, -2)$ and $r = 5$ gives $(x - 3)^2 + (y + 2)^2 = 25$."
+      },
+      {
+        "label": "B",
+        "text": "$(x + 3)^2 + (y - 2)^2 = 25$",
+        "misconceptionTag": "circle_center_sign_reversal",
+        "diagnosticNote": "Reversed the signs of $h$ and $k$ inside $(x - h)^2 + (y - k)^2$; subtracting $-2$ produces $(y + 2)^2$."
+      },
+      {
+        "label": "C",
+        "text": "$(x - 3)^2 + (y + 2)^2 = 5$",
+        "misconceptionTag": "forgot_to_square_radius_in_equation",
+        "diagnosticNote": "Set up the center $(3, -2)$ accurately, but wrote $r = 5$ on the right-hand side instead of $r^2 = 25$."
+      },
+      {
+        "label": "D",
+        "text": "$(x + 3)^2 + (y - 2)^2 = 5$",
+        "misconceptionTag": "center_sign_and_unsquared_radius",
+        "diagnosticNote": "Reversed the center coordinate signs and left $r = 5$ unsquared on the right side."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Substitute center $(h, k) = (3, -2)$ and radius $r = 5$ into standard circle form $(x - h)^2 + (y - k)^2 = r^2$: $(x - 3)^2 + (y - (-2))^2 = 5^2$, which simplifies to $(x - 3)^2 + (y + 2)^2 = 25$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": [
+        "x",
+        "y"
+      ],
+      "target": "(x - 3)**2 + (y + 2)**2 - 25",
+      "choices": [
+        "(x - 3)**2 + (y + 2)**2 - 25",
+        "(x + 3)**2 + (y - 2)**2 - 25",
+        "(x - 3)**2 + (y + 2)**2 - 5",
+        "(x + 3)**2 + (y - 2)**2 - 5"
+      ]
+    }
+  },
+  {
+    "id": "GEO4_P2_1",
+    "clusterId": "GEO4",
+    "secondaryClusterId": "FND1",
+    "phase": 2,
+    "stem": "In the circle shown, the full circle has a circumference of $16\\pi\\text{ cm}$, and the shaded sector has a central angle of $135^\\circ$. What is the area, in $\\text{cm}^2$, of the shaded sector?",
+    "diagram": {
+      "kind": "circle_sector",
+      "alt": "Circle with a shaded 135-degree sector and radius r",
+      "radiusLabel": "r",
+      "centralAngleDeg": 135,
+      "angleLabel": "135°",
+      "shadeSector": true
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$6\\pi$",
+        "misconceptionTag": "arc_length_instead_of_sector_area",
+        "diagnosticNote": "Multiplied $\\frac{135}{360} \\times 16\\pi = 6\\pi$, which gives the 1D arc length rather than the 2D sector area."
+      },
+      {
+        "label": "B",
+        "text": "$24\\pi$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $2\\pi r = 16\\pi \\implies r = 8\\text{ cm}$, so sector area $= \\frac{135}{360} \\cdot \\pi(8^2) = \\frac{3}{8}(64\\pi) = 24\\pi\\text{ cm}^2$."
+      },
+      {
+        "label": "C",
+        "text": "$64\\pi$",
+        "misconceptionTag": "full_circle_area_forgot_sector_fraction",
+        "diagnosticNote": "Found the full circle's area ($\\pi \\cdot 8^2 = 64\\pi$) without multiplying by the sector fraction $\\frac{135^\\circ}{360^\\circ} = \\frac{3}{8}$."
+      },
+      {
+        "label": "D",
+        "text": "$96\\pi$",
+        "misconceptionTag": "diameter_used_as_radius",
+        "diagnosticNote": "Used diameter $16$ as radius $r$ instead of solving $2\\pi r = 16\\pi \\implies r = 8$ ($\\frac{3}{8} \\cdot 16^2\\pi = 96\\pi$)."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "First solve for the radius from circumference: $2\\pi r = 16\\pi \\implies r = 8\\text{ cm}$. The full circle's area is $\\pi r^2 = 64\\pi\\text{ cm}^2$. Reduce the sector fraction $\\frac{135^\\circ}{360^\\circ} = \\frac{3}{8}$ (dividing top and bottom by $45$), then compute $\\frac{3}{8} \\times 64\\pi = 24\\pi\\text{ cm}^2$.",
+    "verification": {
+      "mode": "expr",
+      "target": "24*pi",
+      "choices": [
+        "6*pi",
+        "24*pi",
+        "64*pi",
+        "96*pi"
+      ]
+    }
+  },
+  {
+    "id": "GEO4_P2_2",
+    "clusterId": "GEO4",
+    "secondaryClusterId": "GEO3",
+    "phase": 2,
+    "stem": "In the standard $(x, y)$ coordinate plane, endpoints $P(-1, 2)$ and $Q(7, 8)$ form a diameter of a circle. What is the area of this circle?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$10\\pi$",
+        "misconceptionTag": "circumference_instead_of_area",
+        "diagnosticNote": "Found $r = 5$ accurately, then computed circumference $2\\pi r = 10\\pi$ instead of area $\\pi r^2 = 25\\pi$.",
+        "implicatedClusterId": "FND4"
+      },
+      {
+        "label": "B",
+        "text": "$25\\pi$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: diameter $d = \\sqrt{8^2 + 6^2} = 10 \\implies$ radius $r = 5 \\implies$ area $= \\pi(5^2) = 25\\pi$."
+      },
+      {
+        "label": "C",
+        "text": "$50\\pi$",
+        "misconceptionTag": "halved_d_squared_instead_of_halving_d",
+        "diagnosticNote": "Halved $d^2 = 100$ once ($50\\pi$) instead of halving the diameter first ($r = 5$) and squaring ($r^2 = 25$)."
+      },
+      {
+        "label": "D",
+        "text": "$100\\pi$",
+        "misconceptionTag": "plugged_diameter_into_area_formula",
+        "diagnosticNote": "Plugged the full diameter $d = 10$ directly into $\\pi r^2$ without halving it to get the radius."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Find the length of diameter $\\overline{PQ}$: $d = \\sqrt{(7 - (-1))^2 + (8 - 2)^2} = \\sqrt{8^2 + 6^2} = \\sqrt{64 + 36} = 10$. Halve the diameter immediately to get radius $r = \\frac{10}{2} = 5$, then compute area $A = \\pi r^2 = 25\\pi$.",
+    "verification": {
+      "mode": "expr",
+      "target": "25*pi",
+      "choices": [
+        "10*pi",
+        "25*pi",
+        "50*pi",
+        "100*pi"
+      ]
+    }
+  },
+  {
+    "id": "GEO5_P1_1",
+    "clusterId": "GEO5",
+    "phase": 1,
+    "stem": "A right circular cylinder has a base radius of $r = 3\\text{ cm}$ and a height of $h = 5\\text{ cm}$, as shown. What is the volume of the cylinder, in cubic centimeters?",
+    "diagram": {
+      "kind": "solid_3d",
+      "alt": "Right circular cylinder with base radius 3 cm and height 5 cm",
+      "shape": "cylinder",
+      "labels": {
+        "r": "r = 3 cm",
+        "h": "h = 5 cm"
+      }
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$15\\pi$",
+        "misconceptionTag": "cylinder_forgot_r_squared",
+        "diagnosticNote": "Computed $\\pi r h = 15\\pi$, forgetting to square the radius in the circular base area $\\pi r^2$."
+      },
+      {
+        "label": "B",
+        "text": "$30\\pi$",
+        "misconceptionTag": "lateral_area_instead_of_volume",
+        "diagnosticNote": "Used lateral surface area $2\\pi r h = 30\\pi$ instead of volume $V = \\pi r^2 h$.",
+        "implicatedClusterId": "FND4"
+      },
+      {
+        "label": "C",
+        "text": "$45\\pi$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $V = \\pi r^2 h = \\pi(3^2)(5) = 45\\pi\\text{ cm}^3$."
+      },
+      {
+        "label": "D",
+        "text": "$75\\pi$",
+        "misconceptionTag": "squared_height_instead_of_radius",
+        "diagnosticNote": "Squared the height ($5^2 = 25$) instead of the base radius ($3^2 = 9$)."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Cylinder volume equals circular base area times height: $V = \\pi r^2 h = \\pi(3^2)(5) = 9\\pi \\times 5 = 45\\pi\\text{ cm}^3$.",
+    "verification": {
+      "mode": "expr",
+      "target": "45*pi",
+      "choices": [
+        "15*pi",
+        "30*pi",
+        "45*pi",
+        "75*pi"
+      ]
+    }
+  },
+  {
+    "id": "GEO5_P1_2",
+    "clusterId": "GEO5",
+    "phase": 1,
+    "stem": "Every linear edge length of a rectangular shipping crate is multiplied by $2$. By what factor does the volume of the crate increase?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$2$",
+        "misconceptionTag": "linear_scale_for_3d_volume",
+        "diagnosticNote": "Scaled volume by the 1D linear factor $k = 2$ instead of $k^3 = 8$.",
+        "implicatedClusterId": "FND3"
+      },
+      {
+        "label": "B",
+        "text": "$4$",
+        "misconceptionTag": "area_k2_scale_for_3d_volume",
+        "diagnosticNote": "Used the 2D area scale factor $k^2 = 4$; in 3D, length, width, and height all double, scaling volume by $k^3 = 8$."
+      },
+      {
+        "label": "C",
+        "text": "$6$",
+        "misconceptionTag": "multiplied_3k_instead_of_cubing",
+        "diagnosticNote": "Recognized 3D scaling $2^3$, but evaluated $2^3$ as $3 \\times 2 = 6$ instead of $2 \\times 2 \\times 2 = 8$.",
+        "implicatedClusterId": "NQ1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$8$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: multiplying all three dimensions by $k = 2$ multiplies volume by $k^3 = 2^3 = 8$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "For a rectangular box $V = lwh$, doubling all three dimensions gives $(2l)(2w)(2h) = 2^3 lwh = 8lwh$, so volume increases by a factor of $8$.",
+    "verification": {
+      "mode": "expr",
+      "target": "8",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ]
+    }
+  },
+  {
+    "id": "GEO5_P2_1",
+    "clusterId": "GEO5",
+    "phase": 2,
+    "stem": "A closed rectangular storage box has length $l = 6\\text{ in}$, width $w = 4\\text{ in}$, and height $h = 5\\text{ in}$, as shown. What is the total outer surface area of all $6$ faces of the box, in square inches?",
+    "diagram": {
+      "kind": "solid_3d",
+      "alt": "Closed rectangular box with length 6 in, width 4 in, and height 5 in",
+      "shape": "box",
+      "labels": {
+        "l": "6 in",
+        "w": "4 in",
+        "h": "5 in"
+      }
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$74$",
+        "misconceptionTag": "forgot_double_opposite_box_faces",
+        "diagnosticNote": "Added only three faces ($6\\cdot 4 + 6\\cdot 5 + 4\\cdot 5 = 74$) and forgot to multiply by $2$ for the opposite matching faces."
+      },
+      {
+        "label": "B",
+        "text": "$120$",
+        "misconceptionTag": "volume_instead_of_surface_area",
+        "diagnosticNote": "Multiplied $6 \\times 4 \\times 5 = 120$, which computes 3D volume ($\\text{in}^3$) rather than 2D total surface area ($\\text{in}^2$).",
+        "implicatedClusterId": "FND4"
+      },
+      {
+        "label": "C",
+        "text": "$124$",
+        "misconceptionTag": "omitted_one_face_closed_box",
+        "diagnosticNote": "Included only one $6 \\times 4$ base instead of both top and bottom faces of the closed box."
+      },
+      {
+        "label": "D",
+        "text": "$148$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $S = 2(lw + lh + wh) = 2(24 + 30 + 20) = 2(74) = 148\\text{ in}^2$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "A closed rectangular box has three pairs of congruent rectangular faces: $lw = 6 \\times 4 = 24$, $lh = 6 \\times 5 = 30$, and $wh = 4 \\times 5 = 20$. Summing and doubling gives $S = 2(24 + 30 + 20) = 2(74) = 148\\text{ in}^2$.",
+    "verification": {
+      "mode": "expr",
+      "target": "148",
+      "choices": [
+        "74",
+        "120",
+        "124",
+        "148"
+      ]
+    }
+  },
+  {
+    "id": "GEO5_P2_2",
+    "clusterId": "GEO5",
+    "secondaryClusterId": "ALG1",
+    "phase": 2,
+    "stem": "A cylindrical glass tank with an interior base diameter of $10\\text{ cm}$ is partially filled with water. When a solid metal cube with edge length $5\\text{ cm}$ is completely submerged without overflowing, by how many centimeters does the water level rise?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{5}{4\\pi}$",
+        "misconceptionTag": "diameter_instead_of_radius_cylinder",
+        "diagnosticNote": "Used the $10\\text{ cm}$ diameter as the cylinder's radius ($\\pi \\cdot 10^2 \\cdot \\Delta h = 125$) instead of halving to $r = 5\\text{ cm}$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{5}{\\pi}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: displaced volume is $5^3 = 125\\text{ cm}^3$ and cylinder base area is $\\pi(5^2) = 25\\pi\\text{ cm}^2$, so $\\Delta h = \\frac{125}{25\\pi} = \\frac{5}{\\pi}\\text{ cm}$."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{25}{2\\pi}$",
+        "misconceptionTag": "circumference_instead_of_base_area",
+        "diagnosticNote": "Divided displaced volume $125$ by circumference $2\\pi(5) = 10\\pi$ instead of circular base area $\\pi(5^2) = 25\\pi$."
+      },
+      {
+        "label": "D",
+        "text": "$5\\pi$",
+        "misconceptionTag": "pi_moved_to_numerator_on_division",
+        "diagnosticNote": "Equated $25\\pi \\cdot \\Delta h = 125$ properly, but moved $\\pi$ into the numerator instead of keeping it in the denominator when dividing by $25\\pi$.",
+        "implicatedClusterId": "ALG1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "The submerged cube displaces $V = 5^3 = 125\\text{ cm}^3$ of water. That displaced water forms a cylindrical slice with radius $r = \\frac{10}{2} = 5\\text{ cm}$ and rise $\\Delta h$: $\\pi(5^2)\\Delta h = 125 \\implies 25\\pi\\Delta h = 125 \\implies \\Delta h = \\frac{125}{25\\pi} = \\frac{5}{\\pi}\\text{ cm}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "5/pi",
+      "choices": [
+        "5/(4*pi)",
+        "5/pi",
+        "25/(2*pi)",
+        "5*pi"
+      ]
+    }
+  },
+  {
+    "id": "GEO6_P1_1",
+    "clusterId": "GEO6",
+    "phase": 1,
+    "stem": "In right triangle $\\triangle ABC$ shown, $\\angle B = 90^\\circ$, $AB = 8$, $BC = 15$, and $AC = 17$. For the acute angle $\\theta$ at top vertex $C$, what is $\\tan\\theta$?",
+    "diagram": {
+      "kind": "right_triangle",
+      "alt": "Right triangle ABC with right angle at B, horizontal leg AB = 8, vertical leg BC = 15, hypotenuse AC = 17, and angle theta at top vertex C",
+      "vertices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "sides": [
+        "8",
+        "15",
+        "17"
+      ],
+      "angleAt": {
+        "corner": "tr",
+        "label": "θ"
+      }
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{8}{17}$",
+        "misconceptionTag": "sin_instead_of_tan",
+        "diagnosticNote": "Computed $\\sin\\theta = \\frac{\\text{Opposite}}{\\text{Hypotenuse}} = \\frac{8}{17}$ instead of $\\tan\\theta = \\frac{\\text{Opposite}}{\\text{Adjacent}}$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{8}{15}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: relative to $\\theta$ at vertex $C$, the opposite leg is $AB = 8$ and the adjacent leg is $BC = 15$, so $\\tan\\theta = \\frac{8}{15}$."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{15}{17}$",
+        "misconceptionTag": "cos_instead_of_tan",
+        "diagnosticNote": "Computed $\\cos\\theta = \\frac{\\text{Adjacent}}{\\text{Hypotenuse}} = \\frac{15}{17}$ instead of $\\tan\\theta$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{15}{8}$",
+        "misconceptionTag": "swapped_opp_adj_for_top_angle",
+        "diagnosticNote": "Treated vertical leg $15$ as Opposite; because $\\theta$ is at top corner $C$, horizontal leg $AB = 8$ is Opposite and $BC = 15$ is Adjacent."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Always label Opposite and Adjacent relative to the marked angle $\\theta$. Looking from top vertex $C$, across the triangle is $AB = 8$ (Opposite), and touching $C$ along the right angle is $BC = 15$ (Adjacent). Thus $\\tan\\theta = \\frac{\\text{Opposite}}{\\text{Adjacent}} = \\frac{8}{15}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(8, 15)",
+      "choices": [
+        "Rational(8, 17)",
+        "Rational(8, 15)",
+        "Rational(15, 17)",
+        "Rational(15, 8)"
+      ]
+    }
+  },
+  {
+    "id": "GEO6_P1_2",
+    "clusterId": "GEO6",
+    "phase": 1,
+    "stem": "For an acute angle $\\theta$ in a right triangle, $\\cos\\theta = \\frac{5}{13}$ and $\\sin\\theta = \\frac{12}{13}$. What is the value of $\\sec\\theta$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{5}{12}$",
+        "misconceptionTag": "confused_sec_with_cot",
+        "diagnosticNote": "Formed $\\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta} = \\frac{5}{12}$ instead of the reciprocal $\\sec\\theta = \\frac{1}{\\cos\\theta}$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{12}{5}$",
+        "misconceptionTag": "confused_sec_with_tan",
+        "diagnosticNote": "Formed $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{12}{5}$ instead of $\\sec\\theta = \\frac{1}{\\cos\\theta}$."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{13}{12}$",
+        "misconceptionTag": "paired_sec_with_sin_instead_of_cos",
+        "diagnosticNote": "Took $\\frac{1}{\\sin\\theta} = \\csc\\theta = \\frac{13}{12}$; remember $\\sec\\theta$ pairs with $\\cos\\theta$ ($\\sec = \\frac{1}{\\cos}$), while $\\csc\\theta$ pairs with $\\sin\\theta$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{13}{5}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: secant is the reciprocal of cosine, so $\\sec\\theta = \\frac{1}{\\cos\\theta} = \\frac{13}{5}$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Secant is defined as the reciprocal of cosine: $\\sec\\theta = \\frac{1}{\\cos\\theta}$. Flipping $\\cos\\theta = \\frac{5}{13}$ yields $\\sec\\theta = \\frac{13}{5}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(13, 5)",
+      "choices": [
+        "Rational(5, 12)",
+        "Rational(12, 5)",
+        "Rational(13, 12)",
+        "Rational(13, 5)"
+      ]
+    }
+  },
+  {
+    "id": "GEO6_P2_1",
+    "clusterId": "GEO6",
+    "secondaryClusterId": "ALG1",
+    "phase": 2,
+    "stem": "A surveyor stands $40\\text{ meters}$ horizontally from the base of a vertical radio tower, as shown. From ground level, the angle of elevation to the top of the tower is $52^\\circ$. Which of the following expressions gives the height $h$, in meters, of the radio tower?",
+    "diagram": {
+      "kind": "right_triangle",
+      "alt": "Right triangle with horizontal base 40 m, vertical height h, and 52-degree angle at bottom-left",
+      "sides": [
+        "40 m",
+        "h",
+        ""
+      ],
+      "angleAt": {
+        "corner": "bl",
+        "label": "52°"
+      }
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$40\\sin 52^\\circ$",
+        "misconceptionTag": "used_sin_with_adjacent_leg",
+        "diagnosticNote": "Used $\\sin 52^\\circ = \\frac{\\text{Opp}}{\\text{Hyp}}$, but $40\\text{ m}$ is the horizontal adjacent leg rather than the hypotenuse."
+      },
+      {
+        "label": "B",
+        "text": "$40\\cos 52^\\circ$",
+        "misconceptionTag": "used_cos_instead_of_tan_elevation",
+        "diagnosticNote": "Used cosine instead of tangent to connect the opposite height $h$ and adjacent ground distance $40\\text{ m}$."
+      },
+      {
+        "label": "C",
+        "text": "$40\\tan 52^\\circ$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\tan 52^\\circ = \\frac{h}{40} \\implies h = 40\\tan 52^\\circ$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{40}{\\tan 52^\\circ}$",
+        "misconceptionTag": "inverted_tan_ratio_solving_for_opp",
+        "diagnosticNote": "Inverted the tangent ratio as $\\tan 52^\\circ = \\frac{40}{h}$ (or divided by $\\tan 52^\\circ$ instead of multiplying by $40$).",
+        "implicatedClusterId": "ALG1"
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Relative to the $52^\\circ$ angle of elevation, tower height $h$ is the Opposite leg and $40\\text{ m}$ is the Adjacent leg. Using TOA, $\\tan 52^\\circ = \\frac{h}{40}$. Multiply both sides by $40$ to isolate $h = 40\\tan 52^\\circ$.",
+    "verification": {
+      "mode": "expr",
+      "target": "40*tan(52*pi/180)",
+      "choices": [
+        "40*sin(52*pi/180)",
+        "40*cos(52*pi/180)",
+        "40*tan(52*pi/180)",
+        "40/tan(52*pi/180)"
+      ]
+    }
+  },
+  {
+    "id": "GEO6_P2_2",
+    "clusterId": "GEO6",
+    "secondaryClusterId": "GEO3",
+    "phase": 2,
+    "stem": "For an acute angle $\\theta$, $\\sin\\theta = \\frac{2}{3}$. What is the exact value of $\\tan\\theta$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{\\sqrt{5}}{3}$",
+        "misconceptionTag": "found_cos_instead_of_tan",
+        "diagnosticNote": "Solved for the adjacent leg $\\sqrt{5}$ accurately, then formed $\\cos\\theta = \\frac{\\sqrt{5}}{3}$ instead of $\\tan\\theta = \\frac{2}{\\sqrt{5}}$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{2\\sqrt{13}}{13}$",
+        "misconceptionTag": "added_hyp_and_leg_squares",
+        "diagnosticNote": "Added $3^2 + 2^2 = 13$ instead of subtracting $3^2 - 2^2 = 5$ when finding the missing adjacent leg, then formed $\\tan\\theta$ and rationalized.",
+        "implicatedClusterId": "GEO3",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{2\\sqrt{5}}{5}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\text{Adj} = \\sqrt{3^2 - 2^2} = \\sqrt{5}$, so $\\tan\\theta = \\frac{2}{\\sqrt{5}} = \\frac{2\\sqrt{5}}{5}$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{\\sqrt{5}}{2}$",
+        "misconceptionTag": "inverted_tan_as_adj_over_opp",
+        "diagnosticNote": "Inverted tangent as $\\frac{\\text{Adjacent}}{\\text{Opposite}} = \\frac{\\sqrt{5}}{2}$ ($\\cot\\theta$) instead of $\\frac{\\text{Opposite}}{\\text{Adjacent}}$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Sketch a right triangle with $\\text{Opposite} = 2$ and $\\text{Hypotenuse} = 3$. By the Pythagorean Theorem, $\\text{Adjacent} = \\sqrt{3^2 - 2^2} = \\sqrt{9 - 4} = \\sqrt{5}$. Then $\\tan\\theta = \\frac{\\text{Opposite}}{\\text{Adjacent}} = \\frac{2}{\\sqrt{5}} = \\frac{2\\sqrt{5}}{5}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "2*sqrt(5)/5",
+      "choices": [
+        "sqrt(5)/3",
+        "2*sqrt(13)/13",
+        "2*sqrt(5)/5",
+        "sqrt(5)/2"
+      ]
+    }
+  },
+  {
+    "id": "GEO7_P1_1",
+    "clusterId": "GEO7",
+    "phase": 1,
+    "stem": "An angle measures $\\frac{5\\pi}{6}$ radians. What is the degree measure of this angle?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$75^\\circ$",
+        "misconceptionTag": "pi_as_90_deg_instead_of_180",
+        "diagnosticNote": "Substituted $90^\\circ$ for $\\pi$ instead of $\\pi\\text{ radians} = 180^\\circ$."
+      },
+      {
+        "label": "B",
+        "text": "$150^\\circ$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\frac{5\\pi}{6} \\times \\frac{180^\\circ}{\\pi} = 5 \\times 30^\\circ = 150^\\circ$."
+      },
+      {
+        "label": "C",
+        "text": "$216^\\circ$",
+        "misconceptionTag": "inverted_radian_fraction",
+        "diagnosticNote": "Inverted the fraction to $\\frac{6}{5} \\times 180^\\circ = 216^\\circ$."
+      },
+      {
+        "label": "D",
+        "text": "$300^\\circ$",
+        "misconceptionTag": "pi_as_360_deg_instead_of_180",
+        "diagnosticNote": "Substituted $360^\\circ$ for $\\pi$; a full $360^\\circ$ circle is $2\\pi$ radians, so $\\pi\\text{ radians} = 180^\\circ$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Since $\\pi\\text{ radians} = 180^\\circ$, replace $\\pi$ with $180^\\circ$: $\\frac{5(180^\\circ)}{6} = 5 \\times 30^\\circ = 150^\\circ$.",
+    "verification": {
+      "mode": "expr",
+      "target": "150",
+      "choices": [
+        "75",
+        "150",
+        "216",
+        "300"
+      ]
+    }
+  },
+  {
+    "id": "GEO7_P1_2",
+    "clusterId": "GEO7",
+    "phase": 1,
+    "stem": "What is the period, in radians, of the function $y = -3\\cos(4x) + 1$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{\\pi}{4}$",
+        "misconceptionTag": "used_pi_over_B_instead_of_2pi_over_B",
+        "diagnosticNote": "Divided $\\pi$ by $4$ instead of dividing the full cosine cycle $2\\pi$ by $4$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{\\pi}{2}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: for $y = A\\cos(Bx) + D$, period $= \\frac{2\\pi}{|B|} = \\frac{2\\pi}{4} = \\frac{\\pi}{2}$."
+      },
+      {
+        "label": "C",
+        "text": "$3$",
+        "misconceptionTag": "reported_amplitude_instead_of_period",
+        "diagnosticNote": "Reported the vertical amplitude $|-3| = 3$ rather than the horizontal period $\\frac{2\\pi}{4}$."
+      },
+      {
+        "label": "D",
+        "text": "$8\\pi$",
+        "misconceptionTag": "multiplied_2pi_by_B_instead_of_dividing",
+        "diagnosticNote": "Multiplied $2\\pi \\times 4 = 8\\pi$; multiplying $x$ by $4$ compresses the horizontal period by dividing $2\\pi$ by $4$.",
+        "implicatedClusterId": "FNC4"
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "For $y = A\\cos(Bx) + D$, the base period $2\\pi$ is compressed horizontally by $|B| = 4$: $\\text{Period} = \\frac{2\\pi}{4} = \\frac{\\pi}{2}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "pi/2",
+      "choices": [
+        "pi/4",
+        "pi/2",
+        "3",
+        "8*pi"
+      ]
+    }
+  },
+  {
+    "id": "GEO7_P2_1",
+    "clusterId": "GEO7",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "On the unit circle $x^2 + y^2 = 1$ shown in the standard $(x, y)$ coordinate plane, the terminal ray of angle $\\theta$ lies in Quadrant II ($\\frac{\\pi}{2} < \\theta < \\pi$) and $\\sin\\theta = \\frac{3}{5}$. What is the value of $\\cos\\theta$?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Unit circle centered at origin with terminal ray in Quadrant II to point P(cos theta, 3/5)",
+      "xRange": [
+        -2,
+        2
+      ],
+      "yRange": [
+        -1.5,
+        1.5
+      ],
+      "curves": [
+        {
+          "type": "circle",
+          "h": 0,
+          "k": 0,
+          "r": 1
+        },
+        {
+          "type": "polyline",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              -0.8,
+              0.6
+            ]
+          ],
+          "accent": true
+        }
+      ],
+      "points": [
+        {
+          "x": -0.8,
+          "y": 0.6,
+          "label": "P(cos θ, 3/5)"
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-\\frac{4}{5}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\cos^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$, and in Quadrant II the $x$-coordinate $\\cos\\theta$ is negative, giving $-\\frac{4}{5}$."
+      },
+      {
+        "label": "B",
+        "text": "$-\\frac{2}{5}$",
+        "misconceptionTag": "unsquared_sin_plus_cos_equals_1",
+        "diagnosticNote": "Subtracted $1 - \\frac{3}{5} = \\frac{2}{5}$ without squaring; the identity is $\\sin^2\\theta + \\cos^2\\theta = 1$, not $\\sin\\theta + |\\cos\\theta| = 1$."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{4}{5}$",
+        "misconceptionTag": "missed_quadrant_ii_negative_cosine",
+        "diagnosticNote": "Applied $\\sin^2\\theta + \\cos^2\\theta = 1$ accurately to get magnitude $\\frac{4}{5}$, but missed that $\\cos\\theta < 0$ in Quadrant II."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{16}{25}$",
+        "misconceptionTag": "forgot_sqrt_and_quadrant_sign",
+        "diagnosticNote": "Stopped at $\\cos^2\\theta = \\frac{16}{25}$ without taking the square root or applying the Quadrant II negative sign."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Use the Pythagorean identity $\\sin^2\\theta + \\cos^2\\theta = 1$: $\\left(\\frac{3}{5}\\right)^2 + \\cos^2\\theta = 1 \\implies \\cos^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$, so $\\cos\\theta = \\pm\\frac{4}{5}$. Because Quadrant II lies to the left of the $y$-axis where $x < 0$, $\\cos\\theta = -\\frac{4}{5}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(-4, 5)",
+      "choices": [
+        "Rational(-4, 5)",
+        "Rational(-2, 5)",
+        "Rational(4, 5)",
+        "Rational(16, 25)"
+      ]
+    }
+  },
+  {
+    "id": "GEO7_P2_2",
+    "clusterId": "GEO7",
+    "secondaryClusterId": "FNC4",
+    "phase": 2,
+    "stem": "The water depth $d(t)$, in feet, at a harbor pier $t$ hours after midnight is modeled by $d(t) = A\\cos(Bt) + D$ with $A > 0$ and $B > 0$. High tide reaches a maximum depth of $14\\text{ feet}$ at $t = 0$, and the next low tide reaches a minimum depth of $6\\text{ feet}$ at $t = 6\\text{ hours}$. Which function models $d(t)$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$4\\cos\\left(\\frac{\\pi}{6}t\\right) + 10$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: amplitude $A = \\frac{14 - 6}{2} = 4$, midline $D = \\frac{14 + 6}{2} = 10$, and full period $T = 2(6) = 12\\text{ hr} \\implies B = \\frac{2\\pi}{12} = \\frac{\\pi}{6}$."
+      },
+      {
+        "label": "B",
+        "text": "$4\\cos\\left(\\frac{\\pi}{3}t\\right) + 10$",
+        "misconceptionTag": "half_cycle_treated_as_full_period",
+        "diagnosticNote": "Treated the $6\\text{-hour}$ half-cycle from peak to trough as the full period ($B = \\frac{2\\pi}{6} = \\frac{\\pi}{3}$); a full peak-to-peak cycle takes $12\\text{ hours}$."
+      },
+      {
+        "label": "C",
+        "text": "$8\\cos\\left(\\frac{\\pi}{6}t\\right) + 10$",
+        "misconceptionTag": "peak_to_trough_instead_of_half_amplitude",
+        "diagnosticNote": "Used the full vertical swing $14 - 6 = 8$ as amplitude $A$ instead of half the distance from max to min ($\\frac{14 - 6}{2} = 4$)."
+      },
+      {
+        "label": "D",
+        "text": "$4\\cos\\left(\\frac{\\pi}{12}t\\right) + 6$",
+        "misconceptionTag": "minimum_as_midline_and_pi_over_T",
+        "diagnosticNote": "Set midline $D$ to the minimum depth $6$ instead of the average $10$, and used $\\frac{\\pi}{12}$ instead of $\\frac{2\\pi}{12}$ for $B$.",
+        "implicatedClusterId": "FNC4"
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Amplitude is half the total vertical range: $A = \\frac{14 - 6}{2} = 4$. The vertical midline is the average of max and min: $D = \\frac{14 + 6}{2} = 10$. Going from high tide ($t = 0$) to the next low tide ($t = 6$) is half a cycle, so the full period is $T = 12\\text{ hours}$ and $B = \\frac{2\\pi}{12} = \\frac{\\pi}{6}$, giving $d(t) = 4\\cos\\left(\\frac{\\pi}{6}t\\right) + 10$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": [
+        "t"
+      ],
+      "target": "4*cos(pi*t/6) + 10",
+      "choices": [
+        "4*cos(pi*t/6) + 10",
+        "4*cos(pi*t/3) + 10",
+        "8*cos(pi*t/6) + 10",
+        "4*cos(pi*t/12) + 6"
+      ]
+    }
+  }
+]

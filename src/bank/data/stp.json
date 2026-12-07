@@ -1,0 +1,361 @@
+[
+  {
+    "id": "STP1_P1_1",
+    "clusterId": "STP1",
+    "phase": 1,
+    "stem": "What is the median of the following $6$ quiz scores? $$18,\\; 11,\\; 30,\\; 14,\\; 19,\\; 10$$",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$16$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: sorted scores are $10, 11, 14, 18, 19, 30$, and the average of the two middle values is $\\frac{14 + 18}{2} = 16$."
+      },
+      {
+        "label": "B",
+        "text": "$17$",
+        "misconceptionTag": "computed_mean_instead_of_median",
+        "diagnosticNote": "Computed the arithmetic mean ($\\frac{102}{6} = 17$) instead of sorting to find the middle median value."
+      },
+      {
+        "label": "C",
+        "text": "$20$",
+        "misconceptionTag": "computed_range_instead_of_median",
+        "diagnosticNote": "Subtracted the lowest score from the highest score ($30 - 10 = 20$), which is the range rather than the median."
+      },
+      {
+        "label": "D",
+        "text": "$22$",
+        "misconceptionTag": "forgot_to_sort_before_median",
+        "diagnosticNote": "Averaged the middle two numbers as printed ($\\frac{30 + 14}{2} = 22$) without sorting the list in order first."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Always sort the data from least to greatest first: $10, 11, 14, 18, 19, 30$. Because there are $n = 6$ (an even number of) values, the median is the average of the $3\\text{rd}$ and $4\\text{th}$ values: $\\frac{14 + 18}{2} = 16$.",
+    "verification": {
+      "mode": "expr",
+      "target": "16",
+      "choices": ["16", "17", "20", "22"]
+    }
+  },
+  {
+    "id": "STP1_P1_2",
+    "clusterId": "STP1",
+    "secondaryClusterId": "IES2",
+    "phase": 1,
+    "stem": "In a study hall, $10$ juniors averaged $80$ points on a practice test, and $30$ seniors averaged $92$ points on the same test. What was the mean score for all $40$ students combined?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$83$",
+        "misconceptionTag": "swapped_group_weights",
+        "diagnosticNote": "Reversed the group sizes ($\\frac{30(80) + 10(92)}{40} = 83$), weighting the smaller junior group three times as heavily."
+      },
+      {
+        "label": "B",
+        "text": "$86$",
+        "misconceptionTag": "unweighted_average_of_averages",
+        "diagnosticNote": "Averaged $80$ and $92$ equally ($\\frac{80 + 92}{2} = 86$), ignoring that there are three times as many seniors as juniors."
+      },
+      {
+        "label": "C",
+        "text": "$88$",
+        "misconceptionTag": "part_to_part_weight_slip",
+        "diagnosticNote": "Weighted using the part-to-part ratio $\\frac{10}{30} = \\frac{1}{3}$ ($92 - \\frac{1}{3}\\cdot 12 = 88$) instead of the part-to-whole share $\\frac{10}{40} = \\frac{1}{4}$.",
+        "implicatedClusterId": "IES2",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$89$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: total points $= 10(80) + 30(92) = 800 + 2760 = 3560$, and $\\frac{3560}{40} = 89$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Convert each group's average into its total points: $10 \\times 80 = 800$ points for juniors and $30 \\times 92 = 2760$ points for seniors. Divide the combined total by all $40$ students: $\\frac{800 + 2760}{40} = \\frac{3560}{40} = 89$.",
+    "verification": {
+      "mode": "expr",
+      "target": "89",
+      "choices": ["83", "86", "88", "89"]
+    }
+  },
+  {
+    "id": "STP1_P2_1",
+    "clusterId": "STP1",
+    "phase": 2,
+    "stem": "The frequency table below summarizes the number of tutoring sessions attended last month by all $25$ students in a math club. What is the median number of sessions attended by the $25$ students?",
+    "diagram": {
+      "kind": "data_table",
+      "caption": "Tutoring Sessions Attended ($25$ Students)",
+      "headers": ["Sessions Attended", "Number of Students"],
+      "rows": [
+        ["1", "2"],
+        ["2", "1"],
+        ["3", "5"],
+        ["4", "9"],
+        ["5", "8"]
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$3$",
+        "misconceptionTag": "middle_row_ignoring_frequency_weights",
+        "diagnosticNote": "Picked the middle table row ($3$ sessions) without counting student frequencies; only $2 + 1 + 5 = 8$ students attended $3$ or fewer sessions."
+      },
+      {
+        "label": "B",
+        "text": "$3.8$",
+        "misconceptionTag": "computed_mean_instead_of_median",
+        "diagnosticNote": "Computed the weighted mean ($\\frac{1(2)+2(1)+3(5)+4(9)+5(8)}{25} = \\frac{95}{25} = 3.8$) instead of the median."
+      },
+      {
+        "label": "C",
+        "text": "$4$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: the median of $25$ ordered values is the $13\\text{th}$ student; cumulative counts reach $8$ at $3$ sessions and $17$ at $4$ sessions, placing the $13\\text{th}$ student at $4$."
+      },
+      {
+        "label": "D",
+        "text": "$5$",
+        "misconceptionTag": "median_of_frequencies_instead_of_values",
+        "diagnosticNote": "Sorted the five frequency counts ($1, 2, 5, 8, 9$) and took their middle value ($5$) instead of finding the $13\\text{th}$ student's session count."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "For $n = 25$ ordered students, the median is the $\\frac{25 + 1}{2} = 13\\text{th}$ student. Track cumulative students from the top row: $2$ students at $1$ session, $2 + 1 = 3$ at $\\le 2$ sessions, $3 + 5 = 8$ at $\\le 3$ sessions, and $8 + 9 = 17$ at $\\le 4$ sessions. Students $9$ through $17$ (including the $13\\text{th}$ student) attended $4$ sessions.",
+    "verification": {
+      "mode": "expr",
+      "target": "4",
+      "choices": ["3", "Rational(19, 5)", "4", "5"]
+    }
+  },
+  {
+    "id": "STP1_P2_2",
+    "clusterId": "STP1",
+    "secondaryClusterId": "ALG1",
+    "phase": 2,
+    "stem": "Maya has an average (arithmetic mean) score of $84$ across her first $4$ biology exams. She has $2$ exams remaining and wants an overall average of $87$ across all $6$ exams. If she scores $4$ points higher on her $6\\text{th}$ exam than on her $5\\text{th}$ exam, what score must she earn on her $6\\text{th}$ exam?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$91$",
+        "misconceptionTag": "solved_for_wrong_variable_x_vs_x_plus_4",
+        "diagnosticNote": "Used totals accurately to solve $x + (x + 4) = 186 \\implies x = 91$, which is the $5\\text{th}$ exam score rather than the $6\\text{th}$ exam score ($91 + 4 = 95$).",
+        "implicatedClusterId": "ALG1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$92$",
+        "misconceptionTag": "unweighted_group_mean_setup",
+        "diagnosticNote": "Averaged the $4$-exam mean ($84$) and $2$-exam mean ($M$) with equal weight ($\\frac{84 + M}{2} = 87 \\implies M = 90$), giving $88$ and $92$."
+      },
+      {
+        "label": "C",
+        "text": "$93$",
+        "misconceptionTag": "ignored_difference_between_final_two_scores",
+        "diagnosticNote": "Found the required mean of the final two exams ($\\frac{522 - 336}{2} = 93$) without accounting for the $4$-point gap between them."
+      },
+      {
+        "label": "D",
+        "text": "$95$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: needed total $= 6(87) = 522$; remaining sum $= 522 - 4(84) = 186$; $x + (x + 4) = 186 \\implies x = 91$, so the $6\\text{th}$ exam is $95$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Use $\\text{Sum} = \\text{Mean} \\times \\text{Count}$: Maya's first $4$ exams sum to $4 \\times 84 = 336$, and all $6$ exams must sum to $6 \\times 87 = 522$. Her last $2$ exams must therefore sum to $522 - 336 = 186$. Let the $5\\text{th}$ exam be $x$ and the $6\\text{th}$ exam be $x + 4$: $x + (x + 4) = 186 \\implies 2x = 182 \\implies x = 91$, so the $6\\text{th}$ exam score is $91 + 4 = 95$.",
+    "verification": {
+      "mode": "expr",
+      "target": "95",
+      "choices": ["91", "92", "93", "95"]
+    }
+  },
+  {
+    "id": "STP2_P1_1",
+    "clusterId": "STP2",
+    "secondaryClusterId": "FND1",
+    "screenerPillar": "stat_pct_prob",
+    "phase": 1,
+    "stem": "The two-way table shows $80$ juniors and seniors enrolled in either Choir or Band. If one student from the table is selected at random, what is the probability that the student is in Choir, given that the student is a Junior?",
+    "diagram": {
+      "kind": "data_table",
+      "caption": "Music Program Enrollment by Grade",
+      "headers": ["Grade", "Choir", "Band", "Total"],
+      "rows": [
+        ["Juniors", "16", "20", "36"],
+        ["Seniors", "18", "26", "44"],
+        ["Total", "34", "46", "80"]
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{1}{5}$",
+        "misconceptionTag": "divided_by_grand_total_instead_of_conditional",
+        "diagnosticNote": "Divided $16$ by the grand total of $80$ students ($\\frac{16}{80} = \\frac{1}{5}$) instead of restricting the denominator to the $36$ Juniors.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{1}{3}$",
+        "misconceptionTag": "improper_digit_cancellation_reduction",
+        "diagnosticNote": "Identified the conditional fraction $\\frac{16}{36}$ properly, then improperly reduced by canceling the ones digit $6$ in $16$ and $36$ instead of dividing both by their common factor $4$.",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{4}{9}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: restricting to the $36$ Juniors, $16$ are in Choir, giving $\\frac{16}{36} = \\frac{4}{9}$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{4}{5}$",
+        "misconceptionTag": "part_to_part_ratio_instead_of_fraction",
+        "diagnosticNote": "Restricted properly to the Junior row, but formed a part-to-part ratio of Choir to Band ($\\frac{16}{20} = \\frac{4}{5}$) instead of part-to-whole ($\\frac{16}{36}$).",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "The condition 'given that the student is a Junior' restricts the sample space strictly to the Junior row subtotal of $36$ students. Among those $36$ Juniors, $16$ are in Choir, so the probability is $\\frac{16}{36}$. Dividing numerator and denominator by $4$ gives $\\frac{4}{9}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(4, 9)",
+      "choices": ["Rational(1, 5)", "Rational(1, 3)", "Rational(4, 9)", "Rational(4, 5)"]
+    }
+  },
+  {
+    "id": "STP2_P1_2",
+    "clusterId": "STP2",
+    "phase": 1,
+    "stem": "A locker passcode consists of $1$ letter chosen from $\\{\\text{A, B, C, D, E}\\}$ followed by $2$ digits, where each digit can be any integer from $0$ through $9$ (repeats allowed). How many distinct passcodes are possible?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$25$",
+        "misconceptionTag": "added_slots_instead_of_multiplying",
+        "diagnosticNote": "Added the options ($5 + 10 + 10 = 25$) instead of multiplying the choices across independent positions."
+      },
+      {
+        "label": "B",
+        "text": "$405$",
+        "misconceptionTag": "counted_0_to_9_as_9_digits",
+        "diagnosticNote": "Multiplied across slots properly, but counted $0$ through $9$ as $9$ digits ($5 \\times 9 \\times 9 = 405$) instead of $10$ digits.",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$450$",
+        "misconceptionTag": "disallowed_repeats_when_allowed",
+        "diagnosticNote": "Reduced the second digit slot to $9$ choices ($5 \\times 10 \\times 9 = 450$) even though repeated digits are allowed."
+      },
+      {
+        "label": "D",
+        "text": "$500$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $5$ letter choices $\\times 10$ first-digit choices $\\times 10$ second-digit choices $= 500$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "By the Fundamental Counting Principle, multiply the number of choices for each independent position: $5$ letters ($\\text{A–E}$) $\\times 10$ digits ($0\\text{–}9$) $\\times 10$ digits ($0\\text{–}9$) $= 500$ passcodes.",
+    "verification": {
+      "mode": "expr",
+      "target": "500",
+      "choices": ["25", "405", "450", "500"]
+    }
+  },
+  {
+    "id": "STP2_P2_1",
+    "clusterId": "STP2",
+    "phase": 2,
+    "stem": "The table classifies $60$ conference attendees by registration tier and workshop track. If one attendee is chosen at random from all $60$ attendees, what is the probability that the attendee has a Student registration OR is in the AI track (or both)?",
+    "diagram": {
+      "kind": "data_table",
+      "caption": "Conference Attendees by Tier and Track",
+      "headers": ["Tier", "AI", "Cloud", "Security", "Total"],
+      "rows": [
+        ["Student", "11", "7", "6", "24"],
+        ["Professional", "9", "15", "12", "36"],
+        ["Total", "20", "22", "18", "60"]
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{11}{60}$",
+        "misconceptionTag": "intersection_and_instead_of_union_or",
+        "diagnosticNote": "Computed $P(\\text{Student AND AI}) = \\frac{11}{60}$ instead of the union $P(\\text{Student OR AI})$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{11}{30}$",
+        "misconceptionTag": "excluded_both_xor_instead_of_inclusive_or",
+        "diagnosticNote": "Subtracted the $11$-person overlap twice ($\\frac{24 + 20 - 22}{60} = \\frac{22}{60} = \\frac{11}{30}$), excluding attendees who are both Student and AI."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{11}{20}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $P(\\text{Student or AI}) = \\frac{24 + 20 - 11}{60} = \\frac{33}{60} = \\frac{11}{20}$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{11}{15}$",
+        "misconceptionTag": "double_counted_union_overlap",
+        "diagnosticNote": "Added $\\frac{24}{60} + \\frac{20}{60} = \\frac{44}{60} = \\frac{11}{15}$ without subtracting the $11$ Student-AI attendees counted in both totals."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Use the addition rule $P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$: there are $24$ Student attendees, $20$ AI-track attendees, and $11$ attendees in the overlap cell (both Student and AI). Thus $P = \\frac{24 + 20 - 11}{60} = \\frac{33}{60} = \\frac{11}{20}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(11, 20)",
+      "choices": ["Rational(11, 60)", "Rational(11, 30)", "Rational(11, 20)", "Rational(11, 15)"]
+    }
+  },
+  {
+    "id": "STP2_P2_2",
+    "clusterId": "STP2",
+    "secondaryClusterId": "FND1",
+    "phase": 2,
+    "stem": "A jar contains $4$ red marbles and $6$ blue marbles. Two marbles are drawn one after the other at random without replacement. What is the probability that both marbles drawn are red?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{3}{25}$",
+        "misconceptionTag": "reduced_numerator_only_without_replacement",
+        "diagnosticNote": "Reduced the red count from $4$ to $3$ on the second draw, but left the total denominator at $10$ instead of $9$ ($\\frac{4}{10} \\times \\frac{3}{10} = \\frac{3}{25}$)."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{2}{15}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\frac{4}{10} \\times \\frac{3}{9} = \\frac{12}{90} = \\frac{2}{15}$."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{4}{25}$",
+        "misconceptionTag": "with_replacement_instead_of_without",
+        "diagnosticNote": "Computed $\\frac{4}{10} \\times \\frac{4}{10} = \\frac{4}{25}$, treating the second draw as if the first red marble had been put back."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{11}{15}$",
+        "misconceptionTag": "added_sequential_probabilities_instead_of_multiplying",
+        "diagnosticNote": "Added the two sequential probabilities ($\\frac{4}{10} + \\frac{3}{9} = \\frac{11}{15}$) instead of multiplying for 'both red'."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Initially there are $4 + 6 = 10$ marbles, so $P(\\text{1st red}) = \\frac{4}{10}$. Without replacement, $3$ red marbles remain out of $9$ total marbles, so $P(\\text{2nd red} \\mid \\text{1st red}) = \\frac{3}{9}$. Multiply sequential events: $\\frac{4}{10} \\times \\frac{3}{9} = \\frac{12}{90} = \\frac{2}{15}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(2, 15)",
+      "choices": ["Rational(3, 25)", "Rational(2, 15)", "Rational(4, 25)", "Rational(11, 15)"]
+    }
+  }
+]

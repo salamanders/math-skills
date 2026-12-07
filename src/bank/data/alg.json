@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "ALG1-P1-1",
+    "clusterId": "ALG1",
+    "secondaryClusterId": "FND1",
+    "screenerPillar": "rate_prop_linear",
+    "phase": 1,
+    "stem": "What value of $x$ satisfies the equation $\\frac{x}{3} + \\frac{x}{4} = 7$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{7}{12}$",
+        "misconceptionTag": "stopped_at_combined_coefficient",
+        "diagnosticNote": "You added $\\frac{1}{3} + \\frac{1}{4} = \\frac{7}{12}$ accurately to get $\\frac{7}{12}x = 7$, then reported the coefficient $\\frac{7}{12}$ instead of multiplying both sides by its reciprocal $\\frac{12}{7}$.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "B",
+        "text": "$1$",
+        "misconceptionTag": "forgot_lcd_on_rhs",
+        "diagnosticNote": "Clearing denominators by multiplying the left side by $12$ gives $4x + 3x = 7x$, so you must also multiply the right side $7$ by $12$ to get $7x = 84$ (not $7x = 7$).",
+        "implicatedClusterId": "FND1"
+      },
+      {
+        "label": "C",
+        "text": "$12$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Combining $\\frac{4x}{12} + \\frac{3x}{12} = \\frac{7x}{12} = 7$ (or multiplying every term by $12$ to get $4x + 3x = 84$) gives $x = 12$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{49}{2}$",
+        "misconceptionTag": "added_denominators_straight_across",
+        "diagnosticNote": "You isolated $x$ cleanly from $\\frac{2x}{7} = 7$, so your linear equation solving is solid—just remember fractions require a common denominator ($\\frac{x}{3} + \\frac{x}{4} = \\frac{7x}{12}$, never $\\frac{2x}{7}$).",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Multiply every term on both sides by the least common denominator $12$: $12\\left(\\frac{x}{3}\\right) + 12\\left(\\frac{x}{4}\\right) = 12(7) \\implies 4x + 3x = 84 \\implies 7x = 84 \\implies x = 12$.",
+    "verification": {
+      "mode": "expr",
+      "target": "12",
+      "choices": ["Rational(7, 12)", "1", "12", "Rational(49, 2)"]
+    }
+  },
+  {
+    "id": "ALG1-P1-2",
+    "clusterId": "ALG1",
+    "secondaryClusterId": "IES1",
+    "phase": 1,
+    "stem": "What value of $x$ satisfies the equation $9 - 3(x - 2) = 12$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-3$",
+        "misconceptionTag": "missed_negative_distribution_sign",
+        "diagnosticNote": "You isolated $x$ properly after expanding, but $-3(x - 2)$ distributes as $-3x + 6$ rather than $-3x - 6$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$1$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Distributing $-3$ across $(x - 2)$ yields $9 - 3x + 6 = 12$, so $15 - 3x = 12$ and $x = 1$."
+      },
+      {
+        "label": "C",
+        "text": "$4$",
+        "misconceptionTag": "subtracted_before_multiplying",
+        "diagnosticNote": "Order of operations requires distributing $-3$ into $(x - 2)$ before combining with $9$; subtracting $9 - 3 = 6$ first creates $6(x - 2) = 12$.",
+        "implicatedClusterId": "IES1"
+      },
+      {
+        "label": "D",
+        "text": "$9$",
+        "misconceptionTag": "inverse_operation_sign_error",
+        "diagnosticNote": "From $15 - 3x = 12$, subtracting $15$ gives $-3x = -3$, not $3x = 27$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Distribute $-3$ across both terms inside the parentheses: $9 - 3x + 6 = 12$. Combine constants to get $15 - 3x = 12$, subtract $15$ from both sides to get $-3x = -3$, and divide by $-3$ to obtain $x = 1$.",
+    "verification": {
+      "mode": "expr",
+      "target": "1",
+      "choices": ["-3", "1", "4", "9"]
+    }
+  },
+  {
+    "id": "ALG1-P2-1",
+    "clusterId": "ALG1",
+    "phase": 2,
+    "stem": "A moving company charges a flat fee of $\\$84$ for a one-day truck rental, which includes the first $20$ miles driven, plus $\\$1.50$ for each additional mile beyond $20$ miles. If Elena's rental charge before tax was $\\$138$, how many total miles did she drive?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$16$",
+        "misconceptionTag": "reversed_threshold_offset",
+        "diagnosticNote": "Writing $84 + 1.50(m + 20) = 138$ subtracts $20$ from $36$ instead of modeling miles beyond $20$ as $(m - 20)$."
+      },
+      {
+        "label": "B",
+        "text": "$36$",
+        "misconceptionTag": "forgot_included_base_miles",
+        "diagnosticNote": "She paid for $36$ additional miles beyond the threshold ($54 \\div 1.50 = 36$), so you still need to add the $20$ miles included in the $\\$84$ flat fee."
+      },
+      {
+        "label": "C",
+        "text": "$56$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Modeling total miles $m$ via $84 + 1.50(m - 20) = 138$ gives $m - 20 = 36$, so $m = 56$ total miles."
+      },
+      {
+        "label": "D",
+        "text": "$92$",
+        "misconceptionTag": "ignored_fixed_base_fee",
+        "diagnosticNote": "Dividing the entire $\\$138$ bill by $\\$1.50$ ignores the $\\$84$ flat rental fee."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Let $m$ be the total miles driven ($m \\ge 20$). The additional miles beyond $20$ cost $1.50(m - 20)$, so $84 + 1.50(m - 20) = 138$. Subtract $84$ to get $1.50(m - 20) = 54$, divide by $1.50$ to get $m - 20 = 36$, and add $20$ to find $m = 56$.",
+    "verification": {
+      "mode": "expr",
+      "target": "56",
+      "choices": ["16", "36", "56", "92"]
+    }
+  },
+  {
+    "id": "ALG1-P2-2",
+    "clusterId": "ALG1",
+    "secondaryClusterId": "FND1",
+    "phase": 2,
+    "stem": "The area $A$ of a trapezoid with height $h$ and parallel base lengths $b$ and $c$ is given by $A = \\frac{1}{2}h(b + c)$. Which of the following expressions gives $b$ in terms of $A$, $h$, and $c$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{2A}{h} - c$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Multiplying both sides by $2$, dividing by $h$, and subtracting $c$ isolates $b = \\frac{2A}{h} - c$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{2A - c}{h}$",
+        "misconceptionTag": "subtracted_grouped_term_before_dividing",
+        "diagnosticNote": "Because $h$ multiplies the entire quantity $(b + c)$ in $2A = h(b + c)$, you must divide by $h$ before subtracting $c$."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{A}{2h} - c$",
+        "misconceptionTag": "divided_instead_of_multiplying_reciprocal",
+        "diagnosticNote": "You isolated $(b + c)$ and subtracted $c$ in the right order, but clearing the factor of $\\frac{1}{2}$ multiplies $A$ by $2$ rather than dividing $A$ by $2$.",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{2A}{h} + c$",
+        "misconceptionTag": "inverse_addition_sign_error",
+        "diagnosticNote": "Isolating $b$ from $\\frac{2A}{h} = b + c$ requires subtracting $c$ from both sides rather than adding $c$.",
+        "implicatedClusterId": "IES1"
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Start with $A = \\frac{1}{2}h(b + c)$. Multiply both sides by $2$ to clear the fraction: $2A = h(b + c)$. Divide both sides by $h$: $\\frac{2A}{h} = b + c$. Subtract $c$ from both sides to isolate $b = \\frac{2A}{h} - c$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["+A", "+h", "+c"],
+      "target": "2*A/h - c",
+      "choices": ["2*A/h - c", "(2*A - c)/h", "A/(2*h) - c", "2*A/h + c"]
+    }
+  },
+  {
+    "id": "ALG2-P1-1",
+    "clusterId": "ALG2",
+    "secondaryClusterId": "IES1",
+    "phase": 1,
+    "stem": "Which inequality represents the complete solution set of $5 - 4x \\ge 17$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$x \\ge -3$",
+        "misconceptionTag": "forgot_inequality_flip_on_negative_division",
+        "diagnosticNote": "You solved $-4x = 12 \\implies x = -3$ cleanly, but dividing both sides of an inequality by a negative number ($-4$) must reverse $\\ge$ to $\\le$.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "B",
+        "text": "$x \\le -3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Subtracting $5$ gives $-4x \\ge 12$, and dividing by $-4$ flips the inequality direction to $x \\le -3$."
+      },
+      {
+        "label": "C",
+        "text": "$x \\le 3$",
+        "misconceptionTag": "negative_division_sign_slip",
+        "diagnosticNote": "You remembered to flip $\\ge$ to $\\le$ when dividing by $-4$, but $12 \\div (-4) = -3$, not $+3$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$x \\ge -\\frac{11}{2}$",
+        "misconceptionTag": "added_constant_and_missed_flip",
+        "diagnosticNote": "Subtract $5$ from $17$ to get $-4x \\ge 12$ (rather than adding $5 + 17 = 22$), and flip $\\ge$ to $\\le$ when dividing by $-4$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Subtract $5$ from both sides: $-4x \\ge 12$. Divide both sides by $-4$ and reverse the inequality sign because the divisor is negative: $x \\le -3$.",
+    "verification": {
+      "mode": "tuple",
+      "target": "Tuple(-oo, -3)",
+      "choices": [
+        "Tuple(-3, oo)",
+        "Tuple(-oo, -3)",
+        "Tuple(-oo, 3)",
+        "Tuple(Rational(-11, 2), oo)"
+      ]
+    }
+  },
+  {
+    "id": "ALG2-P1-2",
+    "clusterId": "ALG2",
+    "secondaryClusterId": "ALG1",
+    "phase": 1,
+    "stem": "What are all real values of $x$ that satisfy $|2x - 3| = 7$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$x = 5$ only",
+        "misconceptionTag": "omitted_negative_abs_branch",
+        "diagnosticNote": "Solving $2x - 3 = 7$ finds one solution ($x = 5$), but $|2x - 3| = 7$ is also true whenever $2x - 3 = -7$ ($x = -2$)."
+      },
+      {
+        "label": "B",
+        "text": "$x = -5$ and $x = 5$",
+        "misconceptionTag": "negated_final_answer_instead_of_rhs",
+        "diagnosticNote": "You cannot simply negate the first root $x = 5$; split into $2x - 3 = 7$ and $2x - 3 = -7$ before solving for $x$."
+      },
+      {
+        "label": "C",
+        "text": "$x = 2$ and $x = -5$",
+        "misconceptionTag": "reversed_isolation_signs",
+        "diagnosticNote": "You set up the two cases $2x - 3 = \\pm 7$ properly, but adding $3$ gives $2x = 10$ and $2x = -4$ (not $-10$ and $4$).",
+        "implicatedClusterId": "ALG1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$x = -2$ and $x = 5$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Splitting $|2x - 3| = 7$ into $2x - 3 = 7$ and $2x - 3 = -7$ gives $x = 5$ and $x = -2$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Split $|2x - 3| = 7$ into two linear equations: $2x - 3 = 7 \\implies 2x = 10 \\implies x = 5$, and $2x - 3 = -7 \\implies 2x = -4 \\implies x = -2$.",
+    "verification": {
+      "mode": "set",
+      "target": "FiniteSet(-2, 5)",
+      "choices": [
+        "FiniteSet(5)",
+        "FiniteSet(-5, 5)",
+        "FiniteSet(2, -5)",
+        "FiniteSet(-2, 5)"
+      ]
+    }
+  },
+  {
+    "id": "ALG2-P2-1",
+    "clusterId": "ALG2",
+    "phase": 2,
+    "stem": "A coffee roaster's quality-control standard requires each bag's mass $m$, in grams, to be within $6$ grams of the target mass of $340$ grams. Which absolute value inequality represents all acceptable bag masses $m$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$|m - 340| \\le 6$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Distance from $340$ is $|m - 340|$, and staying within $6$ grams means $|m - 340| \\le 6$ (i.e., $334 \\le m \\le 346$)."
+      },
+      {
+        "label": "B",
+        "text": "$|m + 340| \\le 6$",
+        "misconceptionTag": "added_center_instead_of_subtracting",
+        "diagnosticNote": "Distance between $m$ and $340$ on a number line is $|m - 340|$; $|m + 340| \\le 6$ centers $m$ around $-340$ instead of $+340$."
+      },
+      {
+        "label": "C",
+        "text": "$|m - 6| \\le 340$",
+        "misconceptionTag": "swapped_center_and_tolerance",
+        "diagnosticNote": "The target center ($340$) belongs inside the subtraction $|m - \\text{center}|$, while the maximum allowed deviation ($6$) belongs on the right side."
+      },
+      {
+        "label": "D",
+        "text": "$|m - 340| \\ge 6$",
+        "misconceptionTag": "reversed_tolerance_direction",
+        "diagnosticNote": "$|m - 340| \\ge 6$ describes rejected bags that deviate by $6$ grams or more rather than acceptable bags within $6$ grams."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "The distance between the actual mass $m$ and the target mass $340$ is $|m - 340|$. Requiring that distance to be at most $6$ grams translates directly to $|m - 340| \\le 6$, which bounds $334 \\le m \\le 346$.",
+    "verification": {
+      "mode": "tuple",
+      "target": "Tuple(334, 346, 1)",
+      "choices": [
+        "Tuple(334, 346, 1)",
+        "Tuple(-346, -334, 1)",
+        "Tuple(-334, 346, 1)",
+        "Tuple(334, 346, 0)"
+      ]
+    }
+  },
+  {
+    "id": "ALG2-P2-2",
+    "clusterId": "ALG2",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "What is the least integer value of $x$ that satisfies the inequality $11 - 3x < 26$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-6$",
+        "misconceptionTag": "negative_number_line_direction_slip",
+        "diagnosticNote": "You solved $x > -5$ properly, but on the negative side of the number line $-4$ is greater than $-5$, whereas $-6$ is less than $-5$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$-5$",
+        "misconceptionTag": "included_strict_boundary",
+        "diagnosticNote": "At $x = -5$, $11 - 3(-5) = 26$, which fails the strict inequality $< 26$; the least integer strictly greater than $-5$ is $-4$."
+      },
+      {
+        "label": "C",
+        "text": "$-4$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Solving $11 - 3x < 26$ gives $-3x < 15 \\implies x > -5$, and the smallest integer strictly greater than $-5$ is $-4$."
+      },
+      {
+        "label": "D",
+        "text": "$6$",
+        "misconceptionTag": "negative_division_sign_error",
+        "diagnosticNote": "Dividing $15$ by $-3$ yields $-5$ (so $x > -5$), not $+5$.",
+        "implicatedClusterId": "IES1"
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Subtract $11$ from both sides: $-3x < 15$. Divide by $-3$ and flip $<$ to $>$: $x > -5$. Because $x$ must be strictly greater than $-5$, the least integer solution is $-4$.",
+    "verification": {
+      "mode": "expr",
+      "target": "-4",
+      "choices": ["-6", "-5", "-4", "6"]
+    }
+  },
+  {
+    "id": "ALG3-P1-1",
+    "clusterId": "ALG3",
+    "phase": 1,
+    "stem": "If $3x + y = 14$ and $x + 3y = 10$, what is the value of $x + y$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$2$",
+        "misconceptionTag": "subtracted_equations_instead_of_adding",
+        "diagnosticNote": "Subtracting the two equations gives $2x - 2y = 4 \\implies x - y = 2$ (or $y = 2$ alone), whereas adding them gives $4x + 4y = 24 \\implies x + y = 6$."
+      },
+      {
+        "label": "B",
+        "text": "$4$",
+        "misconceptionTag": "solved_for_single_variable_only",
+        "diagnosticNote": "You found $x = 4$, which is half the work—remember the question asks for the combined value $x + y = 4 + 2 = 6$."
+      },
+      {
+        "label": "C",
+        "text": "$6$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Adding both equations directly produces $4x + 4y = 24$, and dividing by $4$ gives $x + y = 6$ in one step."
+      },
+      {
+        "label": "D",
+        "text": "$24$",
+        "misconceptionTag": "forgot_to_divide_summed_coefficients",
+        "diagnosticNote": "Adding the equations gives $4(x + y) = 24$, so divide both sides by $4$ to isolate $x + y = 6$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Add the two equations together directly: $(3x + y) + (x + 3y) = 14 + 10 \\implies 4x + 4y = 24$. Divide every term by $4$ to obtain $x + y = 6$.",
+    "verification": {
+      "mode": "expr",
+      "target": "6",
+      "choices": ["2", "4", "6", "24"]
+    }
+  },
+  {
+    "id": "ALG3-P1-2",
+    "clusterId": "ALG3",
+    "secondaryClusterId": "IES1",
+    "phase": 1,
+    "stem": "For what value of $k$ does the system of linear equations $2x - 3y = 7$ and $6x + ky = 10$ have no $(x, y)$ solution?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-9$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Multiplying $2x - 3y = 7$ by $3$ gives $6x - 9y = 21$; matching $k = -9$ creates parallel lines ($6x - 9y = 21$ vs. $6x - 9y = 10$) with zero solutions."
+      },
+      {
+        "label": "B",
+        "text": "$-\\frac{30}{7}$",
+        "misconceptionTag": "matched_constant_ratio_instead_of_slope",
+        "diagnosticNote": "Parallel lines require matching the $x$- and $y$-coefficient ratio ($\\frac{6}{2} = \\frac{k}{-3}$) while keeping the constant ratio different, not scaling $-3$ by $\\frac{10}{7}$."
+      },
+      {
+        "label": "C",
+        "text": "$-3$",
+        "misconceptionTag": "unscaled_y_coefficient",
+        "diagnosticNote": "Because the $x$-coefficient scaled from $2$ to $6$ (a factor of $3$), the $y$-coefficient $-3$ must also scale by $3$ to keep the slopes equal.",
+        "implicatedClusterId": "FND3"
+      },
+      {
+        "label": "D",
+        "text": "$9$",
+        "misconceptionTag": "dropped_negative_sign_on_ratio",
+        "diagnosticNote": "You recognized the scale factor of $3$ for parallel lines, but multiplying $-3$ by $3$ gives $k = -9$ rather than $+9$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "A linear system has no solution when the lines are parallel (identical slopes, different intercepts). Scaling $2x - 3y = 7$ by $3$ yields $6x - 9y = 21$. Since $21 \\neq 10$, matching the left-hand side of $6x + ky = 10$ requires $k = -9$.",
+    "verification": {
+      "mode": "expr",
+      "target": "-9",
+      "choices": ["-9", "Rational(-30, 7)", "-3", "9"]
+    }
+  },
+  {
+    "id": "ALG3-P2-1",
+    "clusterId": "ALG3",
+    "phase": 2,
+    "stem": "A community theater sold a total of $100$ tickets for a Friday show and collected $\\$1{,}320$ in ticket sales. Adult tickets cost $\\$15$ each and student tickets cost $\\$10$ each. How many student tickets were sold?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$18$",
+        "misconceptionTag": "divided_by_price_instead_of_price_difference",
+        "diagnosticNote": "All-adult sales would total $\\$1{,}500$ ($\\$180$ above $\\$1{,}320$), and each student ticket lowers revenue by the $\\$5$ price difference ($15 - 10$), not $\\$10$."
+      },
+      {
+        "label": "B",
+        "text": "$36$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Setting $a + s = 100$ and $15a + 10s = 1320$ yields $15(100 - s) + 10s = 1320 \\implies 5s = 180 \\implies s = 36$ student tickets."
+      },
+      {
+        "label": "C",
+        "text": "$50$",
+        "misconceptionTag": "assumed_equal_split",
+        "diagnosticNote": "Splitting $100$ tickets equally ($50$ adult, $50$ student) would generate $50(15) + 50(10) = \\$1{,}250$, not $\\$1{,}320$."
+      },
+      {
+        "label": "D",
+        "text": "$64$",
+        "misconceptionTag": "solved_for_other_variable",
+        "diagnosticNote": "You solved the system accurately, but $64$ is the number of adult tickets; the question asks for student tickets ($100 - 64 = 36$)."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Let $a$ be adult tickets and $s$ be student tickets. From $a + s = 100$, substitute $a = 100 - s$ into $15a + 10s = 1320$: $15(100 - s) + 10s = 1320 \\implies 1500 - 5s = 1320 \\implies 5s = 180 \\implies s = 36$.",
+    "verification": {
+      "mode": "expr",
+      "target": "36",
+      "choices": ["18", "36", "50", "64"]
+    }
+  },
+  {
+    "id": "ALG3-P2-2",
+    "clusterId": "ALG3",
+    "secondaryClusterId": "ALG1",
+    "phase": 2,
+    "stem": "In the standard $(x, y)$ coordinate plane, the lines $y = 2x - 7$ and $3x + 2y = 14$ intersect at the point $(a, b)$. What is the value of $b$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-7$",
+        "misconceptionTag": "inverse_sign_slip_when_isolating",
+        "diagnosticNote": "From $7x - 14 = 14$, add $14$ to both sides to get $7x = 28$ rather than subtracting $14$ to get $x = 0$ and $y = -7$.",
+        "implicatedClusterId": "IES1"
+      },
+      {
+        "label": "B",
+        "text": "$-1$",
+        "misconceptionTag": "incomplete_distribution_in_substitution",
+        "diagnosticNote": "You used substitution properly, but in $3x + 2(2x - 7) = 14$ the factor of $2$ must multiply $-7$ as well ($4x - 14$, not $4x - 7$).",
+        "implicatedClusterId": "ALG1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$4$",
+        "misconceptionTag": "reported_x_instead_of_y",
+        "diagnosticNote": "$4$ is the $x$-coordinate $a$ of the intersection $(4, 1)$; substitute $x = 4$ back into $y = 2x - 7$ to find $b = 1$."
+      },
+      {
+        "label": "D",
+        "text": "$1$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Substituting $y = 2x - 7$ into $3x + 2y = 14$ gives $7x - 14 = 14 \\implies x = 4$, and $b = 2(4) - 7 = 1$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Substitute $y = 2x - 7$ into $3x + 2y = 14$: $3x + 2(2x - 7) = 14 \\implies 3x + 4x - 14 = 14 \\implies 7x = 28 \\implies x = 4$. Then $b = y = 2(4) - 7 = 1$.",
+    "verification": {
+      "mode": "expr",
+      "target": "1",
+      "choices": ["-7", "-1", "4", "1"]
+    }
+  },
+  {
+    "id": "ALG4-P1-1",
+    "clusterId": "ALG4",
+    "phase": 1,
+    "stem": "For all real numbers $x$, which expression is equivalent to $(3x - 4)^2$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$9x^2 - 16$",
+        "misconceptionTag": "omitted_cross_term_and_sign_error",
+        "diagnosticNote": "Squaring $(3x - 4)$ means $(3x - 4)(3x - 4)$, which produces a middle $-24x$ term and a positive constant $(-4)^2 = +16$."
+      },
+      {
+        "label": "B",
+        "text": "$9x^2 + 16$",
+        "misconceptionTag": "omitted_middle_cross_term",
+        "diagnosticNote": "Exponents do not distribute across subtraction: $(a - b)^2 = a^2 - 2ab + b^2$, so do not drop the $-2(3x)(4) = -24x$ middle term."
+      },
+      {
+        "label": "C",
+        "text": "$9x^2 - 12x + 16$",
+        "misconceptionTag": "forgot_to_double_cross_term",
+        "diagnosticNote": "FOIL produces two identical outer and inner products of $-12x$, which combine to $-24x$ rather than $-12x$."
+      },
+      {
+        "label": "D",
+        "text": "$9x^2 - 24x + 16$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! $(3x - 4)(3x - 4) = (3x)^2 - 2(3x)(4) + (-4)^2 = 9x^2 - 24x + 16$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Apply $(a - b)^2 = a^2 - 2ab + b^2$ with $a = 3x$ and $b = 4$: $(3x)^2 - 2(3x)(4) + 4^2 = 9x^2 - 24x + 16$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["x"],
+      "target": "(3*x - 4)**2",
+      "choices": [
+        "9*x**2 - 16",
+        "9*x**2 + 16",
+        "9*x**2 - 12*x + 16",
+        "9*x**2 - 24*x + 16"
+      ]
+    }
+  },
+  {
+    "id": "ALG4-P1-2",
+    "clusterId": "ALG4",
+    "secondaryClusterId": "FND3",
+    "phase": 1,
+    "stem": "What are all solutions to the quadratic equation $x^2 - 5x - 14 = 0$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$x = -7$ and $x = 2$",
+        "misconceptionTag": "forgot_zero_product_sign_flip",
+        "diagnosticNote": "You found the right factor constants in $(x - 7)(x + 2) = 0$, but setting each factor equal to $0$ flips the signs to $x = 7$ and $x = -2$."
+      },
+      {
+        "label": "B",
+        "text": "$x = -2$ and $x = 7$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Factoring $x^2 - 5x - 14 = (x - 7)(x + 2) = 0$ and setting each factor to $0$ yields $x = 7$ and $x = -2$."
+      },
+      {
+        "label": "C",
+        "text": "$x = 2$ and $x = 7$",
+        "misconceptionTag": "wrong_factor_pair_signs",
+        "diagnosticNote": "Because the constant term $-14$ is negative, the two factors must have opposite signs ($-7$ and $+2$, not $-7$ and $-2$).",
+        "implicatedClusterId": "FND3"
+      },
+      {
+        "label": "D",
+        "text": "$x = -14$ and $x = 5$",
+        "misconceptionTag": "read_coefficients_as_roots",
+        "diagnosticNote": "Coefficients $-5$ and $-14$ are the sum and product relationships of the factors, not the roots themselves."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Find two numbers that multiply to $-14$ and add to $-5$: $-7$ and $+2$. Rewrite as $(x - 7)(x + 2) = 0$. By the Zero-Product Property, $x - 7 = 0 \\implies x = 7$ or $x + 2 = 0 \\implies x = -2$.",
+    "verification": {
+      "mode": "set",
+      "target": "FiniteSet(-2, 7)",
+      "choices": [
+        "FiniteSet(-7, 2)",
+        "FiniteSet(-2, 7)",
+        "FiniteSet(2, 7)",
+        "FiniteSet(-14, 5)"
+      ]
+    }
+  },
+  {
+    "id": "ALG4-P2-1",
+    "clusterId": "ALG4",
+    "phase": 2,
+    "stem": "What is the positive solution to the equation $2x^2 + 5x = 12$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{3}{2}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Moving $12$ to the left gives $2x^2 + 5x - 12 = (2x - 3)(x + 4) = 0$, whose positive root is $x = \\frac{3}{2}$."
+      },
+      {
+        "label": "B",
+        "text": "$3$",
+        "misconceptionTag": "forgot_leading_coefficient_division",
+        "diagnosticNote": "In $(2x - 3) = 0$, remember to divide $3$ by the leading coefficient $2$ to get $x = \\frac{3}{2}$."
+      },
+      {
+        "label": "C",
+        "text": "$4$",
+        "misconceptionTag": "reversed_factor_pair_signs",
+        "diagnosticNote": "The middle term is $+5x$, so the factorization is $(2x - 3)(x + 4) = 0$ (giving $x = -4$ and $x = \\frac{3}{2}$), not $(2x + 3)(x - 4) = 0$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{7}{2}$",
+        "misconceptionTag": "zero_product_applied_to_nonzero_rhs",
+        "diagnosticNote": "Factoring $x(2x + 5) = 12$ and setting $2x + 5 = 12$ fails because the Zero-Product Property works ONLY when one side equals $0$."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Subtract $12$ from both sides so the equation equals $0$: $2x^2 + 5x - 12 = 0$. Factor into $(2x - 3)(x + 4) = 0$, giving $x = \\frac{3}{2}$ or $x = -4$. The positive solution is $\\frac{3}{2}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(3, 2)",
+      "choices": ["Rational(3, 2)", "3", "4", "Rational(7, 2)"]
+    }
+  },
+  {
+    "id": "ALG4-P2-2",
+    "clusterId": "ALG4",
+    "secondaryClusterId": "FND1",
+    "phase": 2,
+    "stem": "If $2x + 3y = 12$ and $4x^2 - 9y^2 = 72$, what is the value of $2x - 3y$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{1}{6}$",
+        "misconceptionTag": "inverted_division_order",
+        "diagnosticNote": "You recognized $(2x - 3y)(12) = 72$, so divide $72$ by $12$ to get $6$ rather than $12 \\div 72 = \\frac{1}{6}$.",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$3$",
+        "misconceptionTag": "extra_factor_of_two_in_diff_of_squares",
+        "diagnosticNote": "$4x^2 - 9y^2$ factors directly into $(2x - 3y)(2x + 3y)$ with no extra factor of $2$, so $72 \\div 12 = 6$."
+      },
+      {
+        "label": "C",
+        "text": "$6$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Recognizing the difference of squares $4x^2 - 9y^2 = (2x - 3y)(2x + 3y)$ gives $(2x - 3y)(12) = 72 \\implies 2x - 3y = 6$."
+      },
+      {
+        "label": "D",
+        "text": "$60$",
+        "misconceptionTag": "subtracted_instead_of_dividing_factors",
+        "diagnosticNote": "Because $(2x - 3y)$ and $(2x + 3y)$ are multiplied to make $72$, divide $72 \\div 12 = 6$ rather than subtracting $72 - 12 = 60$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Factor the difference of squares: $4x^2 - 9y^2 = (2x)^2 - (3y)^2 = (2x - 3y)(2x + 3y)$. Substitute $2x + 3y = 12$ and $4x^2 - 9y^2 = 72$ to get $(2x - 3y)(12) = 72$, then divide by $12$ to obtain $2x - 3y = 6$.",
+    "verification": {
+      "mode": "expr",
+      "target": "6",
+      "choices": ["Rational(1, 6)", "3", "6", "60"]
+    }
+  },
+  {
+    "id": "ALG5-P1-1",
+    "clusterId": "ALG5",
+    "phase": 1,
+    "stem": "A downward-opening parabola with vertex $(2, 5)$ passing through $(0, 1)$ is graphed in the standard $(x, y)$ coordinate plane. Which equation represents this parabola?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Coordinate plane showing a downward-opening parabola with vertex at (2, 5) and y-intercept at (0, 1).",
+      "xRange": [-3, 7],
+      "yRange": [-4, 7],
+      "curves": [
+        {
+          "type": "parabola",
+          "a": -1,
+          "h": 2,
+          "k": 5,
+          "accent": true
+        }
+      ],
+      "points": [
+        {
+          "x": 2,
+          "y": 5,
+          "label": "(2, 5)"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "label": "(0, 1)"
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$y = -(x - 2)^2 + 5$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Vertex form $y = a(x - h)^2 + k$ with $(h, k) = (2, 5)$ and downward opening $a = -1$ gives $y = -(x - 2)^2 + 5$."
+      },
+      {
+        "label": "B",
+        "text": "$y = -(x + 2)^2 + 5$",
+        "misconceptionTag": "vertex_h_sign_reversal",
+        "diagnosticNote": "In vertex form $y = a(x - h)^2 + k$, a positive $x$-coordinate $h = 2$ appears inside parentheses with a minus sign: $(x - 2)^2$."
+      },
+      {
+        "label": "C",
+        "text": "$y = (x - 2)^2 + 5$",
+        "misconceptionTag": "missed_downward_concavity_sign",
+        "diagnosticNote": "You placed the vertex $(2, 5)$ accurately, but a parabola opening downward requires a negative leading coefficient ($a < 0$)."
+      },
+      {
+        "label": "D",
+        "text": "$y = -(x - 5)^2 + 2$",
+        "misconceptionTag": "swapped_vertex_coordinates",
+        "diagnosticNote": "In $y = a(x - h)^2 + k$, $h = 2$ is the $x$-coordinate of the vertex and $k = 5$ is the $y$-coordinate—do not swap them."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Substitute the vertex $(h, k) = (2, 5)$ into vertex form $y = a(x - h)^2 + k$: $y = a(x - 2)^2 + 5$. Using $(0, 1)$, $1 = a(-2)^2 + 5 \\implies 4a = -4 \\implies a = -1$, so $y = -(x - 2)^2 + 5$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["x"],
+      "target": "-(x - 2)**2 + 5",
+      "choices": [
+        "-(x - 2)**2 + 5",
+        "-(x + 2)**2 + 5",
+        "(x - 2)**2 + 5",
+        "-(x - 5)**2 + 2"
+      ]
+    }
+  },
+  {
+    "id": "ALG5-P1-2",
+    "clusterId": "ALG5",
+    "secondaryClusterId": "IES1",
+    "phase": 1,
+    "stem": "How many distinct real solutions does the quadratic equation $2x^2 - 4x + 5 = 0$ have?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$0$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! The discriminant is $b^2 - 4ac = (-4)^2 - 4(2)(5) = 16 - 40 = -24 < 0$, meaning zero real solutions."
+      },
+      {
+        "label": "B",
+        "text": "$1$",
+        "misconceptionTag": "confused_negative_discriminant_with_one_root",
+        "diagnosticNote": "A quadratic has $1$ real solution only when $b^2 - 4ac = 0$; when $b^2 - 4ac < 0$, the square root is imaginary so there are $0$ real solutions."
+      },
+      {
+        "label": "C",
+        "text": "$2$",
+        "misconceptionTag": "added_4ac_or_assumed_two_real_roots",
+        "diagnosticNote": "Computing $b^2 + 4ac = 56$ instead of $b^2 - 4ac = -24$ (or assuming every quadratic has $2$ real roots) misses that $-24 < 0$ yields no real roots.",
+        "implicatedClusterId": "IES1"
+      },
+      {
+        "label": "D",
+        "text": "$4$",
+        "misconceptionTag": "confused_coefficient_with_root_count",
+        "diagnosticNote": "A quadratic equation (degree $2$) can have at most $2$ solutions, never $4$."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Compute the discriminant $\\Delta = b^2 - 4ac$ with $a = 2$, $b = -4$, and $c = 5$: $\\Delta = (-4)^2 - 4(2)(5) = 16 - 40 = -24$. Because $\\Delta < 0$, there are $0$ real solutions.",
+    "verification": {
+      "mode": "expr",
+      "target": "0",
+      "choices": ["0", "1", "2", "4"]
+    }
+  },
+  {
+    "id": "ALG5-P2-1",
+    "clusterId": "ALG5",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "A ball is launched upward from a platform so that its height $h(t)$, in feet above the ground, $t$ seconds after launch is modeled by $h(t) = -16t^2 + 48t + 12$. What is the maximum height, in feet, reached by the ball?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$1.5$",
+        "misconceptionTag": "reported_vertex_x_instead_of_max_y",
+        "diagnosticNote": "$t = 1.5$ seconds is the time when the ball reaches its peak ($t = -\\frac{b}{2a}$); plug $t = 1.5$ into $h(t)$ to find the maximum height of $48$ feet."
+      },
+      {
+        "label": "B",
+        "text": "$12$",
+        "misconceptionTag": "read_y_intercept_as_maximum",
+        "diagnosticNote": "$12$ feet is the initial platform height at $t = 0$, before the ball rises upward."
+      },
+      {
+        "label": "C",
+        "text": "$120$",
+        "misconceptionTag": "squared_with_leading_minus_sign_error",
+        "diagnosticNote": "You found the vertex time $t = 1.5$ and evaluated $h(1.5)$, but $-16(1.5)^2 = -16(2.25) = -36$ rather than $+36$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$48$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Peak height occurs at $t = -\\frac{48}{2(-16)} = 1.5\\text{ s}$, giving $h(1.5) = -16(2.25) + 48(1.5) + 12 = -36 + 72 + 12 = 48$ feet."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Find the time of the vertex using $t = -\\frac{b}{2a} = -\\frac{48}{2(-16)} = \\frac{3}{2} = 1.5$ seconds. Evaluate $h\\left(\\frac{3}{2}\\right) = -16\\left(\\frac{9}{4}\\right) + 48\\left(\\frac{3}{2}\\right) + 12 = -36 + 72 + 12 = 48$ feet.",
+    "verification": {
+      "mode": "expr",
+      "target": "48",
+      "choices": ["Rational(3, 2)", "12", "120", "48"]
+    }
+  },
+  {
+    "id": "ALG5-P2-2",
+    "clusterId": "ALG5",
+    "secondaryClusterId": "NQ2",
+    "phase": 2,
+    "stem": "What are all solutions to the quadratic equation $x^2 - 6x + 4 = 0$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-3 \\pm \\sqrt{5}$",
+        "misconceptionTag": "dropped_minus_on_b_in_quadratic_formula",
+        "diagnosticNote": "In $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$, since $b = -6$, the numerator starts with $-(-6) = +6$, giving $+3 \\pm \\sqrt{5}$."
+      },
+      {
+        "label": "B",
+        "text": "$3 \\pm \\sqrt{5}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! $x = \\frac{6 \\pm \\sqrt{36 - 16}}{2} = \\frac{6 \\pm 2\\sqrt{5}}{2} = 3 \\pm \\sqrt{5}$."
+      },
+      {
+        "label": "C",
+        "text": "$3 \\pm 2\\sqrt{5}$",
+        "misconceptionTag": "partial_term_cancellation_over_denominator",
+        "diagnosticNote": "You applied the quadratic formula and simplified $\\sqrt{20} = 2\\sqrt{5}$, but dividing $\\frac{6 \\pm 2\\sqrt{5}}{2}$ divides BOTH numerator terms by $2$.",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$3 \\pm \\sqrt{13}$",
+        "misconceptionTag": "added_4ac_in_discriminant",
+        "diagnosticNote": "The discriminant subtracts $4ac$: $(-6)^2 - 4(1)(4) = 20$ (not $36 + 16 = 52$).",
+        "implicatedClusterId": "IES1"
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Apply the quadratic formula with $a = 1$, $b = -6$, and $c = 4$: $x = \\frac{-(-6) \\pm \\sqrt{(-6)^2 - 4(1)(4)}}{2(1)} = \\frac{6 \\pm \\sqrt{20}}{2} = \\frac{6 \\pm 2\\sqrt{5}}{2} = 3 \\pm \\sqrt{5}$.",
+    "verification": {
+      "mode": "set",
+      "target": "FiniteSet(3 - sqrt(5), 3 + sqrt(5))",
+      "choices": [
+        "FiniteSet(-3 - sqrt(5), -3 + sqrt(5))",
+        "FiniteSet(3 - sqrt(5), 3 + sqrt(5))",
+        "FiniteSet(3 - 2*sqrt(5), 3 + 2*sqrt(5))",
+        "FiniteSet(3 - sqrt(13), 3 + sqrt(13))"
+      ]
+    }
+  },
+  {
+    "id": "ALG6-P1-1",
+    "clusterId": "ALG6",
+    "secondaryClusterId": "ALG4",
+    "screenerPillar": "alg_factor_exp",
+    "phase": 1,
+    "stem": "For all $x \\neq 6$, which expression is equivalent to $\\frac{x^2 - 36}{3x - 18}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{x - 6}{3}$",
+        "misconceptionTag": "factored_diff_of_squares_as_perfect_square",
+        "diagnosticNote": "You knew to factor numerator and denominator before canceling $(x - 6)$, so your rational simplification process is right—just recall $x^2 - 36 = (x - 6)(x + 6)$, not $(x - 6)^2$.",
+        "implicatedClusterId": "ALG4",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{x + 6}{3}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Factoring $\\frac{(x - 6)(x + 6)}{3(x - 6)}$ and canceling the common factor $(x - 6)$ for $x \\neq 6$ leaves $\\frac{x + 6}{3}$."
+      },
+      {
+        "label": "C",
+        "text": "$x + 6$",
+        "misconceptionTag": "dropped_denominator_gcf",
+        "diagnosticNote": "Factoring $3x - 18 = 3(x - 6)$ leaves the common factor $3$ in the denominator after $(x - 6)$ cancels.",
+        "implicatedClusterId": "FND3"
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{x - 2}{3}$",
+        "misconceptionTag": "illegal_termwise_cancellation",
+        "diagnosticNote": "Never cancel individual terms ($x$ with $x^2$, or $18$ with $36$) across subtraction; you must factor the entire numerator and denominator first.",
+        "implicatedClusterId": "FND1"
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Factor the numerator as a difference of squares and pull out the GCF $3$ from the denominator: $\\frac{x^2 - 36}{3x - 18} = \\frac{(x - 6)(x + 6)}{3(x - 6)}$. For $x \\neq 6$, cancel $(x - 6)$ to get $\\frac{x + 6}{3}$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["x"],
+      "target": "(x + 6)/3",
+      "choices": ["(x - 6)/3", "(x + 6)/3", "x + 6", "(x - 2)/3"]
+    }
+  },
+  {
+    "id": "ALG6-P1-2",
+    "clusterId": "ALG6",
+    "secondaryClusterId": "ALG4",
+    "phase": 1,
+    "stem": "For what set of real values of $x$ is the rational expression $\\frac{x - 3}{x^2 - x - 6}$ undefined?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$x = -2$ only",
+        "misconceptionTag": "ignored_canceled_hole_restriction",
+        "diagnosticNote": "Even though $(x - 3)$ cancels to $\\frac{1}{x + 2}$ when $x \\neq 3$, plugging $x = 3$ into the original expression gives $\\frac{0}{0}$, which is still undefined."
+      },
+      {
+        "label": "B",
+        "text": "$x = 3$ only",
+        "misconceptionTag": "set_numerator_to_zero",
+        "diagnosticNote": "Undefined values come from setting the entire original denominator $x^2 - x - 6 = 0$ (which gives both $x = 3$ and $x = -2$), not just the numerator."
+      },
+      {
+        "label": "C",
+        "text": "$x = -3$ and $x = 2$",
+        "misconceptionTag": "forgot_zero_product_sign_flip",
+        "diagnosticNote": "You rightly set the original denominator $x^2 - x - 6 = (x - 3)(x + 2) = 0$, but solving each factor flips the signs to $x = 3$ and $x = -2$.",
+        "implicatedClusterId": "ALG4",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$x = -2$ and $x = 3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! A rational expression is undefined wherever its original denominator equals $0$: $x^2 - x - 6 = (x - 3)(x + 2) = 0 \\implies x = -2$ or $x = 3$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Set the original denominator equal to $0$ before any cancellation: $x^2 - x - 6 = 0 \\implies (x - 3)(x + 2) = 0$. The expression is undefined at both $x = 3$ and $x = -2$.",
+    "verification": {
+      "mode": "set",
+      "target": "FiniteSet(-2, 3)",
+      "choices": [
+        "FiniteSet(-2)",
+        "FiniteSet(3)",
+        "FiniteSet(-3, 2)",
+        "FiniteSet(-2, 3)"
+      ]
+    }
+  },
+  {
+    "id": "ALG6-P2-1",
+    "clusterId": "ALG6",
+    "secondaryClusterId": "ALG4",
+    "phase": 2,
+    "stem": "What is the set of all real solutions to the equation $\\frac{x^2}{x - 4} = \\frac{16}{x - 4} + 5$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$x = 1$ only",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Clearing $(x - 4)$ yields $x^2 - 5x + 4 = (x - 4)(x - 1) = 0$, and testing in the original denominator rejects the extraneous root $x = 4$."
+      },
+      {
+        "label": "B",
+        "text": "$x = 4$ only",
+        "misconceptionTag": "kept_only_extraneous_root",
+        "diagnosticNote": "At $x = 4$, the denominator $x - 4$ equals $0$ (division by zero), so $x = 4$ is extraneous and cannot be a solution."
+      },
+      {
+        "label": "C",
+        "text": "$x = 1$ and $x = 4$",
+        "misconceptionTag": "failed_to_reject_extraneous_root",
+        "diagnosticNote": "You cleared denominators and solved $x^2 - 5x + 4 = 0$ cleanly, but you must plug candidate roots back into the original denominator to reject $x = 4$."
+      },
+      {
+        "label": "D",
+        "text": "$x = -4$ and $x = -1$",
+        "misconceptionTag": "flipped_factor_signs_and_missed_extraneous",
+        "diagnosticNote": "From $(x - 4)(x - 1) = 0$ the candidate roots are $+4$ and $+1$ (not $-4$ and $-1$), and $x = 4$ must be rejected because it makes $x - 4 = 0$.",
+        "implicatedClusterId": "ALG4"
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Note the domain restriction $x \\neq 4$. Multiply every term by $(x - 4)$: $x^2 = 16 + 5(x - 4) = 5x - 4 \\implies x^2 - 5x + 4 = 0 \\implies (x - 4)(x - 1) = 0$. Candidate roots are $x = 4$ and $x = 1$; reject $x = 4$ because $x - 4 = 0$, leaving $x = 1$ only.",
+    "verification": {
+      "mode": "set",
+      "target": "FiniteSet(1)",
+      "choices": [
+        "FiniteSet(1)",
+        "FiniteSet(4)",
+        "FiniteSet(1, 4)",
+        "FiniteSet(-4, -1)"
+      ]
+    }
+  },
+  {
+    "id": "ALG6-P2-2",
+    "clusterId": "ALG6",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "For all $x > 2$, which single fraction is equivalent to $\\frac{3}{x - 2} - \\frac{2}{x + 1}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{1}{2x - 1}$",
+        "misconceptionTag": "combined_denominators_additively",
+        "diagnosticNote": "Subtracting fractions requires a multiplicative common denominator $(x - 2)(x + 1)$, never combining numerators and denominators term-by-term.",
+        "implicatedClusterId": "FND1"
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{x - 1}{(x - 2)(x + 1)}$",
+        "misconceptionTag": "missed_negative_distribution_in_numerator",
+        "diagnosticNote": "You built the right common denominator and scaled both numerators, but $-2(x - 2)$ distributes as $-2x + 4$ (giving $x + 7$, not $x - 1$).",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{1}{(x - 2)(x + 1)}$",
+        "misconceptionTag": "unscaled_numerators_over_common_denominator",
+        "diagnosticNote": "When rewriting over $(x - 2)(x + 1)$, you must multiply $3$ by $(x + 1)$ and $2$ by $(x - 2)$ before subtracting numerators.",
+        "implicatedClusterId": "FND1"
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{x + 7}{(x - 2)(x + 1)}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Over the common denominator $(x - 2)(x + 1)$, the numerator is $3(x + 1) - 2(x - 2) = 3x + 3 - 2x + 4 = x + 7$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Rewrite both fractions over the common denominator $(x - 2)(x + 1)$: $\\frac{3(x + 1) - 2(x - 2)}{(x - 2)(x + 1)} = \\frac{3x + 3 - 2x + 4}{(x - 2)(x + 1)} = \\frac{x + 7}{(x - 2)(x + 1)}$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["x"],
+      "target": "3/(x - 2) - 2/(x + 1)",
+      "choices": [
+        "1/(2*x - 1)",
+        "(x - 1)/((x - 2)*(x + 1))",
+        "1/((x - 2)*(x + 1))",
+        "(x + 7)/((x - 2)*(x + 1))"
+      ]
+    }
+  }
+]

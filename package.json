@@ -1,0 +1,25 @@
+{
+  "name": "act-math-reactive-diagnostic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ultra-short Bayesian Prerequisite-Graph reactive diagnostic for Enhanced ACT Math preparation.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "verify:bank": "python3 scripts/verify_bank.py",
+    "check": "npm run verify:bank && npm test && npm run build"
+  },
+  "dependencies": {
+    "katex": "^0.16.11"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "domains": [
+    {
+      "id": "FND",
+      "name": "Core Number & Measurement Foundations",
+      "shortName": "Core Foundations",
+      "actShareLabel": "Foundational unlock across ~40% of ACT Math"
+    },
+    {
+      "id": "IES",
+      "name": "Integrating Essential Skills",
+      "shortName": "Essential Skills",
+      "actShareLabel": "~18–20% of ACT Math"
+    },
+    {
+      "id": "NQ",
+      "name": "Number & Quantity",
+      "shortName": "Number & Quantity",
+      "actShareLabel": "~10–12% of ACT Math"
+    },
+    {
+      "id": "ALG",
+      "name": "Algebra",
+      "shortName": "Algebra",
+      "actShareLabel": "~20–22% of ACT Math"
+    },
+    {
+      "id": "FNC",
+      "name": "Functions",
+      "shortName": "Functions",
+      "actShareLabel": "~17–20% of ACT Math"
+    },
+    {
+      "id": "GEO",
+      "name": "Geometry & Trigonometry",
+      "shortName": "Geometry & Trig",
+      "actShareLabel": "~19–22% of ACT Math"
+    },
+    {
+      "id": "STP",
+      "name": "Statistics & Probability",
+      "shortName": "Stats & Probability",
+      "actShareLabel": "~12–14% of ACT Math"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "FND1",
+      "code": "FND-1",
+      "title": "Fraction Sense, Common Denominators & Fraction Division",
+      "domain": "FND",
+      "actWeight": 1.0,
+      "tier": 1,
+      "prereqs": [],
+      "summary": "Adding/subtracting fractions via common denominators, dividing by multiplying the reciprocal, and clearing fractional coefficients.",
+      "checklist": [
+        "Adding or subtracting fractions requires a common denominator—never add denominators straight across ($\\frac{1}{3} + \\frac{1}{4} = \\frac{7}{12}$, not $\\frac{2}{7}$)",
+        "Dividing by a fraction multiplies by its reciprocal: $6 \\div \\frac{2}{3} = 6 \\times \\frac{3}{2} = 9$",
+        "Clearing fractions in equations fast by multiplying every term on both sides by the Least Common Denominator (LCD)"
+      ]
+    },
+    {
+      "id": "FND2",
+      "code": "FND-2",
+      "title": "Decimals, Place Value, Powers of 10 & Percent Magnitude",
+      "domain": "FND",
+      "actWeight": 0.9,
+      "tier": 1,
+      "prereqs": [],
+      "summary": "Tracking decimal places during multiplication/squaring ($0.3^2 = 0.09$) and translating cleanly between percents, decimals, and fractions.",
+      "checklist": [
+        "Counting total decimal places when multiplying or squaring decimals: $0.3 \\times 0.4 = 0.12$ and $(0.3)^2 = 0.09$ (not $0.9$)",
+        "Shifting two places accurately for percents: $5\\% = 0.05$ (not $0.5$) and $0.4\\% = 0.004$",
+        "Dividing by decimals by shifting both dividend and divisor by the same power of $10$ ($\\frac{1.2}{0.04} = \\frac{120}{4} = 30$)"
+      ]
+    },
+    {
+      "id": "FND3",
+      "code": "FND-3",
+      "title": "Multiplicative Scaling, Factors, Multiples & Divisibility",
+      "domain": "FND",
+      "actWeight": 0.9,
+      "tier": 1,
+      "prereqs": [],
+      "summary": "Distinguishing multiplicative scaling ($\\times k$) from additive shifts ($+c$), plus fast factor-pair, LCM, GCF, and prime recall.",
+      "checklist": [
+        "Scaling recipes, diagrams, or rates multiplies by a ratio ($4 \\to 6$ scales by $\\times 1.5$), never adds a constant difference ($+2$)",
+        "Fluent factor-pair recall (e.g., factors of $24$, $36$, $72$) which directly powers quadratic factoring and simplifying radicals",
+        "LCM for repeating schedule/cycle alignment vs. GCF for pulling out greatest common factors (and remembering $1$ is not prime, $2$ is prime)"
+      ]
+    },
+    {
+      "id": "FND4",
+      "code": "FND-4",
+      "title": "Measurement Sense: Units, Time Conversions & Perimeter vs. Area",
+      "domain": "FND",
+      "actWeight": 0.9,
+      "tier": 1,
+      "prereqs": [],
+      "summary": "Separating 1D boundary length (perimeter) from 2D surface coverage (area) and converting base-60 time or squared measurement units.",
+      "checklist": [
+        "Perimeter adds outer 1D boundary edges (units: $\\text{m}$), whereas area multiplies perpendicular dimensions (units: $\\text{m}^2$)",
+        "Converting minutes to hours divides by $60$: $15\\text{ min} = \\frac{15}{60} = 0.25\\text{ hr}$ (never $0.15\\text{ hr}$!)",
+        "Squaring linear unit conversions for area: $1\\text{ yd} = 3\\text{ ft}$ means $1\\text{ yd}^2 = 3^2 = 9\\text{ ft}^2$ (not $3\\text{ ft}^2$)"
+      ]
+    },
+    {
+      "id": "IES1",
+      "code": "IES-1",
+      "title": "Negative Numbers, Signed Arithmetic & Order of Operations",
+      "domain": "IES",
+      "actWeight": 1.5,
+      "tier": 1,
+      "prereqs": ["FND1", "FND2"],
+      "summary": "Handling double negatives, parentheses on negative bases, and strict PEMDAS grouping without sign slips.",
+      "checklist": [
+        "Subtracting a negative adds ($4 - (-5) = 9$), and multiplying/dividing two negatives yields a positive",
+        "Exponents bind tighter than a leading minus sign: $(-3)^2 = 9$, whereas $-3^2 = -(3^2) = -9$",
+        "Treating fraction bars, radicals, and absolute-value bars as implicit grouping parentheses before dividing or subtracting"
+      ]
+    },
+    {
+      "id": "IES2",
+      "code": "IES-2",
+      "title": "Ratios, Proportions, Unit Rates & Multi-Step Percent Change",
+      "domain": "IES",
+      "actWeight": 2.3,
+      "tier": 2,
+      "prereqs": ["FND1", "FND2", "FND3"],
+      "summary": "Chaining percent multipliers, converting part-to-part ratios into part-to-whole shares, and solving rate problems.",
+      "checklist": [
+        "Successive percent changes multiply multipliers: $+20\\%$ then $-20\\%$ is $1.20 \\times 0.80 = 0.96$ ($4\\%$ net loss, not $0\\%$!)",
+        "Part-to-part ratio $3:5$ means $8$ total parts, so the shares are $\\frac{3}{8}$ and $\\frac{5}{8}$ of the whole (not $\\frac{3}{5}$)",
+        "Percent change always divides by the starting value: $\\frac{\\text{New} - \\text{Original}}{\\text{Original}} \\times 100\\%$"
+      ]
+    },
+    {
+      "id": "NQ1",
+      "code": "NQ-1",
+      "title": "Integer & Fractional Exponents & Scientific Notation",
+      "domain": "NQ",
+      "actWeight": 1.7,
+      "tier": 2,
+      "prereqs": ["IES1", "FND2"],
+      "summary": "Applying exponent laws, negative reciprocals ($x^{-n}$), rational powers ($x^{m/n}$), and scientific notation arithmetic.",
+      "checklist": [
+        "Multiplying same-base powers adds exponents ($x^a \\cdot x^b = x^{a+b}$); raising a power to a power multiplies ($(x^a)^b = x^{ab}$)",
+        "Negative exponents flip to reciprocals ($2^{-3} = \\frac{1}{8}$)—they never make a positive number negative",
+        "Fractional exponents: denominator is the root, numerator is the power ($16^{3/4} = (\\sqrt[4]{16})^3 = 2^3 = 8$)"
+      ]
+    },
+    {
+      "id": "NQ2",
+      "code": "NQ-2",
+      "title": "Radicals & Simplifying Square/Cube Roots",
+      "domain": "NQ",
+      "actWeight": 1.3,
+      "tier": 2,
+      "prereqs": ["NQ1", "FND3"],
+      "summary": "Pulling largest perfect-square factors out of radicals, combining like roots, and rationalizing denominators.",
+      "checklist": [
+        "Factoring out perfect squares ($\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}$) and only adding/subtracting radicals with identical radicands",
+        "Never splitting roots across addition or subtraction: $\\sqrt{9 + 16} = \\sqrt{25} = 5 \\neq 3 + 4$",
+        "Rationalizing $\\frac{a}{\\sqrt{b}}$ by multiplying top and bottom by $\\sqrt{b}$ to get $\\frac{a\\sqrt{b}}{b}$"
+      ]
+    },
+    {
+      "id": "NQ3",
+      "code": "NQ-3",
+      "title": "Matrices, Vectors & Complex Numbers ($i$)",
+      "domain": "NQ",
+      "actWeight": 1.0,
+      "tier": 4,
+      "prereqs": ["NQ2", "ALG1"],
+      "summary": "Imaginary unit powers ($i^2 = -1$), complex conjugates, matrix dimension/product rules, and component-wise 2D vectors.",
+      "checklist": [
+        "Simplifying powers of $i$ via $i^2 = -1$, $i^4 = 1$, and multiplying by conjugate $(a - bi)$ to clear $i$ from denominators",
+        "Matrix product $A_{m \\times n} B_{n \\times p}$ is defined only when inner sizes match ($n = n$) and produces an $m \\times p$ matrix",
+        "Adding and scaling 2D vectors component-by-component: $2\\langle 3, -1 \\rangle + \\langle -4, 5 \\rangle = \\langle 2, 3 \\rangle$"
+      ]
+    },
+    {
+      "id": "ALG1",
+      "code": "ALG-1",
+      "title": "Linear Equations & Translating Word Setups",
+      "domain": "ALG",
+      "actWeight": 2.1,
+      "tier": 2,
+      "prereqs": ["IES1", "FND1"],
+      "summary": "Solving multi-step linear equations (including fractional coefficients), isolating formula variables, and modeling fixed + variable costs.",
+      "checklist": [
+        "Distributing minus signs across every term inside parentheses: $10 - 3(2x - 4) = 10 - 6x + 12$",
+        "Translating 'fixed fee $b$ plus rate $m$ per unit' into $C = mx + b$ and reversing 'A is $5$ less than B' as $A = B - 5$",
+        "Isolating a target variable in multi-letter physics/geometry formulas using inverse operations"
+      ]
+    },
+    {
+      "id": "ALG2",
+      "code": "ALG-2",
+      "title": "Linear Inequalities & Absolute Value",
+      "domain": "ALG",
+      "actWeight": 1.3,
+      "tier": 2,
+      "prereqs": ["ALG1"],
+      "summary": "Reversing inequalities on negative division/multiplication, number-line graphs, and two-case absolute value splits.",
+      "checklist": [
+        "Flipping $<$ to $>$ (and $\\le$ to $\\ge$) every time you multiply or divide both sides by a negative value",
+        "Splitting $|ax + b| = c$ ($c > 0$) into two equations ($ax + b = c$ and $ax + b = -c$); $|\\text{expr}| = -3$ has zero solutions",
+        "Translating $|x - a| \\le d$ as a bounded interval $a - d \\le x \\le a + d$ ('within distance $d$ of $a$')"
+      ]
+    },
+    {
+      "id": "ALG3",
+      "code": "ALG-3",
+      "title": "Systems of Linear Equations",
+      "domain": "ALG",
+      "actWeight": 1.6,
+      "tier": 2,
+      "prereqs": ["ALG1", "FNC1"],
+      "summary": "Elimination and substitution shortcuts, two-constraint word setups, and parallel (no-solution) linear systems.",
+      "checklist": [
+        "Adding or subtracting equations directly when ACT asks for a combined target like $x + y$ or $2x - y$",
+        "Writing two distinct totals for word problems: one equation for item count ($x + y = N$) and one for total value ($p_1 x + p_2 y = V$)",
+        "Matching slopes with different intercepts ($a_1/a_2 = b_1/b_2 \\neq c_1/c_2$) yields parallel lines with zero solutions"
+      ]
+    },
+    {
+      "id": "ALG4",
+      "code": "ALG-4",
+      "title": "Polynomial Operations & Quadratic Factoring",
+      "domain": "ALG",
+      "actWeight": 1.5,
+      "tier": 2,
+      "prereqs": ["ALG1", "FND3"],
+      "summary": "Expanding binomials cleanly, difference of squares, factoring $x^2 + bx + c$, and applying the Zero-Product Property.",
+      "checklist": [
+        "Expanding $(x + a)^2 = x^2 + 2ax + a^2$—never forget the middle $2ax$ cross-term!",
+        "Recognizing difference of squares $a^2 - b^2 = (a - b)(a + b)$ in disguised forms like $4x^2 - 25$",
+        "Moving all terms to one side ($= 0$) before factoring so $(x - r_1)(x - r_2) = 0 \\implies x = r_1$ or $r_2$"
+      ]
+    },
+    {
+      "id": "ALG5",
+      "code": "ALG-5",
+      "title": "Quadratic Formula, Discriminant & Parabola Vertex",
+      "domain": "ALG",
+      "actWeight": 1.4,
+      "tier": 3,
+      "prereqs": ["ALG4", "NQ2"],
+      "summary": "Using the quadratic formula, counting real roots with $b^2 - 4ac$, and finding parabola max/min vertices $(h, k)$.",
+      "checklist": [
+        "Vertex form $y = a(x - h)^2 + k$ puts the max/min at $(h, k)$; standard form puts vertex $x$-coordinate at $x = -\\frac{b}{2a}$",
+        "Discriminant $b^2 - 4ac$ tells real root count: positive $\\to 2$, zero $\\to 1$ (tangent to $x$-axis), negative $\\to 0$",
+        "Sum of roots of $ax^2 + bx + c = 0$ is $-b/a$ and product of roots is $c/a$ (huge ACT time-saver)"
+      ]
+    },
+    {
+      "id": "ALG6",
+      "code": "ALG-6",
+      "title": "Rational Expressions & Extraneous Solutions",
+      "domain": "ALG",
+      "actWeight": 1.0,
+      "tier": 3,
+      "prereqs": ["ALG4", "FND1"],
+      "summary": "Factoring to cancel algebraic fractions, identifying undefined denominator values, and solving rational equations.",
+      "checklist": [
+        "Factor completely before canceling—never cancel individual added terms like $x$ out of $\\frac{x + 6}{x}$!",
+        "Excluded domain / undefined values occur wherever the original denominator equals $0$",
+        "After clearing denominators in a rational equation, plug candidate answers back in to reject extraneous roots"
+      ]
+    },
+    {
+      "id": "FNC1",
+      "code": "FNC-1",
+      "title": "Coordinate Plane, Slope, Midpoint & Parallel/Perpendicular Lines",
+      "domain": "FNC",
+      "actWeight": 1.8,
+      "tier": 2,
+      "prereqs": ["ALG1", "FND1"],
+      "summary": "Slope rise-over-run, $y = mx + b$, midpoint coordinate averaging, and parallel vs. negative-reciprocal perpendicular slopes.",
+      "checklist": [
+        "Slope $m = \\frac{y_2 - y_1}{x_2 - x_1}$ ($\\Delta y$ on top, $\\Delta x$ on bottom!) and isolating $y$ in $Ax + By = C$ before reading slope",
+        "Parallel lines keep the exact same slope ($m$); perpendicular lines flip and negate the slope ($-1/m$)",
+        "Midpoint averages the endpoints: $\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$"
+      ]
+    },
+    {
+      "id": "FNC2",
+      "code": "FNC-2",
+      "title": "Function Notation, Evaluation & Composition $f(g(x))$",
+      "domain": "FNC",
+      "actWeight": 1.4,
+      "tier": 2,
+      "prereqs": ["ALG1", "IES1"],
+      "summary": "Evaluating $f(c)$ with signed/fractional inputs and chaining inside-out compositions $f(g(x))$ from formulas, tables, or graphs.",
+      "checklist": [
+        "$f(x)$ means 'output of $f$ at input $x$' (never multiplication $f \\times x$!), wrapping negative inputs in parentheses",
+        "Compositions work strictly inside-out: for $f(g(2))$, find $k = g(2)$ first, then evaluate $f(k)$",
+        "Distinguishing $f(3)$ (find $y$ when $x = 3$) from $f(x) = 3$ (find $x$ where height $y$ equals $3$)"
+      ]
+    },
+    {
+      "id": "FNC3",
+      "code": "FNC-3",
+      "title": "Domain, Range, Intercepts & Piecewise Functions",
+      "domain": "FNC",
+      "actWeight": 1.2,
+      "tier": 3,
+      "prereqs": ["FNC1", "FNC2"],
+      "summary": "Enforcing square-root & denominator domain rules, reading range off graphs, and routing inputs into piecewise branches.",
+      "checklist": [
+        "Real-valued domain requires every denominator $\\neq 0$ and every expression inside an even root $\\ge 0$",
+        "Domain scans horizontal $x$-extent (left to right); range scans vertical $y$-extent (lowest to highest)",
+        "In piecewise definitions, test which condition the input $x$ satisfies first—only evaluate that single branch"
+      ]
+    },
+    {
+      "id": "FNC4",
+      "code": "FNC-4",
+      "title": "Function Transformations & Graph Shifts",
+      "domain": "FNC",
+      "actWeight": 1.1,
+      "tier": 3,
+      "prereqs": ["FNC2", "ALG5"],
+      "summary": "Horizontal/vertical shifts, reflections, and vertical stretches of $y = a\\,f(x - h) + k$.",
+      "checklist": [
+        "Horizontal shifts inside $f(\\,)$ act opposite the sign: $f(x - 4)$ shifts right $4$; $f(x + 4)$ shifts left $4$",
+        "Vertical changes outside $f(\\,)$ act directly: $f(x) - 3$ shifts down $3$; $-f(x)$ flips vertically over the $x$-axis",
+        "Test one anchor point $(x_0, y_0)$ to confirm where the transformed equation moves it"
+      ]
+    },
+    {
+      "id": "FNC5",
+      "code": "FNC-5",
+      "title": "Exponential Growth/Decay & Sequences",
+      "domain": "FNC",
+      "actWeight": 1.0,
+      "tier": 3,
+      "prereqs": ["NQ1", "FNC2"],
+      "summary": "Building $y = a \\cdot b^t$ growth/decay models and using $(n - 1)$ steps for arithmetic and geometric sequences.",
+      "checklist": [
+        "Arithmetic sequence (+constant $d$): $a_n = a_1 + (n - 1)d$; geometric ($\\times$ ratio $r$): $a_n = a_1 \\cdot r^{n-1}$",
+        "Exponential growth by $r\\%$ per period multiplies by $(1 + r)^t$; decay by $r\\%$ multiplies by $(1 - r)^t$",
+        "Rewriting exponential equations with a common base ($9^x = 27 \\implies 3^{2x} = 3^3 \\implies 2x = 3$)"
+      ]
+    },
+    {
+      "id": "FNC6",
+      "code": "FNC-6",
+      "title": "Logarithms & Logarithm Properties",
+      "domain": "FNC",
+      "actWeight": 0.8,
+      "tier": 4,
+      "prereqs": ["FNC5"],
+      "summary": "Converting $\\log_b(y) = x \\iff b^x = y$ and condensing/expanding logs via product, quotient, and power rules.",
+      "checklist": [
+        "Read $\\log_b(N)$ as 'what exponent on base $b$ produces $N$?' (e.g., $\\log_2(32) = 5$ because $2^5 = 32$)",
+        "Sum of logs multiplies insides ($\\log_b x + \\log_b y = \\log_b(xy)$); difference divides ($\\log_b x - \\log_b y = \\log_b(x/y)$)",
+        "Exponent inside a log pulls out front as a multiplier: $\\log_b(x^k) = k\\log_b(x)$"
+      ]
+    },
+    {
+      "id": "GEO1",
+      "code": "GEO-1",
+      "title": "Angles, Parallel Lines, Triangles & Polygons",
+      "domain": "GEO",
+      "actWeight": 1.5,
+      "tier": 2,
+      "prereqs": ["ALG1", "FND4"],
+      "summary": "Equal vs. supplementary transversal angles, triangle $180^\\circ$ & isosceles properties, and $(n - 2)\\cdot 180^\\circ$ polygons.",
+      "checklist": [
+        "Parallel lines + transversal produce only two angle measures: acute = acute, obtuse = obtuse, and acute + obtuse $= 180^\\circ$",
+        "Isosceles triangles have equal base angles opposite equal sides; exterior angle equals sum of the two remote interior angles",
+        "Sum of interior angles of an $n$-gon is $(n - 2) \\times 180^\\circ$ (divide by $n$ for one angle of a regular polygon)"
+      ]
+    },
+    {
+      "id": "GEO2",
+      "code": "GEO-2",
+      "title": "Area, Composite Shapes, Similarity & Scale Factor",
+      "domain": "GEO",
+      "actWeight": 1.4,
+      "tier": 2,
+      "prereqs": ["GEO1", "FND4", "FND3"],
+      "summary": "Memorized area formulas (triangle, trapezoid), shaded cutout subtraction, and $k$ vs. $k^2$ similarity scaling.",
+      "checklist": [
+        "Must-know unprovided ACT formulas: triangle $A = \\frac{1}{2}bh$, trapezoid $A = \\frac{b_1 + b_2}{2}h$",
+        "Shaded composite area = outer bounding shape area minus unshaded inner pieces",
+        "Similar figures with linear side ratio $k$ have perimeter ratio $k$ and **area ratio $k^2$**"
+      ]
+    },
+    {
+      "id": "GEO3",
+      "code": "GEO-3",
+      "title": "Pythagorean Theorem, Distance & Special Right Triangles",
+      "domain": "GEO",
+      "actWeight": 1.3,
+      "tier": 2,
+      "prereqs": ["GEO1", "NQ2"],
+      "summary": "Solving $a^2 + b^2 = c^2$, recognizing scaled Pythagorean triples, coordinate distance, and $45\\text{-}45\\text{-}90$ / $30\\text{-}60\\text{-}90$ triangles.",
+      "checklist": [
+        "Hypotenuse $c$ is always alone on the right side of $a^2 + b^2 = c^2$ (subtract $c^2 - a^2$ when solving for a leg!)",
+        "Spot triples fast: $(3,4,5)$, $(5,12,13)$, $(8,15,17)$ and their multiples like $(6,8,10)$ or $(9,12,15)$",
+        "$45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ \\to s : s : s\\sqrt{2}$ and $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ \\to s : s\\sqrt{3} : 2s$"
+      ]
+    },
+    {
+      "id": "GEO4",
+      "code": "GEO-4",
+      "title": "Circles: Arc Length, Sector Area & Circle Equations",
+      "domain": "GEO",
+      "actWeight": 1.2,
+      "tier": 3,
+      "prereqs": ["GEO2", "FNC1", "FND1"],
+      "summary": "Circumference ($2\\pi r$), circle area ($\\pi r^2$), $\\theta/360^\\circ$ arcs & sectors, and $(x - h)^2 + (y - k)^2 = r^2$.",
+      "checklist": [
+        "Keep circumference $C = 2\\pi r$ (1D length) separate from area $A = \\pi r^2$ (2D), then multiply by $\\frac{\\theta}{360^\\circ}$ for arcs/sectors",
+        "In $(x - h)^2 + (y - k)^2 = r^2$, flip signs to read center $(h, k)$ and take the square root of the right side for radius $r$",
+        "Watch diameter vs. radius traps—halve a given diameter immediately before plugging into $\\pi r^2$!"
+      ]
+    },
+    {
+      "id": "GEO5",
+      "code": "GEO-5",
+      "title": "3D Solids: Volume & Surface Area",
+      "domain": "GEO",
+      "actWeight": 1.0,
+      "tier": 3,
+      "prereqs": ["GEO2", "FND4"],
+      "summary": "Volumes and surface areas of boxes, cubes, and cylinders ($\\pi r^2 h$), liquid displacement, and $k^3$ 3D scaling.",
+      "checklist": [
+        "Right prism & cylinder volume $= (\\text{Base Area}) \\times \\text{height}$: box $lwh$, cylinder $\\pi r^2 h$",
+        "Closed rectangular box surface area sums 3 pairs of faces: $2(lw + lh + wh)$",
+        "Multiplying every linear dimension of a 3D object by $k$ scales surface area by $k^2$ and volume by $k^3$"
+      ]
+    },
+    {
+      "id": "GEO6",
+      "code": "GEO-6",
+      "title": "Right-Triangle Trigonometry (SOHCAHTOA)",
+      "domain": "GEO",
+      "actWeight": 1.3,
+      "tier": 3,
+      "prereqs": ["GEO3", "IES2"],
+      "summary": "Identifying Opposite, Adjacent, and Hypotenuse relative to $\\theta$, solving SOHCAHTOA equations, and chained Pythagoras + trig.",
+      "checklist": [
+        "SOH-CAH-TOA: $\\sin\\theta = \\frac{\\text{Opp}}{\\text{Hyp}}$, $\\cos\\theta = \\frac{\\text{Adj}}{\\text{Hyp}}$, $\\tan\\theta = \\frac{\\text{Opp}}{\\text{Adj}}$ (re-label Opp/Adj if the target corner changes!)",
+        "When given one ratio like $\\cos\\theta = \\frac{4}{5}$, sketch a right triangle and use Pythagoras to get the third side ($3$)",
+        "Reciprocal trig functions: $\\csc = 1/\\sin$, $\\sec = 1/\\cos$, $\\cot = 1/\\tan$"
+      ]
+    },
+    {
+      "id": "GEO7",
+      "code": "GEO-7",
+      "title": "Unit Circle, Radians, Trig Graphs & Identities",
+      "domain": "GEO",
+      "actWeight": 0.9,
+      "tier": 4,
+      "prereqs": ["GEO6", "FNC4"],
+      "summary": "Radians ($\\pi = 180^\\circ$), amplitude & period of $A\\sin(Bx)+D$, quadrant signs, and $\\sin^2\\theta + \\cos^2\\theta = 1$.",
+      "checklist": [
+        "Convert radians $\\leftrightarrow$ degrees using $\\pi\\text{ rad} = 180^\\circ$ (e.g., $\\frac{5\\pi}{6} = 150^\\circ$)",
+        "For $y = A\\sin(Bx) + D$ or $A\\cos(Bx) + D$: amplitude $= |A|$, period $= \\frac{2\\pi}{|B|}$, vertical midline $= D$",
+        "Fundamental identity $\\sin^2\\theta + \\cos^2\\theta = 1$ and quadrant sign check (All-Students-Take-Calculus)"
+      ]
+    },
+    {
+      "id": "STP1",
+      "code": "STP-1",
+      "title": "Mean, Weighted Average, Median & Spread",
+      "domain": "STP",
+      "actWeight": 2.3,
+      "tier": 2,
+      "prereqs": ["IES2", "ALG1", "FND2"],
+      "summary": "Total-sum strategy for missing-value & weighted-average problems, ordered medians (even vs. odd count), and standard deviation intuition.",
+      "checklist": [
+        "Convert averages to totals immediately: $\\text{Sum} = \\text{Mean} \\times \\text{Count}$",
+        "Weighted average weights each group by its size $\\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}$—never average two group means equally when $n_1 \\neq n_2$",
+        "Sort data before finding the median (average the middle two values when $n$ is even); wider clustering from the mean = larger standard deviation"
+      ]
+    },
+    {
+      "id": "STP2",
+      "code": "STP-2",
+      "title": "Probability, Counting Principles & Two-Way Tables",
+      "domain": "STP",
+      "actWeight": 2.4,
+      "tier": 2,
+      "prereqs": ["IES2", "FND1"],
+      "summary": "Conditional denominators in two-way tables, $P(A \\text{ or } B)$ overlap subtraction, without-replacement draws, and slot counting.",
+      "checklist": [
+        "'Given that...' restricts your denominator strictly to that condition's row or column subtotal, not the grand table total",
+        "$P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$ (don't double-count the overlap!)",
+        "Independent 'AND' events multiply, reducing both count and total by $1$ on second draws without replacement"
+      ]
+    }
+  ]
+}

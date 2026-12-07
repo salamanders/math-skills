@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "FND1-P1-1",
+    "clusterId": "FND1",
+    "phase": 1,
+    "stem": "What is the value of $\\frac{5}{6} - \\frac{3}{4}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{1}{12}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: rewriting both fractions over the least common denominator $12$ gives $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{1}{6}$",
+        "misconceptionTag": "unscaled_numerators_over_lcd",
+        "diagnosticNote": "You identified the least common denominator $12$, but subtracted the original numerators without scaling them ($\\frac{5 - 3}{12} = \\frac{2}{12} = \\frac{1}{6}$) instead of converting to $\\frac{10}{12} - \\frac{9}{12}$."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{5}{8}$",
+        "misconceptionTag": "multiplied_fractions_instead_of_subtracting",
+        "diagnosticNote": "You multiplied the fractions ($\\frac{5 \\times 3}{6 \\times 4} = \\frac{15}{24} = \\frac{5}{8}$) instead of subtracting them using a common denominator."
+      },
+      {
+        "label": "D",
+        "text": "$1$",
+        "misconceptionTag": "subtracted_numerators_and_denominators_straight_across",
+        "diagnosticNote": "You subtracted numerators and denominators straight across ($\\frac{5 - 3}{6 - 4} = \\frac{2}{2} = 1$). Fractions can only be added or subtracted over a common denominator."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Find the least common denominator of $6$ and $4$, which is $12$. Scale each fraction: $\\frac{5}{6} = \\frac{10}{12}$ and $\\frac{3}{4} = \\frac{9}{12}$. Subtract the numerators over $12$: $\\frac{10 - 9}{12} = \\frac{1}{12}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(1, 12)",
+      "choices": [
+        "Rational(1, 12)",
+        "Rational(1, 6)",
+        "Rational(5, 8)",
+        "1"
+      ]
+    }
+  },
+  {
+    "id": "FND1-P1-2",
+    "clusterId": "FND1",
+    "phase": 1,
+    "stem": "What is the value of $\\frac{8}{\\frac{4}{3}}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{1}{6}$",
+        "misconceptionTag": "inverted_dividend_instead_of_divisor",
+        "diagnosticNote": "You inverted the dividend $8$ to $\\frac{1}{8}$ instead of inverting the divisor $\\frac{4}{3}$ ($\\frac{1}{8} \\times \\frac{4}{3} = \\frac{1}{6}$). Keep the top number unchanged and multiply by the reciprocal of the bottom fraction."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{2}{3}$",
+        "misconceptionTag": "chained_division_left_to_right",
+        "diagnosticNote": "You evaluated $(8 \\div 4) \\div 3 = \\frac{2}{3}$, ignoring that the main fraction bar groups $\\frac{4}{3}$ as a single divisor."
+      },
+      {
+        "label": "C",
+        "text": "$6$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: dividing by $\\frac{4}{3}$ multiplies by its reciprocal $\\frac{3}{4}$, giving $8 \\times \\frac{3}{4} = 6$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{32}{3}$",
+        "misconceptionTag": "multiplied_without_flipping_divisor",
+        "diagnosticNote": "You multiplied $8 \\times \\frac{4}{3} = \\frac{32}{3}$ directly instead of flipping the divisor $\\frac{4}{3}$ to its reciprocal $\\frac{3}{4}$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Dividing by a fraction is equivalent to multiplying by its reciprocal: $8 \\div \\frac{4}{3} = 8 \\times \\frac{3}{4} = \\frac{24}{4} = 6$.",
+    "verification": {
+      "mode": "expr",
+      "target": "6",
+      "choices": [
+        "Rational(1, 6)",
+        "Rational(2, 3)",
+        "6",
+        "Rational(32, 3)"
+      ]
+    }
+  },
+  {
+    "id": "FND1-P2-1",
+    "clusterId": "FND1",
+    "phase": 2,
+    "stem": "A machinist starts with a titanium rod $\\frac{7}{3}$ meters long. After cutting off a $\\frac{1}{2}$-meter test coupon, the machinist slices the remaining rod into equal alignment pins, each $\\frac{1}{12}$ meter long. With no waste from the cuts, how many alignment pins are produced?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{11}{72}$",
+        "misconceptionTag": "multiplied_by_piece_length_instead_of_dividing",
+        "diagnosticNote": "You found the remaining length $\\frac{11}{6}$ meters accurately, but multiplied by $\\frac{1}{12}$ instead of dividing by $\\frac{1}{12}$ (multiplying by $12$)."
+      },
+      {
+        "label": "B",
+        "text": "$12$",
+        "misconceptionTag": "unscaled_numerators_over_common_denominator",
+        "diagnosticNote": "When computing $\\frac{7}{3} - \\frac{1}{2}$, you used the common denominator $6$ without scaling the numerators ($\\frac{7 - 1}{6} = 1$), then divided $1 \\div \\frac{1}{12} = 12$."
+      },
+      {
+        "label": "C",
+        "text": "$22$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\frac{7}{3} - \\frac{1}{2} = \\frac{14}{6} - \\frac{3}{6} = \\frac{11}{6}$ meters remain, and $\\frac{11}{6} \\div \\frac{1}{12} = \\frac{11}{6} \\times 12 = 22$ pins."
+      },
+      {
+        "label": "D",
+        "text": "$72$",
+        "misconceptionTag": "subtracted_denominators_straight_across",
+        "diagnosticNote": "You subtracted numerators and denominators straight across ($\\frac{7 - 1}{3 - 2} = 6$) before dividing by $\\frac{1}{12}$ to get $72$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "First subtract the coupon using a common denominator of $6$: $\\frac{7}{3} - \\frac{1}{2} = \\frac{14}{6} - \\frac{3}{6} = \\frac{11}{6}$ meters. Next divide by the pin length $\\frac{1}{12}$ meter by multiplying by the reciprocal: $\\frac{11}{6} \\times \\frac{12}{1} = 11 \\times 2 = 22$ pins.",
+    "verification": {
+      "mode": "expr",
+      "target": "22",
+      "choices": [
+        "Rational(11, 72)",
+        "12",
+        "22",
+        "72"
+      ]
+    }
+  },
+  {
+    "id": "FND1-P2-2",
+    "clusterId": "FND1",
+    "phase": 2,
+    "stem": "During an endurance test, a survey drone spends $\\frac{1}{3}$ of its total flight time $t$, in minutes, ascending and $\\frac{1}{4}$ of its total flight time hovering. The combined time spent ascending and hovering is $14$ minutes, modeled by $\\frac{t}{3} + \\frac{t}{4} = 14$. What is the total flight time $t$, in minutes?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$2$",
+        "misconceptionTag": "forgot_to_scale_rhs_when_clearing_fractions",
+        "diagnosticNote": "You multiplied the left side by the least common denominator $12$ to get $4t + 3t = 7t$, but forgot to also multiply the right side $14$ by $12$, solving $7t = 14$ instead of $7t = 168$."
+      },
+      {
+        "label": "B",
+        "text": "$24$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: multiplying every term on both sides by $12$ yields $4t + 3t = 168$, so $7t = 168$ and $t = 24$."
+      },
+      {
+        "label": "C",
+        "text": "$49$",
+        "misconceptionTag": "added_numerators_and_denominators_straight_across",
+        "diagnosticNote": "You combined $\\frac{t}{3} + \\frac{t}{4}$ straight across as $\\frac{2t}{7} = 14$, giving $t = 49$. Clear or match denominators before adding numerators."
+      },
+      {
+        "label": "D",
+        "text": "$98$",
+        "misconceptionTag": "added_denominators_under_single_variable",
+        "diagnosticNote": "You added the denominators to write $\\frac{t}{7} = 14$, giving $t = 98$. Adding $\\frac{1}{3} + \\frac{1}{4}$ requires a common denominator of $12$, yielding $\\frac{7t}{12} = 14$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Multiply every term on both sides of $\\frac{t}{3} + \\frac{t}{4} = 14$ by the least common denominator $12$: $12\\left(\\frac{t}{3}\\right) + 12\\left(\\frac{t}{4}\\right) = 12(14)$, which simplifies to $4t + 3t = 168$. Combine like terms to get $7t = 168$, then divide by $7$ to get $t = 24$.",
+    "verification": {
+      "mode": "expr",
+      "target": "24",
+      "choices": [
+        "2",
+        "24",
+        "49",
+        "98"
+      ]
+    }
+  },
+  {
+    "id": "FND2-P1-1",
+    "clusterId": "FND2",
+    "phase": 1,
+    "stem": "What is the value of $(0.04)^2$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$0.0016$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $4 \\times 4 = 16$ and squaring a two-decimal-place number produces $2 + 2 = 4$ decimal places, yielding $0.0016$."
+      },
+      {
+        "label": "B",
+        "text": "$0.016$",
+        "misconceptionTag": "off_by_one_decimal_place_on_square",
+        "diagnosticNote": "You squared $4$ to $16$ accurately, but used $3$ decimal places instead of counting $2 + 2 = 4$ total decimal places in $0.04 \\times 0.04$."
+      },
+      {
+        "label": "C",
+        "text": "$0.08$",
+        "misconceptionTag": "doubled_base_instead_of_squaring",
+        "diagnosticNote": "You multiplied $0.04 \\times 2 = 0.08$ instead of multiplying $0.04 \\times 0.04 = 0.0016$."
+      },
+      {
+        "label": "D",
+        "text": "$0.16$",
+        "misconceptionTag": "kept_original_decimal_place_count_when_squaring",
+        "diagnosticNote": "You squared $4$ to $16$ but kept $2$ decimal places instead of doubling the decimal places ($0.4^2 = 0.16$, whereas $0.04^2 = 0.0016$)."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Rewrite $(0.04)^2$ as $0.04 \\times 0.04$. Multiply the whole-number parts ($4 \\times 4 = 16$) and sum the decimal places ($2 + 2 = 4$ places), giving $0.0016$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(16, 10000)",
+      "choices": [
+        "Rational(16, 10000)",
+        "Rational(16, 1000)",
+        "Rational(8, 100)",
+        "Rational(16, 100)"
+      ]
+    }
+  },
+  {
+    "id": "FND2-P1-2",
+    "clusterId": "FND2",
+    "phase": 1,
+    "stem": "What is the value of $\\frac{1.8}{0.03}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$0.6$",
+        "misconceptionTag": "shifted_decimal_wrong_direction",
+        "diagnosticNote": "You shifted the decimal in the wrong direction (computing $\\frac{1.8}{3} = 0.6$). Dividing by a small number like $0.03$ produces a result much larger than $1.8$."
+      },
+      {
+        "label": "B",
+        "text": "$6$",
+        "misconceptionTag": "unequal_power_of_ten_decimal_shift",
+        "diagnosticNote": "You shifted $1.8$ by one place to $18$ while shifting $0.03$ by two places to $3$ ($\\frac{18}{3} = 6$). Both numerator and denominator must be multiplied by $100$."
+      },
+      {
+        "label": "C",
+        "text": "$60$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: multiplying top and bottom by $100$ shifts both decimals two places right, giving $\\frac{180}{3} = 60$."
+      },
+      {
+        "label": "D",
+        "text": "$600$",
+        "misconceptionTag": "over_shifted_numerator_by_extra_power_of_ten",
+        "diagnosticNote": "You shifted the numerator three places to $1{,}800$ while shifting the denominator two places to $3$, over-scaling by a factor of $10$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "To clear the two decimal places in the divisor $0.03$, multiply both numerator and denominator by $100$: $\\frac{1.8 \\times 100}{0.03 \\times 100} = \\frac{180}{3} = 60$.",
+    "verification": {
+      "mode": "expr",
+      "target": "60",
+      "choices": [
+        "Rational(3, 5)",
+        "6",
+        "60",
+        "600"
+      ]
+    }
+  },
+  {
+    "id": "FND2-P2-1",
+    "clusterId": "FND2",
+    "phase": 2,
+    "stem": "Optical inspection sensors at a semiconductor fab flag $0.4\\%$ of all silicon wafers tested for surface micro-defects. In a production batch of $15{,}000$ wafers, how many wafers are flagged?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$6$",
+        "misconceptionTag": "over_shifted_percent_three_decimal_places",
+        "diagnosticNote": "You shifted the decimal three places left ($0.4\\% \\to 0.0004$) instead of two places ($0.004$), undercounting by a factor of $10$."
+      },
+      {
+        "label": "B",
+        "text": "$60$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $0.4\\% = \\frac{0.4}{100} = 0.004$, and $0.004 \\times 15{,}000 = 60$ wafers."
+      },
+      {
+        "label": "C",
+        "text": "$600$",
+        "misconceptionTag": "treated_decimal_percent_as_whole_percent",
+        "diagnosticNote": "You converted $0.4\\%$ to $0.04$ (which is $4\\%$, ten times too large). Shifting two decimal places left from $0.4$ gives $0.004$."
+      },
+      {
+        "label": "D",
+        "text": "$6{,}000$",
+        "misconceptionTag": "omitted_percent_divide_by_hundred",
+        "diagnosticNote": "You multiplied $15{,}000 \\times 0.4 = 6{,}000$, treating $0.4\\%$ as $40\\%$ by forgetting that 'percent' means dividing by $100$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Convert $0.4\\%$ to a decimal by dividing by $100$ (shifting two decimal places left): $0.4\\% = 0.004$. Multiply by the batch size: $0.004 \\times 15{,}000 = 4 \\times 15 = 60$.",
+    "verification": {
+      "mode": "expr",
+      "target": "60",
+      "choices": [
+        "6",
+        "60",
+        "600",
+        "6000"
+      ]
+    }
+  },
+  {
+    "id": "FND2-P2-2",
+    "clusterId": "FND2",
+    "phase": 2,
+    "stem": "A square photovoltaic test module has a side length of $0.3$ meter. Its surface is partitioned into identical rectangular micro-cells, each with an area of $0.003$ square meter. How many micro-cells cover the test module?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$3$",
+        "misconceptionTag": "under_shifted_divisor_power_of_ten",
+        "diagnosticNote": "You squared $0.3$ accurately to get $0.09$, but dropped a decimal place during division (computing $\\frac{0.09}{0.03} = 3$ instead of $\\frac{0.09}{0.003} = 30$)."
+      },
+      {
+        "label": "B",
+        "text": "$30$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: the module area is $(0.3)^2 = 0.09\\text{ m}^2$, and $\\frac{0.09}{0.003} = \\frac{90}{3} = 30$ micro-cells."
+      },
+      {
+        "label": "C",
+        "text": "$200$",
+        "misconceptionTag": "doubled_side_length_instead_of_squaring",
+        "diagnosticNote": "You computed $2 \\times 0.3 = 0.6$ instead of squaring $(0.3)^2 = 0.09$, then divided $\\frac{0.6}{0.003} = 200$."
+      },
+      {
+        "label": "D",
+        "text": "$300$",
+        "misconceptionTag": "single_decimal_place_on_squared_tenth",
+        "diagnosticNote": "You evaluated $(0.3)^2$ as $0.9$ instead of $0.09$, making $\\frac{0.9}{0.003} = 300$ ten times too large."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Find the area of the square module: $(0.3)^2 = 0.3 \\times 0.3 = 0.09$ square meter. Divide by the area of one micro-cell by multiplying top and bottom by $1{,}000$: $\\frac{0.09}{0.003} = \\frac{90}{3} = 30$.",
+    "verification": {
+      "mode": "expr",
+      "target": "30",
+      "choices": [
+        "3",
+        "30",
+        "200",
+        "300"
+      ]
+    }
+  },
+  {
+    "id": "FND3-P1-1",
+    "clusterId": "FND3",
+    "phase": 1,
+    "stem": "An architectural CAD drawing scales a $4$-centimeter corridor width up to $6$ centimeters on a presentation board. Applying the same proportional scale factor, a $10$-centimeter room length scales up to how many centimeters?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$2.4$",
+        "misconceptionTag": "misaligned_proportion_cross_product",
+        "diagnosticNote": "You multiplied $\\frac{4 \\times 6}{10} = 2.4$ from a misaligned proportion. Since $4\\text{ cm}$ enlarges to $6\\text{ cm}$, $10\\text{ cm}$ must enlarge by $\\times \\frac{6}{4} = 1.5$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{20}{3}$",
+        "misconceptionTag": "inverted_multiplicative_scale_factor",
+        "diagnosticNote": "You shrank $10$ by multiplying by $\\frac{4}{6} = \\frac{2}{3}$ instead of enlarging by the scale factor $\\frac{6}{4} = 1.5$."
+      },
+      {
+        "label": "C",
+        "text": "$12$",
+        "misconceptionTag": "additive_difference_instead_of_multiplicative_scale",
+        "diagnosticNote": "You added a constant $+2\\text{ cm}$ (because $4 + 2 = 6$) to get $10 + 2 = 12$. Proportional scaling multiplies by the ratio $\\frac{6}{4} = 1.5$, giving $10 \\times 1.5 = 15$."
+      },
+      {
+        "label": "D",
+        "text": "$15$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: the scale factor from $4$ to $6$ is $\\frac{6}{4} = 1.5$, so $10 \\times 1.5 = 15$ centimeters."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Determine the multiplicative scale factor: $\\frac{6}{4} = \\frac{3}{2} = 1.5$. Multiply the $10$-centimeter length by that factor: $10 \\times 1.5 = 15$ centimeters.",
+    "verification": {
+      "mode": "expr",
+      "target": "15",
+      "choices": [
+        "Rational(12, 5)",
+        "Rational(20, 3)",
+        "12",
+        "15"
+      ]
+    }
+  },
+  {
+    "id": "FND3-P1-2",
+    "clusterId": "FND3",
+    "phase": 1,
+    "stem": "Which pair of integers has a product of $72$ and a sum of $17$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$4$ and $18$",
+        "misconceptionTag": "factor_pair_with_wrong_sum_22",
+        "diagnosticNote": "While $4 \\times 18 = 72$, their sum is $4 + 18 = 22$ rather than $17$."
+      },
+      {
+        "label": "B",
+        "text": "$6$ and $12$",
+        "misconceptionTag": "factor_pair_with_wrong_sum_18",
+        "diagnosticNote": "While $6 \\times 12 = 72$, their sum is $6 + 12 = 18$, which is $1$ too high."
+      },
+      {
+        "label": "C",
+        "text": "$8$ and $9$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $8 \\times 9 = 72$ and $8 + 9 = 17$."
+      },
+      {
+        "label": "D",
+        "text": "$7$ and $10$",
+        "misconceptionTag": "matched_sum_missed_factor_pair_product",
+        "diagnosticNote": "While $7 + 10 = 17$, their product is $7 \\times 10 = 70$, not $72$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "List the factor pairs of $72$ near $\\sqrt{72}$: $(6, 12)$ has sum $18$, and $(8, 9)$ has product $8 \\times 9 = 72$ and sum $8 + 9 = 17$.",
+    "verification": {
+      "mode": "set",
+      "target": "FiniteSet(8, 9)",
+      "choices": [
+        "FiniteSet(4, 18)",
+        "FiniteSet(6, 12)",
+        "FiniteSet(8, 9)",
+        "FiniteSet(7, 10)"
+      ]
+    }
+  },
+  {
+    "id": "FND3-P2-1",
+    "clusterId": "FND3",
+    "phase": 2,
+    "stem": "At an automated environmental monitoring station, Sensor A transmits barometric readings every $12$ minutes and Sensor B transmits air-quality readings every $18$ minutes. Both sensors transmit simultaneously at $8{:}00\\text{ a.m.}$ How many minutes after $8{:}00\\text{ a.m.}$ will the two sensors next transmit simultaneously?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$6$",
+        "misconceptionTag": "used_gcf_instead_of_lcm",
+        "diagnosticNote": "You found the greatest common factor $\\text{GCF}(12, 18) = 6$ instead of the least common multiple. Neither sensor transmits at $6$ minutes."
+      },
+      {
+        "label": "B",
+        "text": "$30$",
+        "misconceptionTag": "added_cycle_intervals_instead_of_lcm",
+        "diagnosticNote": "You added $12 + 18 = 30$, which is neither a multiple of $12$ nor a multiple of $18$. Repeating cycles align at $\\text{LCM}(12, 18) = 36$."
+      },
+      {
+        "label": "C",
+        "text": "$36$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\text{LCM}(12, 18) = 36$ minutes ($12 \\times 3 = 36$ and $18 \\times 2 = 36$)."
+      },
+      {
+        "label": "D",
+        "text": "$216$",
+        "misconceptionTag": "multiplied_cycles_without_dividing_by_gcf",
+        "diagnosticNote": "You multiplied $12 \\times 18 = 216$, which is a common multiple, not the *next* (least) simultaneous transmission at $36$ minutes."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Repeating schedules realign at the least common multiple of their periods. Factor $12 = 2^2 \\cdot 3$ and $18 = 2 \\cdot 3^2$; taking the highest power of each prime gives $\\text{LCM}(12, 18) = 2^2 \\cdot 3^2 = 4 \\cdot 9 = 36$ minutes.",
+    "verification": {
+      "mode": "expr",
+      "target": "36",
+      "choices": [
+        "6",
+        "30",
+        "36",
+        "216"
+      ]
+    }
+  },
+  {
+    "id": "FND3-P2-2",
+    "clusterId": "FND3",
+    "phase": 2,
+    "stem": "What is the sum of all distinct prime numbers that are factors of $60$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$8$",
+        "misconceptionTag": "excluded_two_from_prime_numbers",
+        "diagnosticNote": "You summed only the odd prime factors $3 + 5 = 8$, overlooking that $2$ is a prime number and divides $60$."
+      },
+      {
+        "label": "B",
+        "text": "$10$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $60 = 2^2 \\cdot 3 \\cdot 5$, so its distinct prime factors are $2, 3,$ and $5$, which sum to $2 + 3 + 5 = 10$."
+      },
+      {
+        "label": "C",
+        "text": "$11$",
+        "misconceptionTag": "counted_one_as_prime",
+        "diagnosticNote": "You included $1$ in the sum ($1 + 2 + 3 + 5 = 11$). By definition, $1$ is not a prime number; $2$ is the smallest prime."
+      },
+      {
+        "label": "D",
+        "text": "$12$",
+        "misconceptionTag": "summed_prime_factors_with_multiplicity",
+        "diagnosticNote": "You added $2$ twice from $60 = 2 \\cdot 2 \\cdot 3 \\cdot 5$ ($2 + 2 + 3 + 5 = 12$), missing the word 'distinct'."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Write the prime factorization of $60$: $60 = 4 \\times 15 = 2^2 \\times 3 \\times 5$. Note that $1$ is not prime and $2$ is prime, so the distinct prime factors are $2, 3,$ and $5$. Their sum is $2 + 3 + 5 = 10$.",
+    "verification": {
+      "mode": "expr",
+      "target": "10",
+      "choices": [
+        "8",
+        "10",
+        "11",
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "FND4-P1-1",
+    "clusterId": "FND4",
+    "phase": 1,
+    "stem": "Aluminum framing is installed along the entire outer boundary of a rectangular solar array panel measuring $8$ meters long by $3$ meters wide. How many meters of aluminum framing are required?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$11$",
+        "misconceptionTag": "summed_only_two_adjacent_sides",
+        "diagnosticNote": "You added only one length and one width ($8 + 3 = 11$). A rectangle's full outer boundary (perimeter) includes two lengths and two widths: $2(8 + 3) = 22$."
+      },
+      {
+        "label": "B",
+        "text": "$22$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: framing the outer boundary requires the 1D perimeter $2(8 + 3) = 22$ meters."
+      },
+      {
+        "label": "C",
+        "text": "$24$",
+        "misconceptionTag": "computed_area_instead_of_perimeter",
+        "diagnosticNote": "You multiplied $8 \\times 3 = 24$, which gives the 2D surface area in square meters rather than the 1D boundary perimeter in meters."
+      },
+      {
+        "label": "D",
+        "text": "$48$",
+        "misconceptionTag": "doubled_product_of_dimensions",
+        "diagnosticNote": "You multiplied $2 \\times 8 \\times 3 = 48$, blending the factor of $2$ from perimeter with the multiplication from area."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Framing along the outer boundary corresponds to the 1D perimeter of the rectangle: $P = 2(\\text{length} + \\text{width}) = 2(8 + 3) = 2(11) = 22$ meters.",
+    "verification": {
+      "mode": "expr",
+      "target": "22",
+      "choices": [
+        "11",
+        "22",
+        "24",
+        "48"
+      ]
+    }
+  },
+  {
+    "id": "FND4-P1-2",
+    "clusterId": "FND4",
+    "phase": 1,
+    "stem": "A laboratory centrifuge runs continuously for $2$ hours and $24$ minutes. Expressed as a decimal, for how many hours does the centrifuge run?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$2.04$",
+        "misconceptionTag": "decimal_place_slip_on_minutes_division",
+        "diagnosticNote": "You divided $24$ by $60$ to convert minutes to hours, but misplaced the decimal as $0.04$ instead of $\\frac{24}{60} = 0.4$.",
+        "implicatedClusterId": "FND2",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$2.24$",
+        "misconceptionTag": "base_100_minutes_to_decimal_hours_trap",
+        "diagnosticNote": "You appended $24$ minutes directly after the decimal point as $2.24$ hours. Because $1$ hour has $60$ minutes (not $100$), $24\\text{ min} = \\frac{24}{60} = 0.4\\text{ hr}$."
+      },
+      {
+        "label": "C",
+        "text": "$2.4$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $24\\text{ minutes} = \\frac{24}{60}\\text{ hour} = \\frac{2}{5}\\text{ hour} = 0.4\\text{ hour}$, giving $2 + 0.4 = 2.4$ hours."
+      },
+      {
+        "label": "D",
+        "text": "$4.5$",
+        "misconceptionTag": "inverted_minutes_per_hour_conversion_ratio",
+        "diagnosticNote": "You divided $\\frac{60}{24} = 2.5$ instead of $\\frac{24}{60} = 0.4$ before adding $2$ hours."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Convert $24$ minutes to hours by dividing by $60$: $\\frac{24}{60} = \\frac{2}{5} = 0.4$ hour. Add to the $2$ full hours: $2 + 0.4 = 2.4$ hours.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(12, 5)",
+      "choices": [
+        "Rational(51, 25)",
+        "Rational(56, 25)",
+        "Rational(12, 5)",
+        "Rational(9, 2)"
+      ]
+    }
+  },
+  {
+    "id": "FND4-P2-1",
+    "clusterId": "FND4",
+    "phase": 2,
+    "stem": "Acoustic damping panels cover an entire rectangular recording-studio wall measuring $12$ feet wide by $9$ feet high. If the panels cost $20$ dollars per square yard, what is the total cost, in dollars, to cover the wall? (Note: $1\\text{ yard} = 3\\text{ feet}$.)",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$240$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $12\\text{ ft} \\times 9\\text{ ft} = 108\\text{ ft}^2$, and dividing by $3^2 = 9\\text{ ft}^2/\\text{yd}^2$ gives $12\\text{ yd}^2 \\times 20 = 240$ dollars."
+      },
+      {
+        "label": "B",
+        "text": "$280$",
+        "misconceptionTag": "used_perimeter_in_yards_instead_of_area",
+        "diagnosticNote": "You converted the dimensions to $4\\text{ yd}$ and $3\\text{ yd}$, but multiplied the perimeter $2(4 + 3) = 14\\text{ yd}$ by $20$ instead of the area $4 \\times 3 = 12\\text{ yd}^2$."
+      },
+      {
+        "label": "C",
+        "text": "$720$",
+        "misconceptionTag": "divided_square_feet_by_linear_factor_3_instead_of_9",
+        "diagnosticNote": "You divided $108\\text{ ft}^2$ by $3$ instead of $3^2 = 9$ to convert to square yards. Because area is two-dimensional, $1\\text{ yd}^2 = 3\\text{ ft} \\times 3\\text{ ft} = 9\\text{ ft}^2$."
+      },
+      {
+        "label": "D",
+        "text": "$2{,}160$",
+        "misconceptionTag": "omitted_square_feet_to_square_yards_conversion",
+        "diagnosticNote": "You multiplied $108\\text{ ft}^2 \\times 20 = 2{,}160$ directly without converting feet to yards."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Convert the linear dimensions to yards first (or divide square feet by $3^2 = 9$): $12\\text{ ft} = 4\\text{ yd}$ and $9\\text{ ft} = 3\\text{ yd}$. The wall area is $4 \\times 3 = 12$ square yards, so the cost is $12 \\times 20 = 240$ dollars.",
+    "verification": {
+      "mode": "expr",
+      "target": "240",
+      "choices": [
+        "240",
+        "280",
+        "720",
+        "2160"
+      ]
+    }
+  },
+  {
+    "id": "FND4-P2-2",
+    "clusterId": "FND4",
+    "phase": 2,
+    "stem": "A civil engineer encloses a rectangular stormwater retention basin using $56$ meters of safety fencing along its perimeter. If the length of the basin is $18$ meters, what is the area, in square meters, of the basin?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$10$",
+        "misconceptionTag": "stopped_at_intermediate_width",
+        "diagnosticNote": "You accurately solved $2(18 + w) = 56$ to find the width $w = 10$ meters, but stopped before multiplying $18 \\times 10$ to find the area."
+      },
+      {
+        "label": "B",
+        "text": "$180$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $2(18 + w) = 56 \\implies 18 + w = 28 \\implies w = 10$ meters, so the area is $18 \\times 10 = 180$ square meters."
+      },
+      {
+        "label": "C",
+        "text": "$360$",
+        "misconceptionTag": "forgot_to_halve_remaining_perimeter_for_width",
+        "diagnosticNote": "You subtracted the two lengths ($56 - 36 = 20$) to find $2w = 20$, but used $20$ as a single width ($18 \\times 20 = 360$) instead of dividing by $2$."
+      },
+      {
+        "label": "D",
+        "text": "$684$",
+        "misconceptionTag": "subtracted_only_one_length_from_perimeter",
+        "diagnosticNote": "You treated perimeter as $l + w = 56$, finding $w = 56 - 18 = 38$ and area $18 \\times 38 = 684$. Remember perimeter includes two lengths and two widths."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Use the perimeter formula $2(l + w) = 56$: divide by $2$ to get $l + w = 28$. Since $l = 18$, the width is $w = 28 - 18 = 10$ meters. Multiply length by width to find the area: $18 \\times 10 = 180$ square meters.",
+    "verification": {
+      "mode": "expr",
+      "target": "180",
+      "choices": [
+        "10",
+        "180",
+        "360",
+        "684"
+      ]
+    }
+  },
+  {
+    "id": "IES1-P1-1",
+    "clusterId": "IES1",
+    "phase": 1,
+    "stem": "What is the value of $-4^2 - (-3)^2$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-25$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $-4^2 = -(4^2) = -16$ and $(-3)^2 = 9$, so $-16 - 9 = -25$."
+      },
+      {
+        "label": "B",
+        "text": "$-7$",
+        "misconceptionTag": "cancelled_double_negative_before_squaring",
+        "diagnosticNote": "You evaluated $-4^2 = -16$ properly, but cancelled the two minus signs in $-(-3)^2$ before squaring to get $+9$ ($-16 + 9 = -7$). Exponents apply before subtraction."
+      },
+      {
+        "label": "C",
+        "text": "$7$",
+        "misconceptionTag": "treated_unparenthesized_negative_square_as_positive",
+        "diagnosticNote": "You evaluated $-4^2$ as $(-4)^2 = +16$ to get $16 - 9 = 7$. Without parentheses, the exponent binds only to $4$, so $-4^2 = -(4^2) = -16$."
+      },
+      {
+        "label": "D",
+        "text": "$25$",
+        "misconceptionTag": "both_leading_minus_and_double_negative_exponent_slips",
+        "diagnosticNote": "You treated $-4^2$ as $+16$ and turned $-(-3)^2$ into $+9$, giving $16 + 9 = 25$. Exponents bind tighter than leading or subtracting minus signs."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Apply exponents before negation or subtraction: $-4^2 = -(4^2) = -16$, while $(-3)^2 = (-3)(-3) = 9$. Then subtract: $-16 - 9 = -25$.",
+    "verification": {
+      "mode": "expr",
+      "target": "-25",
+      "choices": [
+        "-25",
+        "-7",
+        "7",
+        "25"
+      ]
+    }
+  },
+  {
+    "id": "IES1-P1-2",
+    "clusterId": "IES1",
+    "phase": 1,
+    "stem": "What is the value of $\\frac{8 - (-4)}{-1 - (-4)}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-\\frac{12}{5}$",
+        "misconceptionTag": "denominator_double_negative_slip",
+        "diagnosticNote": "You evaluated $8 - (-4) = 12$ properly in the numerator, but computed $-1 - (-4)$ as $-1 - 4 = -5$ instead of $-1 + 4 = 3$."
+      },
+      {
+        "label": "B",
+        "text": "$-\\frac{4}{5}$",
+        "misconceptionTag": "missed_both_double_negatives",
+        "diagnosticNote": "You subtracted instead of adding on both double negatives ($\\frac{8 - 4}{-1 - 4} = -\\frac{4}{5}$). Subtracting $-4$ adds $+4$."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{4}{3}$",
+        "misconceptionTag": "numerator_double_negative_slip",
+        "diagnosticNote": "You evaluated $-1 - (-4) = 3$ properly in the denominator, but computed $8 - (-4)$ as $8 - 4 = 4$ instead of $8 + 4 = 12$."
+      },
+      {
+        "label": "D",
+        "text": "$4$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: the fraction bar groups numerator $8 - (-4) = 12$ and denominator $-1 - (-4) = 3$, giving $\\frac{12}{3} = 4$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Treat the fraction bar as implicit grouping parentheses. Numerator: $8 - (-4) = 8 + 4 = 12$. Denominator: $-1 - (-4) = -1 + 4 = 3$. Divide: $\\frac{12}{3} = 4$.",
+    "verification": {
+      "mode": "expr",
+      "target": "4",
+      "choices": [
+        "Rational(-12, 5)",
+        "Rational(-4, 5)",
+        "Rational(4, 3)",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "IES1-P2-1",
+    "clusterId": "IES1",
+    "phase": 2,
+    "stem": "When $a = -3$ and $b = -4$, what is the value of $\\frac{2a^2 - |b - a|}{a - b}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-19$",
+        "misconceptionTag": "omitted_parentheses_when_squaring_negative_input",
+        "diagnosticNote": "When substituting $a = -3$ into $2a^2$, you evaluated $2(-3^2) = -18$ instead of $2(-3)^2 = 18$. Substituting a negative value for a variable always wraps it in parentheses."
+      },
+      {
+        "label": "B",
+        "text": "$17$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $2(-3)^2 = 18$, $|-4 - (-3)| = |-1| = 1$, and $-3 - (-4) = 1$, yielding $\\frac{18 - 1}{1} = 17$."
+      },
+      {
+        "label": "C",
+        "text": "$19$",
+        "misconceptionTag": "cancelled_minus_sign_across_absolute_value_bars",
+        "diagnosticNote": "You cancelled the subtraction sign with $|-1|$ to write $18 + 1 = 19$. Evaluate the absolute value $|-1| = 1$ first, then subtract: $18 - 1 = 17$."
+      },
+      {
+        "label": "D",
+        "text": "$35$",
+        "misconceptionTag": "multiplied_before_applying_exponent",
+        "diagnosticNote": "You evaluated $2a^2$ as $(2a)^2 = (-6)^2 = 36$ instead of squaring $a$ first ($2 \\cdot 9 = 18$)."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Substitute $a = -3$ and $b = -4$ with parentheses: $2a^2 = 2(-3)^2 = 2(9) = 18$, and $|b - a| = |-4 - (-3)| = |-1| = 1$, so the numerator is $18 - 1 = 17$. The denominator is $a - b = -3 - (-4) = 1$, giving $\\frac{17}{1} = 17$.",
+    "verification": {
+      "mode": "expr",
+      "target": "17",
+      "choices": [
+        "-19",
+        "17",
+        "19",
+        "35"
+      ]
+    }
+  },
+  {
+    "id": "IES1-P2-2",
+    "clusterId": "IES1",
+    "secondaryClusterId": "FND1",
+    "phase": 2,
+    "stem": "In a calibration model for a cryogenic probe, the voltage offset $V$, in millivolts, at temperature $T$ (in $^\\circ\\text{C}$) is given by $V = 6 - \\frac{3}{4}(T - 4)$. What is the voltage offset $V$ when $T = -12$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-6$",
+        "misconceptionTag": "dropped_negative_on_product_of_two_negatives",
+        "diagnosticNote": "You found $-12 - 4 = -16$ and $\\frac{3}{4}(16) = 12$, but subtracted $6 - 12 = -6$ instead of recognizing that $-\\frac{3}{4}(-16) = +12$."
+      },
+      {
+        "label": "B",
+        "text": "$12$",
+        "misconceptionTag": "combined_negative_subtraction_in_wrong_direction",
+        "diagnosticNote": "You evaluated $-12 - 4$ as $-8$ instead of $-16$, giving $6 - \\frac{3}{4}(-8) = 6 + 6 = 12$."
+      },
+      {
+        "label": "C",
+        "text": "$18$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $T - 4 = -12 - 4 = -16$, and $6 - \\frac{3}{4}(-16) = 6 - (-12) = 18$."
+      },
+      {
+        "label": "D",
+        "text": "$54$",
+        "misconceptionTag": "omitted_fraction_denominator_division",
+        "diagnosticNote": "You handled the grouping and double-negative signs properly ($6 + \\dots$), but multiplied $3 \\times 16 = 48$ without dividing by the denominator $4$.",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Evaluate inside parentheses first: $T - 4 = -12 - 4 = -16$. Next multiply $-\\frac{3}{4} \\times (-16) = +12$ (the product of two negatives is positive). Finally add: $V = 6 + 12 = 18$.",
+    "verification": {
+      "mode": "expr",
+      "target": "18",
+      "choices": [
+        "-6",
+        "12",
+        "18",
+        "54"
+      ]
+    }
+  },
+  {
+    "id": "IES2-P1-1",
+    "clusterId": "IES2",
+    "secondaryClusterId": "FND4",
+    "screenerPillar": "rate_prop_linear",
+    "phase": 1,
+    "stem": "A 3D printer makes $18$ phone cases in $15$ minutes. At this rate, how many phone cases does it make in $1$ hour?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$4.5$",
+        "misconceptionTag": "divided_instead_of_multiplying_by_time_intervals",
+        "diagnosticNote": "You accurately recognized that $1$ hour contains $4$ intervals of $15$ minutes, but divided $18 \\div 4 = 4.5$ instead of multiplying $18 \\times 4 = 72$ to scale up to a full hour.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "B",
+        "text": "$63$",
+        "misconceptionTag": "additive_rate_scaling_trap",
+        "diagnosticNote": "You added the $45$-minute time difference ($18 + 45 = 63$) instead of scaling multiplicatively. Since $60$ minutes is $4$ times $15$ minutes, output scales by $\\times 4$ to $72$.",
+        "implicatedClusterId": "FND3"
+      },
+      {
+        "label": "C",
+        "text": "$72$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $15\\text{ minutes} = 0.25\\text{ hour}$, so the unit rate is $\\frac{18}{0.25} = 18 \\times 4 = 72$ phone cases per hour."
+      },
+      {
+        "label": "D",
+        "text": "$120$",
+        "misconceptionTag": "base_100_decimal_time_conversion_trap",
+        "diagnosticNote": "You set up the unit-rate division $\\frac{\\text{output}}{\\text{hours}}$ properly, but converted $15$ minutes into $0.15$ hour ($\\frac{18}{0.15} = 120$) instead of $\\frac{15}{60} = 0.25$ hour.",
+        "implicatedClusterId": "FND4",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Convert $15$ minutes to hours using base-$60$ time: $15\\text{ min} = \\frac{15}{60}\\text{ hr} = \\frac{1}{4}\\text{ hr} = 0.25\\text{ hr}$. Divide output by hours (or multiply by $4$ intervals per hour): $\\frac{18}{0.25} = 18 \\times 4 = 72$ phone cases.",
+    "verification": {
+      "mode": "expr",
+      "target": "72",
+      "choices": [
+        "Rational(9, 2)",
+        "63",
+        "72",
+        "120"
+      ]
+    }
+  },
+  {
+    "id": "IES2-P1-2",
+    "clusterId": "IES2",
+    "secondaryClusterId": "FND2",
+    "screenerPillar": "stat_pct_prob",
+    "phase": 1,
+    "stem": "A concert ticket costs $80$ dollars plus a $5\\%$ service fee. What is the total cost, in dollars?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$76$",
+        "misconceptionTag": "subtracted_surcharge_instead_of_adding",
+        "diagnosticNote": "You accurately converted $5\\%$ to $0.05$ and computed $0.05 \\times 80 = 4$ dollars, but subtracted $80 - 4 = 76$ (a discount) instead of adding the fee.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "B",
+        "text": "$84$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $5\\% = 0.05$, so a $5\\%$ fee multiplies $80 \\times 1.05 = 84$ dollars."
+      },
+      {
+        "label": "C",
+        "text": "$85$",
+        "misconceptionTag": "added_percent_as_flat_dollar_amount",
+        "diagnosticNote": "You added a flat $5$ dollars ($80 + 5 = 85$) instead of scaling $80$ multiplicatively by $5\\%$ ($0.05 \\times 80 = 4$ dollars).",
+        "implicatedClusterId": "FND3"
+      },
+      {
+        "label": "D",
+        "text": "$120$",
+        "misconceptionTag": "single_place_decimal_shift_on_five_percent",
+        "diagnosticNote": "You set up the percent-increase multiplier structure properly, but shifted only one decimal place for $5\\%$ ($80 \\times 1.5 = 120$) instead of two places ($80 \\times 1.05 = 84$).",
+        "implicatedClusterId": "FND2",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Convert $5\\%$ to a decimal by shifting two places left: $5\\% = 0.05$. Multiply the $80$-dollar ticket by the percent-increase multiplier $(1 + 0.05) = 1.05$: $80 \\times 1.05 = 84$ dollars.",
+    "verification": {
+      "mode": "expr",
+      "target": "84",
+      "choices": [
+        "76",
+        "84",
+        "85",
+        "120"
+      ]
+    }
+  },
+  {
+    "id": "IES2-P2-1",
+    "clusterId": "IES2",
+    "phase": 2,
+    "stem": "An audio equipment retailer marks up a $500$-dollar studio microphone by $20\\%$ in the first quarter, and then discounts that marked-up price by $20\\%$ during a second-quarter promotion. What is the promotional price, in dollars, of the microphone?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$480$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: chaining the multipliers gives $500 \\times 1.20 \\times 0.80 = 500 \\times 0.96 = 480$ dollars."
+      },
+      {
+        "label": "B",
+        "text": "$500$",
+        "misconceptionTag": "cancelled_equal_percent_increase_and_decrease",
+        "diagnosticNote": "You assumed $+20\\%$ followed by $-20\\%$ cancels back to $500$ dollars. Because the $20\\%$ discount applies to the larger $600$-dollar price ($0.20 \\times 600 = 120$), the final price drops to $480$."
+      },
+      {
+        "label": "C",
+        "text": "$520$",
+        "misconceptionTag": "applied_four_percent_net_change_as_gain",
+        "diagnosticNote": "You recognized the $4\\%$ net difference from $0.20 \\times 0.20 = 0.04$, but added $4\\%$ ($520$) instead of subtracting $4\\%$ ($1.20 \\times 0.80 = 0.96$, giving $480$)."
+      },
+      {
+        "label": "D",
+        "text": "$600$",
+        "misconceptionTag": "stopped_after_first_percent_markup",
+        "diagnosticNote": "You computed the first-quarter marked-up price $500 \\times 1.20 = 600$ dollars, omitting the subsequent $20\\%$ discount."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Chain the successive percent multipliers: a $20\\%$ increase multiplies by $1.20$, and a $20\\%$ decrease multiplies that new price by $0.80$. Therefore, $500 \\times 1.20 \\times 0.80 = 600 \\times 0.80 = 480$ dollars.",
+    "verification": {
+      "mode": "expr",
+      "target": "480",
+      "choices": [
+        "480",
+        "500",
+        "520",
+        "600"
+      ]
+    }
+  },
+  {
+    "id": "IES2-P2-2",
+    "clusterId": "IES2",
+    "phase": 2,
+    "stem": "A structural marine adhesive mixes base resin and hardener by volume in a part-to-part ratio of $3 : 5$. How many milliliters of hardener are needed to prepare $240$ milliliters of mixed adhesive?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$48$",
+        "misconceptionTag": "divided_total_by_single_part_count",
+        "diagnosticNote": "You divided the $240$-milliliter total directly by $5$ ($240 \\div 5 = 48$) instead of multiplying by the part-to-whole fraction $\\frac{5}{3 + 5} = \\frac{5}{8}$."
+      },
+      {
+        "label": "B",
+        "text": "$90$",
+        "misconceptionTag": "solved_for_complementary_ratio_component",
+        "diagnosticNote": "You converted to $8$ total parts properly, but solved for the $3$-part base resin ($\\frac{3}{8} \\times 240 = 90$) instead of the $5$-part hardener ($150$)."
+      },
+      {
+        "label": "C",
+        "text": "$144$",
+        "misconceptionTag": "used_part_to_part_ratio_as_part_to_whole_fraction",
+        "diagnosticNote": "You multiplied $240$ by $\\frac{3}{5}$ ($144$), treating a $3 : 5$ part-to-part ratio as if the denominator were $5$ rather than $3 + 5 = 8$ total parts."
+      },
+      {
+        "label": "D",
+        "text": "$150$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: a $3 : 5$ ratio has $3 + 5 = 8$ total parts, so hardener makes up $\\frac{5}{8}$ of the mixture: $\\frac{5}{8} \\times 240 = 150$ milliliters."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Add the parts in the $3 : 5$ ratio to get $3 + 5 = 8$ total parts. Hardener accounts for $\\frac{5}{8}$ of the total volume, so $\\frac{5}{8} \\times 240 = 5 \\times 30 = 150$ milliliters.",
+    "verification": {
+      "mode": "expr",
+      "target": "150",
+      "choices": [
+        "48",
+        "90",
+        "144",
+        "150"
+      ]
+    }
+  }
+]

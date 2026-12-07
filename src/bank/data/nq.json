@@ -1,0 +1,558 @@
+[
+  {
+    "id": "NQ1-P1-1",
+    "clusterId": "NQ1",
+    "secondaryClusterId": "FND3",
+    "screenerPillar": "alg_factor_exp",
+    "phase": 1,
+    "stem": "What is the value of $16^{3/4}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$6$",
+        "misconceptionTag": "multiplied_root_by_numerator_exponent",
+        "diagnosticNote": "You found the fourth root $\\sqrt[4]{16} = 2$ accurately, but multiplied $2 \\times 3 = 6$ instead of raising $2$ to the $3$rd power ($2^3 = 8$)."
+      },
+      {
+        "label": "B",
+        "text": "$8$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $16^{3/4} = (\\sqrt[4]{16})^3 = 2^3 = 8$."
+      },
+      {
+        "label": "C",
+        "text": "$12$",
+        "misconceptionTag": "multiplied_base_by_fractional_exponent",
+        "diagnosticNote": "You cleanly scaled $16 \\times \\frac{3}{4} = 12$, but a fractional exponent $\\frac{3}{4}$ means taking the $4$th root and cubing the result: $(\\sqrt[4]{16})^3 = 2^3 = 8$.",
+        "creditsSecondarySkill": true
+      },
+      {
+        "label": "D",
+        "text": "$64$",
+        "misconceptionTag": "used_factor_four_instead_of_fourth_root_two",
+        "diagnosticNote": "You applied the $(\\text{root})^3$ fractional-exponent rule properly, but used $4$ (from $4 \\times 4 = 16$) instead of $\\sqrt[4]{16} = 2$ (from $2^4 = 16$), obtaining $4^3 = 64$.",
+        "implicatedClusterId": "FND3",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "In a fractional exponent $b^{m/n}$, the denominator $n$ is the root and the numerator $m$ is the power: $16^{3/4} = (\\sqrt[4]{16})^3$. Since $2^4 = 16$, $\\sqrt[4]{16} = 2$, and $2^3 = 8$.",
+    "verification": {
+      "mode": "expr",
+      "target": "8",
+      "choices": [
+        "6",
+        "8",
+        "12",
+        "64"
+      ]
+    }
+  },
+  {
+    "id": "NQ1-P1-2",
+    "clusterId": "NQ1",
+    "phase": 1,
+    "stem": "What is the value of $2^2 \\cdot 2^{-5}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-8$",
+        "misconceptionTag": "negative_exponent_made_value_negative",
+        "diagnosticNote": "You added the exponents accurately ($2 + (-5) = -3$), but treated $2^{-3}$ as $-2^3 = -8$. A negative exponent takes the reciprocal ($\\frac{1}{2^3} = \\frac{1}{8}$) and never makes a positive base negative."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{1}{1{,}024}$",
+        "misconceptionTag": "multiplied_exponents_on_same_base_product",
+        "diagnosticNote": "You multiplied the exponents ($2 \\times (-5) = -10$) to get $2^{-10} = \\frac{1}{1{,}024}$. Multiplying powers with the same base adds the exponents."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{1}{8}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: adding exponents gives $2^{2 + (-5)} = 2^{-3} = \\frac{1}{2^3} = \\frac{1}{8}$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{1}{6}$",
+        "misconceptionTag": "multiplied_base_by_exponent_in_reciprocal",
+        "diagnosticNote": "You moved $2^{-3}$ to the denominator as $\\frac{1}{2^3}$ properly, but evaluated $2^3$ as $2 \\times 3 = 6$ instead of $2 \\times 2 \\times 2 = 8$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Add the exponents when multiplying expressions with the same base: $2^2 \\cdot 2^{-5} = 2^{2 + (-5)} = 2^{-3}$. Rewrite the negative exponent as a reciprocal: $2^{-3} = \\frac{1}{2^3} = \\frac{1}{8}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(1, 8)",
+      "choices": [
+        "-8",
+        "Rational(1, 1024)",
+        "Rational(1, 8)",
+        "Rational(1, 6)"
+      ]
+    }
+  },
+  {
+    "id": "NQ1-P2-1",
+    "clusterId": "NQ1",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "For all positive real numbers $x$ and $y$, which expression is equivalent to $\\frac{(2x^3y^{-2})^2}{8x^2y}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{x^4}{2y^5}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $(2x^3y^{-2})^2 = 4x^6y^{-4}$, and dividing by $8x^2y$ gives $\\frac{4}{8}x^{6-2}y^{-4-1} = \\frac{x^4}{2y^5}$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{x^4}{4y^5}$",
+        "misconceptionTag": "forgot_to_square_numerical_coefficient",
+        "diagnosticNote": "You applied the exponent laws to $x$ and $y$ accurately, but left the numerical coefficient $2$ unsquared ($\\frac{2}{8} = \\frac{1}{4}$) instead of squaring $2^2 = 4$ ($\\frac{4}{8} = \\frac{1}{2}$)."
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{x^4}{2y^3}$",
+        "misconceptionTag": "signed_exponent_subtraction_slip",
+        "diagnosticNote": "You expanded the numerator to $4x^6y^{-4}$ properly, but computed the $y$-exponent subtraction $-4 - 1$ as $-3$ instead of $-5$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{x^3}{2y}$",
+        "misconceptionTag": "added_exponents_on_power_of_a_power",
+        "diagnosticNote": "When raising $(x^3y^{-2})^2$, you added $+2$ to each exponent ($x^5y^0$) instead of multiplying the exponents ($x^6y^{-4}$)."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Apply the outer exponent $2$ to every factor in the numerator: $(2x^3y^{-2})^2 = 2^2 x^{3 \\cdot 2} y^{-2 \\cdot 2} = 4x^6y^{-4}$. Divide by $8x^2y$: $\\frac{4}{8} = \\frac{1}{2}$, $x^{6 - 2} = x^4$, and $y^{-4 - 1} = y^{-5} = \\frac{1}{y^5}$, yielding $\\frac{x^4}{2y^5}$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": [
+        "+x",
+        "+y"
+      ],
+      "target": "x**4 / (2 * y**5)",
+      "choices": [
+        "x**4 / (2 * y**5)",
+        "x**4 / (4 * y**5)",
+        "x**4 / (2 * y**3)",
+        "x**3 / (2 * y)"
+      ]
+    }
+  },
+  {
+    "id": "NQ1-P2-2",
+    "clusterId": "NQ1",
+    "secondaryClusterId": "FND2",
+    "phase": 2,
+    "stem": "A deep-space radio array records telemetry at a constant rate of $6.0 \\times 10^5$ bytes per second for $7.0 \\times 10^4$ seconds. Expressed in scientific notation, how many bytes of telemetry are recorded?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$4.2 \\times 10^8$",
+        "misconceptionTag": "normalized_scientific_notation_exponent_wrong_direction",
+        "diagnosticNote": "You multiplied $(6.0 \\times 7.0) \\times 10^{5+4} = 42 \\times 10^9$ accurately, but subtracted $1$ from the exponent instead of adding $1$ when shifting $42$ down to $4.2$.",
+        "implicatedClusterId": "FND2",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$4.2 \\times 10^9$",
+        "misconceptionTag": "shifted_mantissa_without_incrementing_power_of_ten",
+        "diagnosticNote": "You found $42 \\times 10^9$ accurately, then shifted $42$ to $4.2$ without compensating by increasing $10^9$ to $10^{10}$.",
+        "implicatedClusterId": "FND2"
+      },
+      {
+        "label": "C",
+        "text": "$1.3 \\times 10^{10}$",
+        "misconceptionTag": "added_mantissas_instead_of_multiplying",
+        "diagnosticNote": "You added the powers of $10$ properly ($10^9$), but added the leading coefficients ($6.0 + 7.0 = 13$) instead of multiplying $6.0 \\times 7.0 = 42$."
+      },
+      {
+        "label": "D",
+        "text": "$4.2 \\times 10^{10}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $(6.0 \\times 7.0) \\times 10^{5+4} = 42 \\times 10^9 = (4.2 \\times 10^1) \\times 10^9 = 4.2 \\times 10^{10}$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Multiply the coefficients and add the exponents on $10$: $(6.0 \\times 7.0) \\times 10^{5 + 4} = 42 \\times 10^9$. Normalize the coefficient into $[1, 10)$ by rewriting $42 = 4.2 \\times 10^1$, giving $4.2 \\times 10^{1 + 9} = 4.2 \\times 10^{10}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "42 * 10**9",
+      "choices": [
+        "42 * 10**7",
+        "42 * 10**8",
+        "13 * 10**9",
+        "42 * 10**9"
+      ]
+    }
+  },
+  {
+    "id": "NQ2-P1-1",
+    "clusterId": "NQ2",
+    "phase": 1,
+    "stem": "What is the value of $\\sqrt{36 + 64}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$10$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: the radical groups the sum inside first, so $\\sqrt{36 + 64} = \\sqrt{100} = 10$."
+      },
+      {
+        "label": "B",
+        "text": "$14$",
+        "misconceptionTag": "split_square_root_across_addition",
+        "diagnosticNote": "You split the square root across addition as $\\sqrt{36} + \\sqrt{64} = 6 + 8 = 14$. Radicals distribute over multiplication, never over addition or subtraction."
+      },
+      {
+        "label": "C",
+        "text": "$50$",
+        "misconceptionTag": "divided_radicand_by_two_instead_of_square_root",
+        "diagnosticNote": "You added $36 + 64 = 100$, then divided by $2$ ($50$) instead of taking the square root $\\sqrt{100} = 10$."
+      },
+      {
+        "label": "D",
+        "text": "$100$",
+        "misconceptionTag": "omitted_outer_square_root_after_adding",
+        "diagnosticNote": "You added $36 + 64 = 100$ inside the radical, but forgot to take the square root of $100$."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Treat the radical bar as a grouping symbol and add inside first: $36 + 64 = 100$. Then take the principal square root: $\\sqrt{100} = 10$.",
+    "verification": {
+      "mode": "expr",
+      "target": "10",
+      "choices": [
+        "10",
+        "14",
+        "50",
+        "100"
+      ]
+    }
+  },
+  {
+    "id": "NQ2-P1-2",
+    "clusterId": "NQ2",
+    "phase": 1,
+    "stem": "Which expression is equivalent to $\\frac{12}{\\sqrt{6}}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{\\sqrt{6}}{3}$",
+        "misconceptionTag": "squared_radicand_after_clearing_radical",
+        "diagnosticNote": "When multiplying $\\sqrt{6} \\cdot \\sqrt{6}$ in the denominator, you wrote $36$ instead of $6$ ($\\frac{12\\sqrt{6}}{36} = \\frac{\\sqrt{6}}{3}$)."
+      },
+      {
+        "label": "B",
+        "text": "$\\sqrt{2}$",
+        "misconceptionTag": "divided_unrooted_numerator_by_radicand",
+        "diagnosticNote": "You divided $12$ by $6$ as if both numbers were under a square root ($\\sqrt{\\frac{12}{6}} = \\sqrt{2}$), whereas $12$ is outside the radical."
+      },
+      {
+        "label": "C",
+        "text": "$2\\sqrt{6}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: multiplying top and bottom by $\\sqrt{6}$ yields $\\frac{12\\sqrt{6}}{6} = 2\\sqrt{6}$."
+      },
+      {
+        "label": "D",
+        "text": "$12\\sqrt{6}$",
+        "misconceptionTag": "dropped_rationalized_denominator_without_reducing",
+        "diagnosticNote": "You multiplied the numerator by $\\sqrt{6}$ to clear the denominator, but dropped the resulting denominator $6$ instead of dividing $\\frac{12}{6} = 2$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Rationalize the denominator by multiplying numerator and denominator by $\\sqrt{6}$: $\\frac{12}{\\sqrt{6}} \\cdot \\frac{\\sqrt{6}}{\\sqrt{6}} = \\frac{12\\sqrt{6}}{6} = 2\\sqrt{6}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "2 * sqrt(6)",
+      "choices": [
+        "sqrt(6) / 3",
+        "sqrt(2)",
+        "2 * sqrt(6)",
+        "12 * sqrt(6)"
+      ]
+    }
+  },
+  {
+    "id": "NQ2-P2-1",
+    "clusterId": "NQ2",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "Which expression is equivalent to $\\sqrt{75} + \\sqrt{48} - \\sqrt{12}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\sqrt{111}$",
+        "misconceptionTag": "added_and_subtracted_radicands_directly",
+        "diagnosticNote": "You combined the numbers under a single radical ($\\sqrt{75 + 48 - 12} = \\sqrt{111}$). Pull out perfect-square factors first so all three terms share the like radical $\\sqrt{3}$."
+      },
+      {
+        "label": "B",
+        "text": "$7\\sqrt{3}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\sqrt{75} = 5\\sqrt{3}$, $\\sqrt{48} = 4\\sqrt{3}$, and $\\sqrt{12} = 2\\sqrt{3}$, so $(5 + 4 - 2)\\sqrt{3} = 7\\sqrt{3}$."
+      },
+      {
+        "label": "C",
+        "text": "$11\\sqrt{3}$",
+        "misconceptionTag": "added_final_term_instead_of_subtracting",
+        "diagnosticNote": "You simplified all three radicals accurately to $5\\sqrt{3}, 4\\sqrt{3},$ and $2\\sqrt{3}$, but added $+2\\sqrt{3}$ instead of subtracting $-2\\sqrt{3}$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$37\\sqrt{3}$",
+        "misconceptionTag": "extracted_perfect_square_factors_without_taking_root",
+        "diagnosticNote": "You factored $75 = 25 \\cdot 3$, $48 = 16 \\cdot 3$, and $12 = 4 \\cdot 3$, but pulled out $25, 16,$ and $4$ without taking their square roots ($5, 4,$ and $2$)."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Factor out the largest perfect square from each radicand: $\\sqrt{75} = \\sqrt{25 \\cdot 3} = 5\\sqrt{3}$, $\\sqrt{48} = \\sqrt{16 \\cdot 3} = 4\\sqrt{3}$, and $\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt{3}$. Combine the like $\\sqrt{3}$ terms: $(5 + 4 - 2)\\sqrt{3} = 7\\sqrt{3}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "7 * sqrt(3)",
+      "choices": [
+        "sqrt(111)",
+        "7 * sqrt(3)",
+        "11 * sqrt(3)",
+        "37 * sqrt(3)"
+      ]
+    }
+  },
+  {
+    "id": "NQ2-P2-2",
+    "clusterId": "NQ2",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "What is the value of $\\sqrt{18} \\cdot \\sqrt{2} + \\sqrt[3]{-27}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-3$",
+        "misconceptionTag": "divided_by_three_instead_of_taking_cube_root",
+        "diagnosticNote": "You evaluated $\\sqrt{18} \\cdot \\sqrt{2} = \\sqrt{36} = 6$ properly, but divided $-27 \\div 3 = -9$ instead of taking the cube root $\\sqrt[3]{-27} = -3$."
+      },
+      {
+        "label": "B",
+        "text": "$3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $\\sqrt{18} \\cdot \\sqrt{2} = \\sqrt{36} = 6$ and $\\sqrt[3]{-27} = -3$, so $6 + (-3) = 3$."
+      },
+      {
+        "label": "C",
+        "text": "$9$",
+        "misconceptionTag": "dropped_negative_sign_on_real_cube_root",
+        "diagnosticNote": "You found $\\sqrt{36} = 6$ and $\\sqrt[3]{27} = 3$, but dropped the negative sign on $\\sqrt[3]{-27} = -3$ (since $(-3)^3 = -27$), computing $6 + 3 = 9$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$33$",
+        "misconceptionTag": "dropped_radical_after_multiplying_different_radicands",
+        "diagnosticNote": "You multiplied $18 \\times 2 = 36$ and removed the square root without taking $\\sqrt{36} = 6$, computing $36 + (-3) = 33$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Multiply the square roots using $\\sqrt{a}\\cdot\\sqrt{b} = \\sqrt{ab}$: $\\sqrt{18} \\cdot \\sqrt{2} = \\sqrt{36} = 6$. Since $(-3)^3 = -27$, the real cube root is $\\sqrt[3]{-27} = -3$. Add the two results: $6 + (-3) = 3$.",
+    "verification": {
+      "mode": "expr",
+      "target": "3",
+      "choices": [
+        "-3",
+        "3",
+        "9",
+        "33"
+      ]
+    }
+  },
+  {
+    "id": "NQ3-P1-1",
+    "clusterId": "NQ3",
+    "phase": 1,
+    "stem": "Matrix $A$ has dimensions $2 \\times 4$ and matrix $B$ has dimensions $4 \\times 3$. What are the dimensions of the matrix product $AB$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$2 \\times 3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: the inner dimensions match ($4 = 4$), so $A_{2 \\times 4} B_{4 \\times 3}$ produces a matrix with the outer dimensions $2 \\times 3$."
+      },
+      {
+        "label": "B",
+        "text": "$3 \\times 2$",
+        "misconceptionTag": "reversed_outer_row_and_column_dimensions",
+        "diagnosticNote": "You swapped the rows and columns. In $AB$, the row count comes from $A$ ($2$) and the column count comes from $B$ ($3$), giving $2 \\times 3$."
+      },
+      {
+        "label": "C",
+        "text": "$4 \\times 4$",
+        "misconceptionTag": "selected_inner_dimensions_instead_of_outer",
+        "diagnosticNote": "You reported the matching inner dimensions ($4$ and $4$) that cancel during multiplication rather than the outer dimensions $2 \\times 3$."
+      },
+      {
+        "label": "D",
+        "text": "$8 \\times 12$",
+        "misconceptionTag": "multiplied_dimension_pairs_together",
+        "diagnosticNote": "You multiplied $2 \\times 4 = 8$ and $4 \\times 3 = 12$. Matrix product dimensions take $A$'s row count by $B$'s column count: $2 \\times 3$."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "For $A_{m \\times n}$ and $B_{n \\times p}$, the product $AB$ is defined because the inner dimensions match ($4 = 4$), and the resulting matrix takes the outer dimensions $m \\times p = 2 \\times 3$.",
+    "verification": {
+      "mode": "tuple",
+      "target": "Tuple(2, 3)",
+      "choices": [
+        "Tuple(2, 3)",
+        "Tuple(3, 2)",
+        "Tuple(4, 4)",
+        "Tuple(8, 12)"
+      ]
+    }
+  },
+  {
+    "id": "NQ3-P1-2",
+    "clusterId": "NQ3",
+    "secondaryClusterId": "IES1",
+    "phase": 1,
+    "stem": "Given the 2D vectors $\\mathbf{u} = \\langle 4, -3 \\rangle$ and $\\mathbf{v} = \\langle -2, 5 \\rangle$, what is $3\\mathbf{u} - \\mathbf{v}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\langle 10, -14 \\rangle$",
+        "misconceptionTag": "missed_double_negative_on_vector_component_subtraction",
+        "diagnosticNote": "You scaled $3\\mathbf{u} = \\langle 12, -9 \\rangle$ and computed $-9 - 5 = -14$ accurately, but evaluated $12 - (-2)$ as $10$ instead of $14$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$\\langle 10, -4 \\rangle$",
+        "misconceptionTag": "added_second_vector_instead_of_subtracting",
+        "diagnosticNote": "You computed $3\\mathbf{u} + \\mathbf{v} = \\langle 12 + (-2), -9 + 5 \\rangle = \\langle 10, -4 \\rangle$ instead of subtracting $\\mathbf{v}$."
+      },
+      {
+        "label": "C",
+        "text": "$\\langle 14, -14 \\rangle$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $3\\mathbf{u} - \\mathbf{v} = \\langle 12, -9 \\rangle - \\langle -2, 5 \\rangle = \\langle 12 - (-2), -9 - 5 \\rangle = \\langle 14, -14 \\rangle$."
+      },
+      {
+        "label": "D",
+        "text": "$\\langle 14, -8 \\rangle$",
+        "misconceptionTag": "scaled_only_first_component_of_vector",
+        "diagnosticNote": "You multiplied only the first component of $\\mathbf{u}$ by $3$ (using $\\langle 12, -3 \\rangle$ instead of $\\langle 12, -9 \\rangle$) before subtracting $\\mathbf{v}$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Scale both components of $\\mathbf{u}$ by $3$: $3\\mathbf{u} = \\langle 3(4), 3(-3) \\rangle = \\langle 12, -9 \\rangle$. Subtract $\\mathbf{v} = \\langle -2, 5 \\rangle$ component-by-component: $\\langle 12 - (-2), -9 - 5 \\rangle = \\langle 14, -14 \\rangle$.",
+    "verification": {
+      "mode": "tuple",
+      "target": "Tuple(14, -14)",
+      "choices": [
+        "Tuple(10, -14)",
+        "Tuple(10, -4)",
+        "Tuple(14, -14)",
+        "Tuple(14, -8)"
+      ]
+    }
+  },
+  {
+    "id": "NQ3-P2-1",
+    "clusterId": "NQ3",
+    "phase": 2,
+    "stem": "In the complex numbers, where $i^2 = -1$, which expression is equivalent to $\\frac{15}{2 - i}$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$6 - 3i$",
+        "misconceptionTag": "kept_minus_sign_instead_of_complex_conjugate_in_numerator",
+        "diagnosticNote": "You found the conjugate denominator $2^2 + 1^2 = 5$ accurately, but kept a minus sign in the numerator ($15(2 - i)$) instead of multiplying top and bottom by $(2 + i)$."
+      },
+      {
+        "label": "B",
+        "text": "$6 + 3i$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: multiplying numerator and denominator by the conjugate $(2 + i)$ gives $\\frac{15(2 + i)}{4 - i^2} = \\frac{30 + 15i}{5} = 6 + 3i$."
+      },
+      {
+        "label": "C",
+        "text": "$10 + 5i$",
+        "misconceptionTag": "evaluated_four_minus_i_squared_as_three",
+        "diagnosticNote": "You multiplied by the conjugate $(2 + i)$ properly, but evaluated the denominator $4 - i^2$ as $4 - 1 = 3$ instead of $4 - (-1) = 5$."
+      },
+      {
+        "label": "D",
+        "text": "$\\frac{15}{2} - 15i$",
+        "misconceptionTag": "split_fraction_across_denominator_subtraction",
+        "diagnosticNote": "You split the denominator across terms ($\\frac{15}{2}$ and $-\\frac{15}{1}i$). Denominators cannot be split across addition or subtraction; multiply by the conjugate $(2 + i)$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Multiply numerator and denominator by the complex conjugate $(2 + i)$: $\\frac{15(2 + i)}{(2 - i)(2 + i)} = \\frac{30 + 15i}{4 - i^2}$. Since $i^2 = -1$, the denominator is $4 - (-1) = 5$, giving $\\frac{30 + 15i}{5} = 6 + 3i$.",
+    "verification": {
+      "mode": "expr",
+      "target": "6 + 3*I",
+      "choices": [
+        "6 - 3*I",
+        "6 + 3*I",
+        "10 + 5*I",
+        "Rational(15, 2) - 15*I"
+      ]
+    }
+  },
+  {
+    "id": "NQ3-P2-2",
+    "clusterId": "NQ3",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "Given the matrices $A = \\begin{bmatrix} 3 & -2 \\\\ 1 & 4 \\end{bmatrix}$ and $B = \\begin{bmatrix} 2 & 5 \\\\ -3 & 1 \\end{bmatrix}$, what is the entry in the first row, first column of the matrix product $AB$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-4$",
+        "misconceptionTag": "dotted_first_row_with_first_row_instead_of_first_column",
+        "diagnosticNote": "You took the dot product of row $1$ of $A$ with row $1$ of $B$ ($3(2) + (-2)(5) = -4$) instead of dotting row $1$ of $A$ with column $1$ of $B$."
+      },
+      {
+        "label": "B",
+        "text": "$0$",
+        "misconceptionTag": "signed_multiplication_slip_in_matrix_dot_product",
+        "diagnosticNote": "You set up the row-by-column dot product $(3)(2) + (-2)(-3)$ properly, but evaluated $(-2)(-3)$ as $-6$ instead of $+6$, obtaining $6 - 6 = 0$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$6$",
+        "misconceptionTag": "multiplied_matching_top_left_entries_only",
+        "diagnosticNote": "You multiplied only the top-left entries $3 \\times 2 = 6$ entry-by-entry instead of summing the full row-$1$-by-column-$1$ dot product $3(2) + (-2)(-3) = 12$."
+      },
+      {
+        "label": "D",
+        "text": "$12$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: dotting row $1$ of $A$ with column $1$ of $B$ yields $(3)(2) + (-2)(-3) = 6 + 6 = 12$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "To find the $(1, 1)$ entry of $AB$, take the dot product of the first row of $A$, $[3, -2]$, with the first column of $B$, $[2, -3]^T$: $(3)(2) + (-2)(-3) = 6 + 6 = 12$.",
+    "verification": {
+      "mode": "expr",
+      "target": "12",
+      "choices": [
+        "-4",
+        "0",
+        "6",
+        "12"
+      ]
+    }
+  }
+]

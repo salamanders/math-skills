@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "FNC1-P1-1",
+    "clusterId": "FNC1",
+    "secondaryClusterId": "FND1",
+    "screenerPillar": "func_signs_frac",
+    "phase": 1,
+    "stem": "In the standard $(x, y)$ coordinate plane, what is the slope of the line passing through $\\left(1, -\\frac{1}{4}\\right)$ and $\\left(5, \\frac{3}{4}\\right)$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-\\frac{1}{4}$",
+        "misconceptionTag": "inconsistent_coordinate_subtraction_order",
+        "diagnosticNote": "Subtract coordinates in the same point order in numerator and denominator: $\\frac{\\frac{3}{4} - (-\\frac{1}{4})}{5 - 1} = +\\frac{1}{4}$, not $-\\frac{1}{4}$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{1}{8}$",
+        "misconceptionTag": "dropped_double_negative_in_delta_y",
+        "diagnosticNote": "You set up rise-over-run $\\frac{\\Delta y}{\\Delta x}$ accurately, so your slope concept is solid—just watch the double negative in $\\Delta y = \\frac{3}{4} - \\left(-\\frac{1}{4}\\right) = 1$ (rather than $\\frac{3}{4} - \\frac{1}{4} = \\frac{1}{2}$).",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{1}{4}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! $\\Delta y = \\frac{3}{4} - \\left(-\\frac{1}{4}\\right) = 1$ and $\\Delta x = 5 - 1 = 4$, giving slope $m = \\frac{1}{4}$."
+      },
+      {
+        "label": "D",
+        "text": "$4$",
+        "misconceptionTag": "inverted_run_over_rise",
+        "diagnosticNote": "Your fraction and signed subtraction ($\\Delta y = 1$ and $\\Delta x = 4$) were spot-on, but slope is rise over run ($\\frac{\\Delta y}{\\Delta x} = \\frac{1}{4}$), not run over rise ($\\frac{\\Delta x}{\\Delta y} = 4$).",
+        "creditsSecondarySkill": true
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Use the slope formula $m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{\\frac{3}{4} - \\left(-\\frac{1}{4}\\right)}{5 - 1} = \\frac{\\frac{4}{4}}{4} = \\frac{1}{4}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(1, 4)",
+      "choices": [
+        "Rational(-1, 4)",
+        "Rational(1, 8)",
+        "Rational(1, 4)",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "FNC1-P1-2",
+    "clusterId": "FNC1",
+    "phase": 1,
+    "stem": "A line passing through $(0, 3)$ and $(2, 0)$ is graphed in the standard $(x, y)$ coordinate plane. Which equation represents this line?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Coordinate plane showing a downward-sloping line passing through y-intercept (0, 3) and x-intercept (2, 0).",
+      "xRange": [-3, 5],
+      "yRange": [-3, 6],
+      "curves": [
+        {
+          "type": "line",
+          "m": -1.5,
+          "b": 3,
+          "accent": true
+        }
+      ],
+      "points": [
+        {
+          "x": 0,
+          "y": 3,
+          "label": "(0, 3)"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "label": "(2, 0)"
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$y = -\\frac{3}{2}x + 3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Moving from $(0, 3)$ to $(2, 0)$ drops $3$ units over a run of $2$ units ($m = -\\frac{3}{2}$), with $y$-intercept $b = 3$."
+      },
+      {
+        "label": "B",
+        "text": "$y = \\frac{3}{2}x + 3$",
+        "misconceptionTag": "ignored_negative_slope_direction",
+        "diagnosticNote": "Because the line falls from left to right, its slope must be negative ($-\\frac{3}{2}$, not $+\\frac{3}{2}$)."
+      },
+      {
+        "label": "C",
+        "text": "$y = -\\frac{2}{3}x + 3$",
+        "misconceptionTag": "inverted_run_over_rise",
+        "diagnosticNote": "Slope is vertical change divided by horizontal change ($\\frac{-3}{2}$), not horizontal change divided by vertical change ($-\\frac{2}{3}$)."
+      },
+      {
+        "label": "D",
+        "text": "$y = -\\frac{3}{2}x + 2$",
+        "misconceptionTag": "used_x_intercept_as_b",
+        "diagnosticNote": "In $y = mx + b$, $b$ is the $y$-intercept ($3$), not the $x$-intercept ($2$)."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "From $(0, 3)$ to $(2, 0)$, the slope is $m = \\frac{0 - 3}{2 - 0} = -\\frac{3}{2}$ and the $y$-intercept is $b = 3$. Substitute into $y = mx + b$ to get $y = -\\frac{3}{2}x + 3$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["x"],
+      "target": "-Rational(3, 2)*x + 3",
+      "choices": [
+        "-Rational(3, 2)*x + 3",
+        "Rational(3, 2)*x + 3",
+        "-Rational(2, 3)*x + 3",
+        "-Rational(3, 2)*x + 2"
+      ]
+    }
+  },
+  {
+    "id": "FNC1-P2-1",
+    "clusterId": "FNC1",
+    "secondaryClusterId": "ALG1",
+    "phase": 2,
+    "stem": "In the standard $(x, y)$ coordinate plane, line $\\ell$ is perpendicular to the line $3x - 5y = 15$ and passes through the point $(6, -2)$. What is the $y$-intercept of line $\\ell$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-12$",
+        "misconceptionTag": "standard_form_slope_sign_error",
+        "diagnosticNote": "You applied the negative-reciprocal perpendicular rule and solved for $b$, but isolating $y$ in $3x - 5y = 15$ gives slope $+\\frac{3}{5}$ (not $-\\frac{3}{5}$), so the perpendicular slope is $-\\frac{5}{3}$.",
+        "implicatedClusterId": "ALG1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$-\\frac{28}{5}$",
+        "misconceptionTag": "used_parallel_slope_for_perpendicular",
+        "diagnosticNote": "Using $m = \\frac{3}{5}$ creates a parallel line; a perpendicular line requires the negative reciprocal slope $m = -\\frac{5}{3}$."
+      },
+      {
+        "label": "C",
+        "text": "$-2$",
+        "misconceptionTag": "confused_given_point_y_with_y_intercept",
+        "diagnosticNote": "$-2$ is the $y$-coordinate when $x = 6$, whereas the $y$-intercept is the value of $y$ when $x = 0$."
+      },
+      {
+        "label": "D",
+        "text": "$8$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! $3x - 5y = 15 \\implies y = \\frac{3}{5}x - 3$ has slope $\\frac{3}{5}$, so $m_\\perp = -\\frac{5}{3}$; plugging in $(6, -2)$ gives $-2 = -10 + b \\implies b = 8$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Isolate $y$ in $3x - 5y = 15$: $-5y = -3x + 15 \\implies y = \\frac{3}{5}x - 3$, so the given slope is $\\frac{3}{5}$. The perpendicular slope is the negative reciprocal $-\\frac{5}{3}$. Substitute $(6, -2)$ into $y = -\\frac{5}{3}x + b$: $-2 = -\\frac{5}{3}(6) + b \\implies -2 = -10 + b \\implies b = 8$.",
+    "verification": {
+      "mode": "expr",
+      "target": "8",
+      "choices": ["-12", "Rational(-28, 5)", "-2", "8"]
+    }
+  },
+  {
+    "id": "FNC1-P2-2",
+    "clusterId": "FNC1",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "In the standard $(x, y)$ coordinate plane, point $M(2, -3)$ is the midpoint of line segment $\\overline{AB}$. If point $A$ has coordinates $(-4, 5)$, what are the coordinates of point $B$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$(-1, 1)$",
+        "misconceptionTag": "averaged_endpoint_with_midpoint",
+        "diagnosticNote": "Averaging $A(-4, 5)$ and $M(2, -3)$ finds the midpoint of $\\overline{AM}$, whereas $M$ is halfway between $A$ and $B$."
+      },
+      {
+        "label": "B",
+        "text": "$(6, -8)$",
+        "misconceptionTag": "forgot_factor_of_two_in_midpoint_inversion",
+        "diagnosticNote": "Computing $M - A = (6, -8)$ gives the step from $A$ to $M$; add that step to $M(2, -3)$ (or solve $\\frac{x_A + x_B}{2} = x_M$) to reach $B(8, -11)$."
+      },
+      {
+        "label": "C",
+        "text": "$(8, -1)$",
+        "misconceptionTag": "signed_subtraction_slip_on_y",
+        "diagnosticNote": "You set up the midpoint equations accurately and got $x_B = 8$, but from $5 + y_B = -6$, subtracting $5$ gives $y_B = -11$ rather than $-1$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$(8, -11)$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Solving $\\frac{-4 + x_B}{2} = 2$ and $\\frac{5 + y_B}{2} = -3$ yields $x_B = 8$ and $y_B = -11$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Apply the midpoint formula $\\left(\\frac{-4 + x_B}{2}, \\frac{5 + y_B}{2}\\right) = (2, -3)$. Double both coordinates: $-4 + x_B = 4 \\implies x_B = 8$ and $5 + y_B = -6 \\implies y_B = -11$, so $B = (8, -11)$.",
+    "verification": {
+      "mode": "tuple",
+      "target": "Tuple(8, -11)",
+      "choices": [
+        "Tuple(-1, 1)",
+        "Tuple(6, -8)",
+        "Tuple(8, -1)",
+        "Tuple(8, -11)"
+      ]
+    }
+  },
+  {
+    "id": "FNC2-P1-1",
+    "clusterId": "FNC2",
+    "secondaryClusterId": "IES1",
+    "screenerPillar": "func_signs_frac",
+    "phase": 1,
+    "stem": "If $f(x) = 4 - \\frac{2}{3}x$, what is the value of $f(-6)$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-24$",
+        "misconceptionTag": "treated_function_notation_as_multiplication",
+        "diagnosticNote": "$f(-6)$ means substituting $x = -6$ into the rule $4 - \\frac{2}{3}x$, never multiplying $4$ by $-6$."
+      },
+      {
+        "label": "B",
+        "text": "$0$",
+        "misconceptionTag": "dropped_negative_sign_in_product",
+        "diagnosticNote": "You substituted $x = -6$ into $f(x)$ and multiplied $\\frac{2}{3} \\cdot 6 = 4$ properly, so your function evaluation is solid—just watch the double negative: $4 - \\frac{2}{3}(-6) = 4 - (-4) = 8$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$8$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! $f(-6) = 4 - \\frac{2}{3}(-6) = 4 - (-4) = 4 + 4 = 8$."
+      },
+      {
+        "label": "D",
+        "text": "$13$",
+        "misconceptionTag": "inverted_fraction_multiplier",
+        "diagnosticNote": "You substituted $x = -6$ and handled the double negative cleanly ($4 - (-9) = 13$), but $\\frac{2}{3} \\times 6 = 4$ (multiplying by $\\frac{3}{2}$ instead gave $9$).",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "Substitute $x = -6$ in parentheses into $f(x) = 4 - \\frac{2}{3}x$: $f(-6) = 4 - \\frac{2}{3}(-6) = 4 - (-4) = 4 + 4 = 8$.",
+    "verification": {
+      "mode": "expr",
+      "target": "8",
+      "choices": ["-24", "0", "8", "13"]
+    }
+  },
+  {
+    "id": "FNC2-P1-2",
+    "clusterId": "FNC2",
+    "phase": 1,
+    "stem": "Given the functions $f(x) = 3x - 1$ and $g(x) = x^2 + 1$, what is the value of $f(g(2))$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$14$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Working inside-out, $g(2) = 2^2 + 1 = 5$, and then $f(5) = 3(5) - 1 = 14$."
+      },
+      {
+        "label": "B",
+        "text": "$10$",
+        "misconceptionTag": "added_outputs_instead_of_composing",
+        "diagnosticNote": "Adding $f(2) + g(2) = 5 + 5 = 10$ computes $(f + g)(2)$, whereas $f(g(2))$ feeds the output of $g(2)$ as the input to $f$."
+      },
+      {
+        "label": "C",
+        "text": "$25$",
+        "misconceptionTag": "multiplied_outputs_instead_of_composing",
+        "diagnosticNote": "$f(g(2))$ is function composition, not the product $f(2) \\cdot g(2) = 5 \\cdot 5 = 25$."
+      },
+      {
+        "label": "D",
+        "text": "$26$",
+        "misconceptionTag": "reversed_composition_order",
+        "diagnosticNote": "$26$ is $g(f(2)) = g(5) = 26$; always evaluate the innermost function $g(2) = 5$ first, then apply $f(5) = 14$."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Evaluate the inner function first: $g(2) = 2^2 + 1 = 5$. Feed that output into the outer function: $f(g(2)) = f(5) = 3(5) - 1 = 14$.",
+    "verification": {
+      "mode": "expr",
+      "target": "14",
+      "choices": ["14", "10", "25", "26"]
+    }
+  },
+  {
+    "id": "FNC2-P2-1",
+    "clusterId": "FNC2",
+    "phase": 2,
+    "stem": "The table gives values of the functions $f$ and $g$ at selected inputs $x$. For which value of $x$ in the table does $f(g(x)) = 1$?",
+    "diagram": {
+      "kind": "data_table",
+      "caption": "Selected values of functions $f(x)$ and $g(x)$",
+      "headers": ["$x$", "$f(x)$", "$g(x)$"],
+      "rows": [
+        ["$-1$", "$3$", "$5$"],
+        ["$1$", "$-1$", "$1$"],
+        ["$3$", "$5$", "$3$"],
+        ["$5$", "$1$", "$-1$"]
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-1$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Since $f(5) = 1$, we need $g(x) = 5$, which occurs at $x = -1$ (check: $f(g(-1)) = f(5) = 1$)."
+      },
+      {
+        "label": "B",
+        "text": "$1$",
+        "misconceptionTag": "ignored_outer_function",
+        "diagnosticNote": "At $x = 1$, $g(1) = 1$, so $f(g(1)) = f(1) = -1 \\neq 1$; don't forget to apply the outer function $f$."
+      },
+      {
+        "label": "C",
+        "text": "$3$",
+        "misconceptionTag": "read_output_instead_of_input_x",
+        "diagnosticNote": "At $x = 3$, $g(3) = 3$ and $f(3) = 5 \\neq 1$; work backward from $f(\\text{input}) = 1 \\implies \\text{input} = 5 \\implies g(x) = 5$."
+      },
+      {
+        "label": "D",
+        "text": "$5$",
+        "misconceptionTag": "stopped_after_outer_inversion_or_reversed_order",
+        "diagnosticNote": "$x = 5$ satisfies $f(5) = 1$ (and $g(f(5)) = 1$), so $5$ must be the output of $g(x)$—meaning $g(x) = 5 \\implies x = -1$."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "To make $f(g(x)) = 1$, find which input to $f$ gives output $1$: from the table, $f(5) = 1$, so $g(x) = 5$. Next find which $x$ produces $g(x) = 5$: from the first row, $g(-1) = 5$, so $x = -1$.",
+    "verification": {
+      "mode": "expr",
+      "target": "-1",
+      "choices": ["-1", "1", "3", "5"]
+    }
+  },
+  {
+    "id": "FNC2-P2-2",
+    "clusterId": "FNC2",
+    "secondaryClusterId": "ALG4",
+    "phase": 2,
+    "stem": "For all real numbers $x$, let $f(x) = x^2 - 2x$ and $g(x) = x - 3$. Which expression is equivalent to $f(g(x))$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$x^2 - 2x - 3$",
+        "misconceptionTag": "reversed_composition_order",
+        "diagnosticNote": "$(x^2 - 2x) - 3$ is $g(f(x))$; to find $f(g(x))$, replace every $x$ inside $f(x)$ with $(x - 3)$."
+      },
+      {
+        "label": "B",
+        "text": "$x^2 - 8x + 15$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! $f(g(x)) = (x - 3)^2 - 2(x - 3) = (x^2 - 6x + 9) - 2x + 6 = x^2 - 8x + 15$."
+      },
+      {
+        "label": "C",
+        "text": "$x^2 - 2x + 15$",
+        "misconceptionTag": "omitted_binomial_cross_term",
+        "diagnosticNote": "You substituted $(x - 3)$ into both places in $f(x)$ accurately, but $(x - 3)^2$ expands to $x^2 - 6x + 9$ rather than $x^2 + 9$.",
+        "implicatedClusterId": "ALG4",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$x^2 - 8x + 3$",
+        "misconceptionTag": "missed_negative_distribution",
+        "diagnosticNote": "You composed $f(g(x)) = (x - 3)^2 - 2(x - 3)$ accurately, but $-2(x - 3)$ distributes to $-2x + 6$ rather than $-2x - 6$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Replace every $x$ in $f(x) = x^2 - 2x$ with $g(x) = x - 3$: $f(g(x)) = (x - 3)^2 - 2(x - 3) = (x^2 - 6x + 9) - 2x + 6 = x^2 - 8x + 15$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["x"],
+      "target": "(x - 3)**2 - 2*(x - 3)",
+      "choices": [
+        "x**2 - 2*x - 3",
+        "x**2 - 8*x + 15",
+        "x**2 - 2*x + 15",
+        "x**2 - 8*x + 3"
+      ]
+    }
+  },
+  {
+    "id": "FNC3-P1-1",
+    "clusterId": "FNC3",
+    "secondaryClusterId": "IES1",
+    "phase": 1,
+    "stem": "A piecewise function $f$ is defined by $f(x) = 3x + 4$ for $x < 2$, and $f(x) = x^2 - 7$ for $x \\ge 2$. What is the value of $f(2)$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Since $2 \\ge 2$, route $x = 2$ exclusively into the second branch: $f(2) = 2^2 - 7 = -3$."
+      },
+      {
+        "label": "B",
+        "text": "$3$",
+        "misconceptionTag": "reversed_subtraction_sign",
+        "diagnosticNote": "You selected the right branch ($x \\ge 2$), but $4 - 7 = -3$, not $+3$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$7$",
+        "misconceptionTag": "summed_all_piecewise_branches",
+        "diagnosticNote": "A piecewise function evaluates ONLY the single branch whose condition matches $x = 2$—never evaluate both branches and add them ($10 + (-3) = 7$)."
+      },
+      {
+        "label": "D",
+        "text": "$10$",
+        "misconceptionTag": "routed_boundary_to_strict_branch",
+        "diagnosticNote": "The first branch applies strictly when $x < 2$; because $x = 2$ satisfies $x \\ge 2$, use $x^2 - 7$ instead of $3x + 4$."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Check which condition $x = 2$ satisfies: $2 < 2$ is false, while $2 \\ge 2$ is true. Evaluate only the second branch: $f(2) = 2^2 - 7 = 4 - 7 = -3$.",
+    "verification": {
+      "mode": "expr",
+      "target": "-3",
+      "choices": ["-3", "3", "7", "10"]
+    }
+  },
+  {
+    "id": "FNC3-P1-2",
+    "clusterId": "FNC3",
+    "phase": 1,
+    "stem": "The complete graph of $y = f(x)$ for $-4 \\le x \\le 5$ is shown in the standard $(x, y)$ coordinate plane. What is the range of $f$?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Coordinate plane showing a connected polyline graph of y = f(x) from (-4, 1) down to minimum (-1, -3), up to maximum (3, 4), and ending at (5, 2).",
+      "xRange": [-6, 7],
+      "yRange": [-5, 6],
+      "curves": [
+        {
+          "type": "polyline",
+          "points": [
+            [-4, 1],
+            [-1, -3],
+            [3, 4],
+            [5, 2]
+          ],
+          "accent": true
+        }
+      ],
+      "points": [
+        {
+          "x": -4,
+          "y": 1,
+          "label": "(-4, 1)"
+        },
+        {
+          "x": -1,
+          "y": -3,
+          "label": "(-1, -3)"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "label": "(3, 4)"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "label": "(5, 2)"
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-4 \\le y \\le 5$",
+        "misconceptionTag": "confused_domain_with_range",
+        "diagnosticNote": "$-4$ to $5$ is the horizontal $x$-span (the domain); range measures the vertical $y$-span from the lowest point to the highest point."
+      },
+      {
+        "label": "B",
+        "text": "$-3 \\le y \\le 4$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Scanning vertically from the overall lowest point $(-1, -3)$ to the overall highest point $(3, 4)$ gives the range $-3 \\le y \\le 4$."
+      },
+      {
+        "label": "C",
+        "text": "$1 \\le y \\le 2$",
+        "misconceptionTag": "used_endpoint_y_values_instead_of_global_extrema",
+        "diagnosticNote": "Range spans the absolute lowest and highest $y$-values reached anywhere on the graph ($-3$ and $4$), not just the $y$-coordinates at the left and right endpoints."
+      },
+      {
+        "label": "D",
+        "text": "$-1 \\le y \\le 3$",
+        "misconceptionTag": "used_x_locations_of_extrema_instead_of_y_values",
+        "diagnosticNote": "$-1$ and $3$ are the $x$-coordinates where the minimum and maximum occur; range uses their $y$-coordinates ($-3$ and $4$)."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Range is the set of all output $y$-values on the graph from lowest to highest. The lowest point on the continuous graph has $y = -3$ at $(-1, -3)$ and the highest point has $y = 4$ at $(3, 4)$, so the range is $-3 \\le y \\le 4$.",
+    "verification": {
+      "mode": "tuple",
+      "target": "Tuple(-3, 4)",
+      "choices": [
+        "Tuple(-4, 5)",
+        "Tuple(-3, 4)",
+        "Tuple(1, 2)",
+        "Tuple(-1, 3)"
+      ]
+    }
+  },
+  {
+    "id": "FNC3-P2-1",
+    "clusterId": "FNC3",
+    "secondaryClusterId": "ALG2",
+    "phase": 2,
+    "stem": "What is the domain of all real numbers $x$ for which the function $f(x) = \\frac{5}{\\sqrt{12 - 3x}}$ is defined and real-valued?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$x < 4$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Requiring $12 - 3x \\ge 0$ for the square root and $12 - 3x \\neq 0$ for the denominator leaves $12 - 3x > 0 \\implies x < 4$."
+      },
+      {
+        "label": "B",
+        "text": "$x \\le 4$",
+        "misconceptionTag": "allowed_zero_in_radical_denominator",
+        "diagnosticNote": "Normally a square root allows $0$, but here $\\sqrt{12 - 3x}$ sits in the denominator—at $x = 4$ you divide by $0$, so $4$ must be excluded."
+      },
+      {
+        "label": "C",
+        "text": "$x > 4$",
+        "misconceptionTag": "forgot_inequality_flip_on_negative_division",
+        "diagnosticNote": "You set up the strict radical-denominator condition $12 - 3x > 0$ properly, but dividing $-3x > -12$ by $-3$ flips $>$ to $<$.",
+        "implicatedClusterId": "ALG2",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "D",
+        "text": "$x \\neq 4$",
+        "misconceptionTag": "ignored_even_root_nonnegativity",
+        "diagnosticNote": "Excluding $x = 4$ avoids division by zero, but any $x > 4$ makes $12 - 3x$ negative inside the square root (non-real)."
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "An expression inside a square root in a denominator must be strictly positive ($> 0$) so the root is real and non-zero: $12 - 3x > 0 \\implies -3x > -12$. Divide by $-3$ and flip the inequality sign to get $x < 4$.",
+    "verification": {
+      "mode": "tuple",
+      "target": "Tuple(-oo, 4, 0)",
+      "choices": [
+        "Tuple(-oo, 4, 0)",
+        "Tuple(-oo, 4, 1)",
+        "Tuple(4, oo, 0)",
+        "Tuple(-oo, oo, 4)"
+      ]
+    }
+  },
+  {
+    "id": "FNC3-P2-2",
+    "clusterId": "FNC3",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "The graph of the piecewise function $y = h(x)$ for $-4 \\le x \\le 5$ is shown in the standard $(x, y)$ coordinate plane, where an open circle indicates an excluded endpoint and a solid dot indicates an included point. What is the value of $h(1) + h(3)$?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Coordinate plane showing a two-piece graph y = h(x): a line segment from (-4, 3) down to an open circle at (1, -2), and a V-shaped polyline starting at a solid dot at (1, 3), dipping to (3, -1), and rising to (5, 3).",
+      "xRange": [-5, 6],
+      "yRange": [-4, 5],
+      "curves": [
+        {
+          "type": "polyline",
+          "points": [
+            [-4, 3],
+            [1, -2]
+          ],
+          "accent": true
+        },
+        {
+          "type": "polyline",
+          "points": [
+            [1, 3],
+            [3, -1],
+            [5, 3]
+          ],
+          "accent": true
+        }
+      ],
+      "points": [
+        {
+          "x": -4,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": -2,
+          "label": "(1, -2)",
+          "open": true
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "label": "(1, 3)"
+        },
+        {
+          "x": 3,
+          "y": -1,
+          "label": "(3, -1)"
+        },
+        {
+          "x": 5,
+          "y": 3
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-3$",
+        "misconceptionTag": "read_open_circle_at_jump_discontinuity",
+        "diagnosticNote": "At $x = 1$, $(1, -2)$ is an open (excluded) circle; $h(1)$ is given by the solid dot at $(1, 3)$."
+      },
+      {
+        "label": "B",
+        "text": "$0$",
+        "misconceptionTag": "included_both_open_and_closed_endpoints",
+        "diagnosticNote": "A function has only one output at $x = 1$: use ONLY the solid dot $h(1) = 3$, ignoring the open circle at $(1, -2)$."
+      },
+      {
+        "label": "C",
+        "text": "$2$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Reading the solid dot $h(1) = 3$ and the vertex $h(3) = -1$ gives $h(1) + h(3) = 3 + (-1) = 2$."
+      },
+      {
+        "label": "D",
+        "text": "$4$",
+        "misconceptionTag": "sign_error_adding_negative_output",
+        "diagnosticNote": "You read $h(1) = 3$ from the solid dot properly, but $h(3) = -1$ lies below the $x$-axis, so $3 + (-1) = 2$ rather than $3 + 1 = 4$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "At $x = 1$, the solid dot is at $(1, 3)$ (while $(1, -2)$ is open), so $h(1) = 3$. At $x = 3$, the graph passes through $(3, -1)$, so $h(3) = -1$. Sum them: $h(1) + h(3) = 3 + (-1) = 2$.",
+    "verification": {
+      "mode": "expr",
+      "target": "2",
+      "choices": ["-3", "0", "2", "4"]
+    }
+  },
+  {
+    "id": "FNC4-P1-1",
+    "clusterId": "FNC4",
+    "phase": 1,
+    "stem": "In the standard $(x, y)$ coordinate plane, the dashed graph is $y = |x|$ and the solid graph is obtained by translating $y = |x|$ so that its vertex moves to $(-3, -2)$. Which equation represents the solid graph?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Coordinate plane showing dashed V-shaped graph y = |x| at the origin and solid V-shaped graph translated 3 units left and 2 units down to vertex (-3, -2).",
+      "xRange": [-7, 5],
+      "yRange": [-4, 6],
+      "curves": [
+        {
+          "type": "abs",
+          "a": 1,
+          "h": 0,
+          "k": 0,
+          "dashed": true
+        },
+        {
+          "type": "abs",
+          "a": 1,
+          "h": -3,
+          "k": -2
+        }
+      ],
+      "points": [
+        {
+          "x": -3,
+          "y": -2,
+          "label": "(-3, -2)"
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$y = |x - 3| - 2$",
+        "misconceptionTag": "horizontal_shift_sign_error",
+        "diagnosticNote": "Horizontal changes inside $|\\cdot|$ act opposite the sign: shifting $3$ units left uses $|x - (-3)| = |x + 3|$, whereas $|x - 3|$ shifts $3$ units right."
+      },
+      {
+        "label": "B",
+        "text": "$y = |x + 3| - 2$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Shifting left $3$ replaces $x$ with $(x + 3)$ and shifting down $2$ subtracts $2$ outside: $y = |x + 3| - 2$ (check: $x = -3 \\implies y = -2$)."
+      },
+      {
+        "label": "C",
+        "text": "$y = |x + 3| + 2$",
+        "misconceptionTag": "vertical_shift_sign_error",
+        "diagnosticNote": "Unlike horizontal shifts inside the bars, vertical shifts outside the bars match their sign directly—down $2$ is $- 2$, not $+ 2$."
+      },
+      {
+        "label": "D",
+        "text": "$y = |x - 2| - 3$",
+        "misconceptionTag": "swapped_horizontal_and_vertical_shifts",
+        "diagnosticNote": "The horizontal shift ($-3$) belongs with $x$ inside the absolute value bars as $|x + 3|$, while the vertical shift ($-2$) sits outside."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Translating $y = |x|$ by $3$ units left replaces $x$ with $x - (-3) = x + 3$, and translating $2$ units down subtracts $2$ outside: $y = |x + 3| - 2$. Checking $x = -3$ confirms $y = 0 - 2 = -2$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["x"],
+      "target": "Abs(x + 3) - 2",
+      "choices": [
+        "Abs(x - 3) - 2",
+        "Abs(x + 3) - 2",
+        "Abs(x + 3) + 2",
+        "Abs(x - 2) - 3"
+      ]
+    }
+  },
+  {
+    "id": "FNC4-P1-2",
+    "clusterId": "FNC4",
+    "phase": 1,
+    "stem": "The point $(2, -5)$ lies on the graph of $y = f(x)$ in the standard $(x, y)$ coordinate plane. Which point MUST lie on the graph of $y = f(x - 4) + 3$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$(-2, -2)$",
+        "misconceptionTag": "horizontal_shift_wrong_direction",
+        "diagnosticNote": "To put the known input $2$ inside $f(x - 4)$, you need $x - 4 = 2 \\implies x = 6$ (a shift right by $4$, not left to $-2$)."
+      },
+      {
+        "label": "B",
+        "text": "$(-2, -8)$",
+        "misconceptionTag": "both_shifts_wrong_direction",
+        "diagnosticNote": "$f(x - 4) + 3$ shifts points right $4$ (so $x = 2 + 4 = 6$) and up $3$ (so $y = -5 + 3 = -2$)."
+      },
+      {
+        "label": "C",
+        "text": "$(6, -2)$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Setting $x - 4 = 2$ gives $x = 6$, and $y = f(2) + 3 = -5 + 3 = -2$, moving $(2, -5)$ to $(6, -2)$."
+      },
+      {
+        "label": "D",
+        "text": "$(6, -8)$",
+        "misconceptionTag": "vertical_shift_wrong_direction",
+        "diagnosticNote": "You shifted $x$ right $4$ to $6$ properly, but $+ 3$ outside $f$ adds $3$ to the $y$-coordinate ($-5 + 3 = -2$, not $-5 - 3 = -8$)."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "We know $f(2) = -5$. Set the inner argument equal to $2$: $x - 4 = 2 \\implies x = 6$. Then evaluate $y = f(6 - 4) + 3 = f(2) + 3 = -5 + 3 = -2$, giving $(6, -2)$.",
+    "verification": {
+      "mode": "tuple",
+      "target": "Tuple(6, -2)",
+      "choices": [
+        "Tuple(-2, -2)",
+        "Tuple(-2, -8)",
+        "Tuple(6, -2)",
+        "Tuple(6, -8)"
+      ]
+    }
+  },
+  {
+    "id": "FNC4-P2-1",
+    "clusterId": "FNC4",
+    "secondaryClusterId": "ALG5",
+    "phase": 2,
+    "stem": "The parabola $y = (x + 1)^2 - 3$ shown in the standard $(x, y)$ coordinate plane is first reflected across the $x$-axis and then translated $2$ units to the right. Which equation represents the resulting parabola?",
+    "diagram": {
+      "kind": "coord_plot",
+      "alt": "Coordinate plane showing an upward-opening parabola y = (x + 1)^2 - 3 with vertex at (-1, -3).",
+      "xRange": [-5, 5],
+      "yRange": [-5, 5],
+      "curves": [
+        {
+          "type": "parabola",
+          "a": 1,
+          "h": -1,
+          "k": -3,
+          "accent": true
+        }
+      ],
+      "points": [
+        {
+          "x": -1,
+          "y": -3,
+          "label": "(-1, -3)"
+        }
+      ]
+    },
+    "choices": [
+      {
+        "label": "A",
+        "text": "$y = -(x - 1)^2 - 3$",
+        "misconceptionTag": "partial_negation_on_x_axis_reflection",
+        "diagnosticNote": "Reflecting across the $x$-axis negates the ENTIRE output $y = -[(x + 1)^2 - 3] = -(x + 1)^2 + 3$, moving the vertex's $y$-coordinate from $-3$ to $+3$."
+      },
+      {
+        "label": "B",
+        "text": "$y = -(x + 3)^2 + 3$",
+        "misconceptionTag": "horizontal_shift_wrong_direction",
+        "diagnosticNote": "You reflected across the $x$-axis properly, but translating $2$ units to the right replaces $x$ with $(x - 2)$, turning $(x + 1)^2$ into $(x - 1)^2$."
+      },
+      {
+        "label": "C",
+        "text": "$y = (x - 1)^2 + 3$",
+        "misconceptionTag": "omitted_reflection_concavity_flip",
+        "diagnosticNote": "You moved the vertex to $(1, 3)$, but reflecting an upward-opening parabola across the $x$-axis flips it upside-down ($a = -1$)."
+      },
+      {
+        "label": "D",
+        "text": "$y = -(x - 1)^2 + 3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Reflecting $(-1, -3)$ across the $x$-axis flips the parabola downward with vertex $(-1, 3)$, and shifting right $2$ moves the vertex to $(1, 3)$: $y = -(x - 1)^2 + 3$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Reflecting $y = (x + 1)^2 - 3$ across the $x$-axis negates the entire expression: $y = -[(x + 1)^2 - 3] = -(x + 1)^2 + 3$. Translating $2$ units to the right replaces $x$ with $(x - 2)$: $y = -((x - 2) + 1)^2 + 3 = -(x - 1)^2 + 3$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["x"],
+      "target": "-(x - 1)**2 + 3",
+      "choices": [
+        "-(x - 1)**2 - 3",
+        "-(x + 3)**2 + 3",
+        "(x - 1)**2 + 3",
+        "-(x - 1)**2 + 3"
+      ]
+    }
+  },
+  {
+    "id": "FNC4-P2-2",
+    "clusterId": "FNC4",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "A function $f$ defined for all real numbers has a maximum output value of $6$, achieved at $x = -1$. If $g(x) = -2f(x - 3) + 5$, what is the minimum output value of $g(x)$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-17$",
+        "misconceptionTag": "vertical_shift_sign_slip",
+        "diagnosticNote": "You scaled and reflected the peak $6$ by $-2$ to get $-12$, so adding $+ 5$ lifts the minimum to $-12 + 5 = -7$ rather than $-17$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$-7$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Multiplying $f \\le 6$ by $-2$ flips the maximum into a minimum of $-12$, and $+ 5$ shifts that minimum up to $-12 + 5 = -7$."
+      },
+      {
+        "label": "C",
+        "text": "$2$",
+        "misconceptionTag": "reported_x_location_instead_of_extremum_value",
+        "diagnosticNote": "$x = 2$ is the input location where the minimum occurs ($x - 3 = -1$), whereas the minimum output value is $g(2) = -2(6) + 5 = -7$."
+      },
+      {
+        "label": "D",
+        "text": "$17$",
+        "misconceptionTag": "dropped_reflection_negative_sign",
+        "diagnosticNote": "The factor is $-2$, not $+2$: multiplying $6$ by $-2$ gives $-12$, and $-12 + 5 = -7$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "The horizontal shift $(x - 3)$ moves where the extremum occurs ($x = 2$) without changing output height. Since $f(x - 3) \\le 6$, multiplying by $-2$ reverses the inequality to $-2f(x - 3) \\ge -12$, and adding $5$ gives $g(x) \\ge -12 + 5 = -7$.",
+    "verification": {
+      "mode": "expr",
+      "target": "-7",
+      "choices": ["-17", "-7", "2", "17"]
+    }
+  },
+  {
+    "id": "FNC5-P1-1",
+    "clusterId": "FNC5",
+    "secondaryClusterId": "NQ1",
+    "phase": 1,
+    "stem": "What value of $x$ satisfies the exponential equation $9^x = 27$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{2}{3}$",
+        "misconceptionTag": "inverted_exponent_ratio",
+        "diagnosticNote": "You rewrote both sides in base $3$ cleanly to get $3^{2x} = 3^3 \\implies 2x = 3$, so divide by $2$ to get $x = \\frac{3}{2}$ rather than $\\frac{2}{3}$.",
+        "implicatedClusterId": "FND1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{3}{2}$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Rewriting in base $3$ gives $(3^2)^x = 3^3 \\implies 3^{2x} = 3^3$, so $2x = 3$ and $x = \\frac{3}{2}$."
+      },
+      {
+        "label": "C",
+        "text": "$3$",
+        "misconceptionTag": "treated_exponent_as_multiplication",
+        "diagnosticNote": "$27 \\div 9 = 3$ solves $9x = 27$, not $9^x = 27$ (note that $9^3 = 729$)."
+      },
+      {
+        "label": "D",
+        "text": "$18$",
+        "misconceptionTag": "treated_exponent_as_addition",
+        "diagnosticNote": "$9^x = 27$ is an exponential relationship; rewrite $9 = 3^2$ and $27 = 3^3$ to equate exponents."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Express both $9$ and $27$ as powers of their common base $3$: $(3^2)^x = 3^3 \\implies 3^{2x} = 3^3$. Equate the exponents: $2x = 3 \\implies x = \\frac{3}{2}$.",
+    "verification": {
+      "mode": "expr",
+      "target": "Rational(3, 2)",
+      "choices": ["Rational(2, 3)", "Rational(3, 2)", "3", "18"]
+    }
+  },
+  {
+    "id": "FNC5-P1-2",
+    "clusterId": "FNC5",
+    "secondaryClusterId": "FND2",
+    "phase": 1,
+    "stem": "A car purchased for $\\$24{,}000$ depreciates in value by $15\\%$ each year after purchase. Which function models the car's value $V(t)$, in dollars, $t$ years after purchase?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$V(t) = 24{,}000(0.15)^t$",
+        "misconceptionTag": "used_decay_rate_instead_of_retention_factor",
+        "diagnosticNote": "Losing $15\\%$ per year means the car retains $100\\% - 15\\% = 85\\%$ ($0.85$) of its value each year, not $15\\%$."
+      },
+      {
+        "label": "B",
+        "text": "$V(t) = 24{,}000(1.15)^t$",
+        "misconceptionTag": "used_growth_base_for_decay",
+        "diagnosticNote": "A base of $1 + 0.15 = 1.15$ models $15\\%$ annual growth; depreciation subtracts from $1$ to give $1 - 0.15 = 0.85$."
+      },
+      {
+        "label": "C",
+        "text": "$V(t) = 24{,}000(0.85)^t$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Decreasing by $15\\%$ per year multiplies the previous year's value by $1 - 0.15 = 0.85$ repeatedly: $24{,}000(0.85)^t$."
+      },
+      {
+        "label": "D",
+        "text": "$V(t) = 24{,}000 - 0.15t$",
+        "misconceptionTag": "linear_model_for_exponential_decay",
+        "diagnosticNote": "Subtracting $0.15t$ loses only $15$ cents per year instead of multiplying by the annual retention ratio $0.85$."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "An annual decay of $r = 15\\% = 0.15$ retains a factor of $1 - r = 1 - 0.15 = 0.85$ each year. Starting from $a = 24{,}000$, after $t$ years $V(t) = 24{,}000(0.85)^t$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["t"],
+      "target": "24000 * Rational(85, 100)**t",
+      "choices": [
+        "24000 * Rational(15, 100)**t",
+        "24000 * Rational(115, 100)**t",
+        "24000 * Rational(85, 100)**t",
+        "24000 - Rational(15, 100)*t"
+      ]
+    }
+  },
+  {
+    "id": "FNC5-P2-1",
+    "clusterId": "FNC5",
+    "secondaryClusterId": "IES1",
+    "phase": 2,
+    "stem": "The first three terms of a geometric sequence are $6, -12, 24$. What is the $7\\text{th}$ term of this sequence?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-768$",
+        "misconceptionTag": "used_n_instead_of_n_minus_1_steps",
+        "diagnosticNote": "Reaching the $7\\text{th}$ term from the $1\\text{st}$ term takes $7 - 1 = 6$ ratio multiplications ($a_7 = a_1 r^6$), not $7$."
+      },
+      {
+        "label": "B",
+        "text": "$-384$",
+        "misconceptionTag": "even_power_of_negative_sign_error",
+        "diagnosticNote": "You applied $a_7 = 6 \\cdot (-2)^{7-1}$ with the exact $(n - 1) = 6$ exponent, so remember an even power of a negative number is positive: $(-2)^6 = +64$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$192$",
+        "misconceptionTag": "short_by_one_step",
+        "diagnosticNote": "$6 \\cdot 2^5 = 192$ stops one step short ($a_6 = -192$); multiply by $-2$ once more to reach $a_7 = 384$."
+      },
+      {
+        "label": "D",
+        "text": "$384$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! With $a_1 = 6$ and common ratio $r = -2$, $a_7 = 6 \\cdot (-2)^{7-1} = 6 \\cdot (-2)^6 = 6 \\cdot 64 = 384$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Find the common ratio $r = \\frac{-12}{6} = -2$. Using $a_n = a_1 \\cdot r^{n - 1}$ for $n = 7$: $a_7 = 6 \\cdot (-2)^{7 - 1} = 6 \\cdot (-2)^6 = 6 \\cdot 64 = 384$.",
+    "verification": {
+      "mode": "expr",
+      "target": "384",
+      "choices": ["-768", "-384", "192", "384"]
+    }
+  },
+  {
+    "id": "FNC5-P2-2",
+    "clusterId": "FNC5",
+    "phase": 2,
+    "stem": "In an arithmetic sequence, the $3\\text{rd}$ term is $14$ and the $8\\text{th}$ term is $39$. What is the $20\\text{th}$ term of this sequence?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$94$",
+        "misconceptionTag": "off_by_one_step_from_first_term",
+        "diagnosticNote": "Backing up from $a_3 = 14$ to $a_1$ subtracts $2$ steps of $d = 5$ ($a_1 = 4$), not $3$ steps ($a_1 = -1$)."
+      },
+      {
+        "label": "B",
+        "text": "$104$",
+        "misconceptionTag": "used_nd_instead_of_n_minus_1_d",
+        "diagnosticNote": "From $a_1 = 4$, reaching $a_{20}$ adds $(20 - 1) = 19$ steps of $5$ ($4 + 95 = 99$), not $20$ steps ($4 + 100 = 104$)."
+      },
+      {
+        "label": "C",
+        "text": "$99$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Five steps from $a_3$ to $a_8$ add $25$, so $d = 5$; twelve more steps from $a_8$ to $a_{20}$ give $39 + 12(5) = 99$."
+      },
+      {
+        "label": "D",
+        "text": "$114$",
+        "misconceptionTag": "treated_given_term_as_first_term",
+        "diagnosticNote": "$14$ is the $3\\text{rd}$ term rather than $a_1$, and reaching $a_{20}$ from $a_3$ adds $20 - 3 = 17$ steps of $5$ ($14 + 85 = 99$), not $20$ steps."
+      }
+    ],
+    "correctIndex": 2,
+    "solutionSteps": "From the $3\\text{rd}$ term to the $8\\text{th}$ term is $8 - 3 = 5$ steps: $5d = 39 - 14 = 25 \\implies d = 5$. From the $8\\text{th}$ term to the $20\\text{th}$ term is $20 - 8 = 12$ steps: $a_{20} = 39 + 12(5) = 99$.",
+    "verification": {
+      "mode": "expr",
+      "target": "99",
+      "choices": ["94", "104", "99", "114"]
+    }
+  },
+  {
+    "id": "FNC6-P1-1",
+    "clusterId": "FNC6",
+    "secondaryClusterId": "NQ1",
+    "phase": 1,
+    "stem": "What is the exact value of $\\log_3\\left(\\frac{1}{27}\\right)$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$-3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Since $3^3 = 27$, taking the reciprocal gives $3^{-3} = \\frac{1}{27}$, so $\\log_3\\left(\\frac{1}{27}\\right) = -3$."
+      },
+      {
+        "label": "B",
+        "text": "$-\\frac{1}{3}$",
+        "misconceptionTag": "used_reciprocal_instead_of_negative_log",
+        "diagnosticNote": "$3^{-1/3}$ is a cube-root reciprocal; the exponent on $3$ that produces $\\frac{1}{27} = \\frac{1}{3^3}$ is $-3$.",
+        "implicatedClusterId": "NQ1"
+      },
+      {
+        "label": "C",
+        "text": "$\\frac{1}{9}$",
+        "misconceptionTag": "treated_log_base_as_multiplier",
+        "diagnosticNote": "$\\log_3\\left(\\frac{1}{27}\\right)$ asks for the exponent on base $3$ that yields $\\frac{1}{27}$, never $3 \\times \\frac{1}{27} = \\frac{1}{9}$."
+      },
+      {
+        "label": "D",
+        "text": "$3$",
+        "misconceptionTag": "missed_negative_exponent_for_reciprocal",
+        "diagnosticNote": "You identified $3^3 = 27$ properly, so remember a reciprocal argument $\\frac{1}{27}$ flips the exponent's sign to $-3$.",
+        "implicatedClusterId": "NQ1",
+        "creditsPrimaryConcept": true
+      }
+    ],
+    "correctIndex": 0,
+    "solutionSteps": "Set $\\log_3\\left(\\frac{1}{27}\\right) = x$ and rewrite in exponential form: $3^x = \\frac{1}{27} = \\frac{1}{3^3} = 3^{-3}$, so $x = -3$.",
+    "verification": {
+      "mode": "expr",
+      "target": "-3",
+      "choices": ["-3", "Rational(-1, 3)", "Rational(1, 9)", "3"]
+    }
+  },
+  {
+    "id": "FNC6-P1-2",
+    "clusterId": "FNC6",
+    "phase": 1,
+    "stem": "What is the exact value of $\\log_6(9) + \\log_6(4)$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\log_6(13)$",
+        "misconceptionTag": "added_log_arguments_instead_of_multiplying",
+        "diagnosticNote": "Adding two same-base logarithms multiplies their arguments: $\\log_6(9) + \\log_6(4) = \\log_6(9 \\cdot 4) = \\log_6(36)$, not $\\log_6(9 + 4)$."
+      },
+      {
+        "label": "B",
+        "text": "$\\frac{13}{6}$",
+        "misconceptionTag": "added_arguments_and_divided_by_base",
+        "diagnosticNote": "Logarithms represent exponents rather than division by the base; condense to $\\log_6(9 \\cdot 4) = \\log_6(36)$ and ask what power of $6$ equals $36$."
+      },
+      {
+        "label": "C",
+        "text": "$6$",
+        "misconceptionTag": "divided_by_base_instead_of_finding_exponent",
+        "diagnosticNote": "You condensed $\\log_6(9 \\cdot 4) = \\log_6(36)$ properly, and since $6^2 = 36$, the exponent is $2$ (not $36 \\div 6 = 6$)."
+      },
+      {
+        "label": "D",
+        "text": "$2$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Using the log product rule, $\\log_6(9) + \\log_6(4) = \\log_6(9 \\times 4) = \\log_6(36) = 2$ because $6^2 = 36$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Apply the logarithm product rule $\\log_b(x) + \\log_b(y) = \\log_b(xy)$: $\\log_6(9) + \\log_6(4) = \\log_6(9 \\cdot 4) = \\log_6(36) = 2$ since $6^2 = 36$.",
+    "verification": {
+      "mode": "expr",
+      "target": "2",
+      "choices": ["log(13, 6)", "Rational(13, 6)", "6", "2"]
+    }
+  },
+  {
+    "id": "FNC6-P2-1",
+    "clusterId": "FNC6",
+    "secondaryClusterId": "ALG4",
+    "phase": 2,
+    "stem": "What real value of $x$ satisfies the equation $\\log_2(x + 1) + \\log_2(x - 1) = 3$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$2$",
+        "misconceptionTag": "dropped_log_without_exponentiating",
+        "diagnosticNote": "From $\\log_2(x^2 - 1) = 3$, converting to exponential form sets $x^2 - 1 = 2^3 = 8$, not $x^2 - 1 = 3$."
+      },
+      {
+        "label": "B",
+        "text": "$3$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! Condensing gives $\\log_2(x^2 - 1) = 3 \\implies x^2 - 1 = 2^3 = 8 \\implies x^2 = 9$; rejecting $x = -3$ (since $x - 1 > 0$) leaves $x = 3$."
+      },
+      {
+        "label": "C",
+        "text": "$\\sqrt{10}$",
+        "misconceptionTag": "reversed_base_and_exponent_in_log_conversion",
+        "diagnosticNote": "Converting $\\log_2(x^2 - 1) = 3$ raises base $2$ to the power $3$ ($2^3 = 8$), not $3^2 = 9$."
+      },
+      {
+        "label": "D",
+        "text": "$4$",
+        "misconceptionTag": "added_log_arguments_instead_of_multiplying",
+        "diagnosticNote": "A sum of logs multiplies the inside expressions ($(x + 1)(x - 1) = x^2 - 1$) rather than adding them to $(2x)$."
+      }
+    ],
+    "correctIndex": 1,
+    "solutionSteps": "Domain requires $x - 1 > 0 \\implies x > 1$. Condense the sum of logs: $\\log_2((x + 1)(x - 1)) = 3 \\implies \\log_2(x^2 - 1) = 3$. Convert to exponential form: $x^2 - 1 = 2^3 = 8 \\implies x^2 = 9 \\implies x = \\pm 3$. Since $x > 1$, $x = 3$.",
+    "verification": {
+      "mode": "expr",
+      "target": "3",
+      "choices": ["2", "3", "sqrt(10)", "4"]
+    }
+  },
+  {
+    "id": "FNC6-P2-2",
+    "clusterId": "FNC6",
+    "secondaryClusterId": "NQ1",
+    "phase": 2,
+    "stem": "For all positive real numbers $x$ and $y$ and base $b > 1$, if $\\log_b(x) = a$ and $\\log_b(y) = c$, which expression is equivalent to $\\log_b\\left(\\frac{x^3}{\\sqrt{y}}\\right)$?",
+    "choices": [
+      {
+        "label": "A",
+        "text": "$\\frac{a^3}{\\sqrt{c}}$",
+        "misconceptionTag": "applied_inside_operations_to_log_values",
+        "diagnosticNote": "Logarithms turn powers into front multipliers and division into subtraction: $\\log_b\\left(\\frac{x^3}{y^{1/2}}\\right) = 3\\log_b(x) - \\frac{1}{2}\\log_b(y)$."
+      },
+      {
+        "label": "B",
+        "text": "$3a - 2c$",
+        "misconceptionTag": "square_root_exponent_as_2_instead_of_half",
+        "diagnosticNote": "You applied the log quotient and power rules cleanly, so remember $\\sqrt{y} = y^{1/2}$ pulls out a factor of $\\frac{1}{2}$ rather than $2$.",
+        "implicatedClusterId": "NQ1",
+        "creditsPrimaryConcept": true
+      },
+      {
+        "label": "C",
+        "text": "$3a + \\frac{1}{2}c$",
+        "misconceptionTag": "added_instead_of_subtracted_quotient_log",
+        "diagnosticNote": "Division inside a logarithm splits into subtraction ($\\log_b(u/v) = \\log_b u - \\log_b v$), not addition."
+      },
+      {
+        "label": "D",
+        "text": "$3a - \\frac{1}{2}c$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct! $\\log_b\\left(\\frac{x^3}{y^{1/2}}\\right) = \\log_b(x^3) - \\log_b(y^{1/2}) = 3\\log_b(x) - \\frac{1}{2}\\log_b(y) = 3a - \\frac{1}{2}c$."
+      }
+    ],
+    "correctIndex": 3,
+    "solutionSteps": "Rewrite $\\sqrt{y} = y^{1/2}$, apply the quotient rule $\\log_b\\left(\\frac{u}{v}\\right) = \\log_b(u) - \\log_b(v)$, and pull exponents out front via the power rule: $\\log_b\\left(\\frac{x^3}{y^{1/2}}\\right) = 3\\log_b(x) - \\frac{1}{2}\\log_b(y) = 3a - \\frac{1}{2}c$.",
+    "verification": {
+      "mode": "expr",
+      "symbols": ["+a", "+c"],
+      "target": "3*a - c/2",
+      "choices": ["a**3 / sqrt(c)", "3*a - 2*c", "3*a + c/2", "3*a - c/2"]
+    }
+  }
+]
