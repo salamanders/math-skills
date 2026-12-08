@@ -3,7 +3,7 @@
     "id": "ALG1-P1-1",
     "clusterId": "ALG1",
     "secondaryClusterId": "FND1",
-    "screenerPillar": "rate_prop_linear",
+    "screenerPillar": "alg_factor_exp",
     "phase": 1,
     "stem": "What value of $x$ satisfies the equation $\\frac{x}{3} + \\frac{x}{4} = 7$?",
     "choices": [
@@ -48,6 +48,7 @@
     "id": "ALG1-P1-2",
     "clusterId": "ALG1",
     "secondaryClusterId": "IES1",
+    "screenerPillar": "rate_prop_linear",
     "phase": 1,
     "stem": "What value of $x$ satisfies the equation $9 - 3(x - 2) = 12$?",
     "choices": [

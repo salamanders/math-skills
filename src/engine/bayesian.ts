@@ -197,11 +197,6 @@ export function updateBeliefsForResponse(
   if (choice?.creditsPrimaryConcept) {
     // Student demonstrated the primary ACT setup and only slipped on an underlying/arithmetic step
     primary.p = applyLogOddsShift(primary.p, 0.55);
-    primary.evidence.push({
-      itemId: item.id,
-      kind: 'verified_solid',
-      note: 'Your setup was right on this one.',
-    });
     if (implicated && impId !== item.clusterId) {
       implicated.p = applyLogOddsShift(implicated.p, -1.65);
       implicated.stumbledFundamentalCount += 1;
@@ -336,7 +331,7 @@ export function rankClustersByROI(beliefs: BeliefMap): RankedCluster[] {
         const lastEv = r.belief.evidence[r.belief.evidence.length - 1];
         if (lastEv?.kind === 'verified_solid') return false;
         const hasNegativeEvidence = r.belief.evidence.some((e) => e.kind !== 'verified_solid');
-        const droppedBelowPrior = r.belief.p < COLD_START_PRIOR_BY_TIER[r.cluster.tier] - 0.05;
+        const droppedBelowPrior = r.belief.p < COLD_START_PRIOR_BY_TIER[r.cluster.tier] - 0.14;
         return hasNegativeEvidence || droppedBelowPrior;
       })
       .slice(0, 4)

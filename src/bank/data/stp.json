@@ -176,7 +176,7 @@
   {
     "id": "STP2_P1_1",
     "clusterId": "STP2",
-    "secondaryClusterId": "FND1",
+    "secondaryClusterId": "FND3",
     "screenerPillar": "stat_pct_prob",
     "phase": 1,
     "stem": "The two-way table shows $80$ juniors and seniors enrolled in either Choir or Band. If one student from the table is selected at random, what is the probability that the student is in Choir, given that the student is a Junior?",
@@ -203,7 +203,7 @@
         "text": "$\\frac{1}{3}$",
         "misconceptionTag": "improper_digit_cancellation_reduction",
         "diagnosticNote": "Identified the conditional fraction $\\frac{16}{36}$ properly, then improperly reduced by canceling the ones digit $6$ in $16$ and $36$ instead of dividing both by their common factor $4$.",
-        "implicatedClusterId": "FND1",
+        "implicatedClusterId": "FND3",
         "creditsPrimaryConcept": true
       },
       {
@@ -217,7 +217,7 @@
         "text": "$\\frac{4}{5}$",
         "misconceptionTag": "part_to_part_ratio_instead_of_fraction",
         "diagnosticNote": "Restricted properly to the Junior row, but formed a part-to-part ratio of Choir to Band ($\\frac{16}{20} = \\frac{4}{5}$) instead of part-to-whole ($\\frac{16}{36}$).",
-        "implicatedClusterId": "FND1",
+        "implicatedClusterId": "IES2",
         "creditsPrimaryConcept": true
       }
     ],

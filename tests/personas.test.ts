@@ -98,7 +98,7 @@ function seeded(seed: number) {
 }
 
 describe('Persona simulations', () => {
-  it('opening screeners trap all four Grade 4-5 foundations on a first run', () => {
+  it('opening screeners trap all five Tier-1 foundations across all five core ACT domains on a first run', () => {
     const { asked } = simulate(correct);
     const screeners = asked.filter((a) => a.stage === 'screener').map((a) => a.item);
     expect(screeners).toHaveLength(5);
@@ -107,8 +107,10 @@ describe('Persona simulations', () => {
         s.choices.filter((c) => c.creditsPrimaryConcept).map((c) => c.implicatedClusterId),
       ),
     );
-    for (const fnd of ['FND1', 'FND2', 'FND3', 'FND4']) expect(trapped.has(fnd)).toBe(true);
+    for (const fnd of ['FND1', 'FND2', 'FND3', 'FND4', 'IES1']) expect(trapped.has(fnd)).toBe(true);
     for (const s of screeners) expect(tier(s.clusterId)).toBeLessThanOrEqual(2);
+    const domains = new Set(screeners.map((s) => CLUSTER_BY_ID.get(s.clusterId)!.domain));
+    expect(domains).toEqual(new Set(['FNC', 'GEO', 'IES', 'ALG', 'STP']));
   });
 
   it('(a) Swiss-cheese COVID cohort: surfaces the planted fraction/decimal/unit gaps, not advanced topics', () => {
@@ -180,6 +182,32 @@ describe('Persona simulations', () => {
         }
       });
     }
+  });
+
+  it('surfaces an isolated common-denominator/fraction-division (FND1) gap at #1 even when simple fractions are known', () => {
+    const onlyFnd1: Persona = (it) => {
+      if (it.clusterId === 'FND1') return wrong(it, new Set(['FND1']));
+      const slip = it.choices.findIndex(
+        (c) => c.creditsPrimaryConcept && c.implicatedClusterId === 'FND1',
+      );
+      return slip >= 0 ? { kind: 'wrong', idx: slip as 0 | 1 | 2 | 3 } : correct(it);
+    };
+    const { top } = simulate(onlyFnd1);
+    expect(top[0]?.cluster.id).toBe('FND1');
+    expect(top[0]?.belief.stumbledFundamentalCount).toBeGreaterThan(0);
+  });
+
+  it('surfaces an isolated PEMDAS/grouping (IES1) gap at #1 from the opening function screener', () => {
+    const onlyIes1: Persona = (it) => {
+      if (it.clusterId === 'IES1') return wrong(it, new Set(['IES1']));
+      const slip = it.choices.findIndex(
+        (c) => c.creditsPrimaryConcept && c.implicatedClusterId === 'IES1',
+      );
+      return slip >= 0 ? { kind: 'wrong', idx: slip as 0 | 1 | 2 | 3 } : correct(it);
+    };
+    const { top } = simulate(onlyIes1);
+    expect(top[0]?.cluster.id).toBe('IES1');
+    expect(top[0]?.belief.stumbledFundamentalCount).toBeGreaterThan(0);
   });
 
   it('stays consistent under 10% careless slips / lucky guesses (30 seeded runs)', () => {

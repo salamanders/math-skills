@@ -214,43 +214,44 @@
     "secondaryClusterId": "IES1",
     "screenerPillar": "func_signs_frac",
     "phase": 1,
-    "stem": "If $f(x) = 4 - \\frac{2}{3}x$, what is the value of $f(-6)$?",
+    "stem": "If $f(x) = 6 - 2(x - 3)$, what is the value of $f(-2)$?",
     "choices": [
       {
         "label": "A",
-        "text": "$-24$",
-        "misconceptionTag": "treated_function_notation_as_multiplication",
-        "diagnosticNote": "$f(-6)$ means substituting $x = -6$ into the rule $4 - \\frac{2}{3}x$, never multiplying $4$ by $-6$."
+        "text": "$-20$",
+        "misconceptionTag": "subtracted_before_multiplying_parentheses",
+        "diagnosticNote": "You substituted $x = -2$ properly, but subtracted $6 - 2 = 4$ before multiplying $(-2 - 3) = -5$. Order of operations requires multiplying $-2(-5) = +10$ before combining with $6$.",
+        "implicatedClusterId": "IES1",
+        "creditsPrimaryConcept": true
       },
       {
         "label": "B",
-        "text": "$0$",
-        "misconceptionTag": "dropped_negative_sign_in_product",
-        "diagnosticNote": "You substituted $x = -6$ into $f(x)$ and multiplied $\\frac{2}{3} \\cdot 6 = 4$ properly, so your function evaluation is solid—just watch the double negative: $4 - \\frac{2}{3}(-6) = 4 - (-4) = 8$.",
+        "text": "$-4$",
+        "misconceptionTag": "dropped_double_negative_in_product",
+        "diagnosticNote": "You substituted $x = -2$ and found $-2 - 3 = -5$ properly, but evaluated $6 - 2(-5)$ as $6 - 10 = -4$ instead of $6 - (-10) = 16$.",
         "implicatedClusterId": "IES1",
         "creditsPrimaryConcept": true
       },
       {
         "label": "C",
-        "text": "$8$",
-        "misconceptionTag": null,
-        "diagnosticNote": "Correct! $f(-6) = 4 - \\frac{2}{3}(-6) = 4 - (-4) = 4 + 4 = 8$."
+        "text": "$7$",
+        "misconceptionTag": "solved_output_instead_of_evaluating_input",
+        "diagnosticNote": "You handled the grouping and negatives cleanly to solve $6 - 2(x - 3) = -2$ for $x = 7$, but $f(-2)$ asks for the output when $x = -2$, not the input where $f(x) = -2$.",
+        "creditsSecondarySkill": true
       },
       {
         "label": "D",
-        "text": "$13$",
-        "misconceptionTag": "inverted_fraction_multiplier",
-        "diagnosticNote": "You substituted $x = -6$ and handled the double negative cleanly ($4 - (-9) = 13$), but $\\frac{2}{3} \\times 6 = 4$ (multiplying by $\\frac{3}{2}$ instead gave $9$).",
-        "implicatedClusterId": "FND1",
-        "creditsPrimaryConcept": true
+        "text": "$16$",
+        "misconceptionTag": null,
+        "diagnosticNote": "Correct: $f(-2) = 6 - 2(-2 - 3) = 6 - 2(-5) = 6 + 10 = 16$."
       }
     ],
-    "correctIndex": 2,
-    "solutionSteps": "Substitute $x = -6$ in parentheses into $f(x) = 4 - \\frac{2}{3}x$: $f(-6) = 4 - \\frac{2}{3}(-6) = 4 - (-4) = 4 + 4 = 8$.",
+    "correctIndex": 3,
+    "solutionSteps": "Substitute $x = -2$ into $f(x) = 6 - 2(x - 3)$: evaluate inside the parentheses first to get $-2 - 3 = -5$, multiply before subtracting ($-2 \\times (-5) = +10$), then add $6 + 10 = 16$.",
     "verification": {
       "mode": "expr",
-      "target": "8",
-      "choices": ["-24", "0", "8", "13"]
+      "target": "16",
+      "choices": ["-20", "-4", "7", "16"]
     }
   },
   {

@@ -118,11 +118,16 @@ describe('Enhanced ACT Bayesian Prerequisite-Graph Engine', () => {
   });
 
   it('does not double-credit a secondaryClusterId that is also an upstream ancestor', () => {
-    const item = ITEM_BY_ID.get('STP2_P1_1')!;
-    const before = createInitialBeliefs();
-    const after = updateBeliefsForResponse(before, item, 'correct', item.correctIndex);
+    for (const [id, secId] of [
+      ['ALG1-P1-1', 'FND1'],
+      ['STP2_P1_1', 'FND3'],
+    ] as const) {
+      const item = ITEM_BY_ID.get(id)!;
+      const before = createInitialBeliefs();
+      const after = updateBeliefsForResponse(before, item, 'correct', item.correctIndex);
 
-    expect(after.FND1.p).toBeCloseTo(applyLogOddsShift(before.FND1.p, 1.15), 6);
+      expect(after[secId].p).toBeCloseTo(applyLogOddsShift(before[secId].p, 1.15), 6);
+    }
   });
 
   it('credits the primary concept when creditsPrimaryConcept is set without an implicatedClusterId', () => {

@@ -238,39 +238,50 @@ export function selectNextQuestion(
       const freshPool = avoidIds ? rawPool.filter((it) => !avoidIds.has(it.id)) : [];
       const pillarPool = freshPool.length > 0 ? freshPool : rawPool;
       if (pillarPool.length > 0) {
-        // Coverage-greedy: prioritize trapping all four Grade 4-5 foundations first, then
-        // lower primary tier (so Q4 doesn't default to a Tier-3 item), then total new skill coverage.
+        // Coverage-greedy: prioritize trapping all five Tier-1 foundations (FND1-FND4 + IES1),
+        // then lower primary tier (all Tier-2), then total new skill coverage, then trap depth.
         const touched = (it: DiagnosticItem) =>
           new Set([it.clusterId, ...it.choices.flatMap((c) => c.implicatedClusterId ?? [])]);
-        const fndTraps = (it: DiagnosticItem) =>
+        const tier1Traps = (it: DiagnosticItem) =>
           new Set(
             it.choices
               .filter((c) => c.creditsPrimaryConcept && c.implicatedClusterId)
               .map((c) => c.implicatedClusterId!)
-              .filter((id) => CLUSTER_BY_ID.get(id)?.domain === 'FND'),
+              .filter((id) => CLUSTER_BY_ID.get(id)?.tier === 1),
           );
+        const tier1TrapChoices = (it: DiagnosticItem) =>
+          it.choices.filter(
+            (c) =>
+              c.creditsPrimaryConcept &&
+              c.implicatedClusterId &&
+              CLUSTER_BY_ID.get(c.implicatedClusterId)?.tier === 1,
+          ).length;
         const covered = new Set(
           history.flatMap((h) => {
             const it = itemById.get(h.itemId);
             return it ? [...touched(it)] : [];
           }),
         );
-        const coveredFndTraps = new Set(
+        const coveredTier1Traps = new Set(
           history.flatMap((h) => {
             const it = itemById.get(h.itemId);
-            return it ? [...fndTraps(it)] : [];
+            return it ? [...tier1Traps(it)] : [];
           }),
         );
         const orderedPool = rng ? shuffled(pillarPool, rng) : pillarPool;
-        const scoreScreener = (it: DiagnosticItem): [number, number, number] => [
-          [...fndTraps(it)].filter((id) => !coveredFndTraps.has(id)).length,
+        const scoreScreener = (it: DiagnosticItem): [number, number, number, number] => [
+          [...tier1Traps(it)].filter((id) => !coveredTier1Traps.has(id)).length,
           -(CLUSTER_BY_ID.get(it.clusterId)?.tier ?? 4),
           [...touched(it)].filter((id) => !covered.has(id)).length,
+          tier1TrapChoices(it),
         ];
         const isBetter = (b: DiagnosticItem, a: DiagnosticItem): boolean => {
           const sb = scoreScreener(b);
           const sa = scoreScreener(a);
-          return sb[0] !== sa[0] ? sb[0] > sa[0] : sb[1] !== sa[1] ? sb[1] > sa[1] : sb[2] > sa[2];
+          for (let i = 0; i < sb.length; i++) {
+            if (sb[i] !== sa[i]) return sb[i] > sa[i];
+          }
+          return false;
         };
         const best = orderedPool.reduce((a, b) => (isBetter(b, a) ? b : a));
         return { done: false, nextItem: best, stage: 'screener', clarityScore };
