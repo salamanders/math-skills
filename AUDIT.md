@@ -39,7 +39,7 @@ Estimates assume a typical 16-year-old reading math at ~120–150 words per minu
 ### Honest statistical limits
 
 - **No empirical calibration or accuracy validation.** Every log-odds step size (1.7, −1.6, 0.55…) is an expert guess, not fitted to real student data, and no real-student trial has measured classification accuracy.
-- **About 15 observations for 30 hidden skills.** Each answer carries roughly 1–2 bits of information, so 15 answers cannot pin down 30 independent skills. Most of the 30-skill map is inferred from the prerequisite graph and cold-start priors rather than directly observed. Any Top-4 card with no direct evidence explicitly says *"Not asked directly. It builds on X, which looks shaky…"*.
+- **About 15 observations for 30 hidden skills.** Each answer carries roughly 1–2 bits of information, so 15 answers cannot pin down 30 independent skills. Most of the 30-skill map is inferred from the prerequisite graph and cold-start priors rather than directly observed, and the final page intentionally surfaces only the top 1–4 inferred priorities.
 - **One slip matters.** One careless miss moves a skill by about −1.6 logits (roughly 54% → 20%), which can swap a Top-4 recommendation. A single run should be read as "a reasonable place to start," not a definitive diagnosis.
 - **Side branches go untested.** Strong students often never see Logarithms (FNC6), the Unit Circle (GEO7), or several Geometry clusters directly, so those appear only via graph inference.
 - **Strong arithmetic skips direct foundation checks.** Getting screener arithmetic right boosts foundation beliefs without directly confirming `FND` items in isolation.
@@ -53,7 +53,7 @@ Estimates assume a typical 16-year-old reading math at ~120–150 words per minu
 5. **Readiness follows the whole prerequisite chain.** Readiness averages direct prerequisites and propagates inherited readiness down the chain so Ratios/Foundations aren't outranked by Tier-4 topics for struggling students.
 6. **Difficulty matching & demoting just-solved skills.** Stage-2 probes and Stage-3 confirmations aim at a target tier estimated from prior answers, and a skill whose latest direct evidence is `verified_solid` is demoted `×0.35`.
 7. **Top 4 only includes real gaps & skips rusty/unlearned repeats.** Recommendations require real gap evidence (`p < 0.75`, not just solved, and either direct/implicated negative evidence or a prerequisite-driven drop below prior) so a 15/15 run shows an honest zero-gap summary instead of 4 untested topics; Stage 2/3 skip clusters already marked "rusty" or "never learned", and Stage 3 skips clusters whose Phase-2 belief is already decisive.
-8. **Reload-to-reset, smart retake randomization & key-repeat guard.** Removed `localStorage` quiz persistence and the header "Start over" button so reloading the page resets cleanly, while keeping lightweight in-memory `avoidIds` + a per-run PRNG seed on **"Retake with new questions"** so retakes shuffle screener pillars, serve fresh screeners, and gently rotate near-tied variants while staying deterministic for `← Back` undo; added an `e.repeat` guard on quiz keyboard shortcuts.
+8. **Reload-to-reset & key-repeat guard.** Removed `localStorage` quiz persistence and retake/reset buttons so reloading the page resets cleanly to a fresh quiz; added an `e.repeat` guard on quiz keyboard shortcuts.
 
 ---
 
@@ -63,22 +63,20 @@ Estimates assume a typical 16-year-old reading math at ~120–150 words per minu
 
 | Synthetic pattern | Example Top 4 shown | Copy & UX notes |
 |---|---|---|
-| Swiss-cheese (`FND1`, `FND2`, `FND4` traps) | Fractions · Decimals/place value · Units/time · Linear/polynomial gaps. Badge: "Basic skill slip" | Evidence explains *"Your setup was right, but this basic step tripped you up: …"* with a 3-bullet practice list. |
-| Rusty adult (Tier 2–3 Alg/Geo/Fn marked rusty) | Angles/triangles · Function notation · Area/similarity · Quadratics. Badge: "Quick win · just rusty" | Clearly frames recommendations as quick brush-ups rather than new material. |
-| 31+ contender (misses Tier 3–4 ACT items) | Exponential growth · Circles · Domain/range · Matrices/complex numbers | Surfaces upper-level topics, though untested side branches (logs/trig) can only appear via priors/inference. |
-| Overwhelmed (blank past Grade 6) | Fractions · Decimals · Factors/multiples · Negative numbers | Encouraging framing without surfacing Tier-4 topics ahead of arithmetic basics. |
+| Swiss-cheese (`FND1`, `FND2`, `FND4` traps) | Fractions · Decimals & percents · Units, time & area vs. perimeter · Linear equations | Shows a numbered 1–4 list with one short plain-English summary sentence each. |
+| Rusty adult (Tier 2–3 Alg/Geo/Fn marked rusty) | Angles, triangles & polygons · Functions & $f(g(x))$ · Area & similar shapes · Polynomials & factoring quadratics | Prioritizes quick brush-ups without extra badges or walls of text. |
+| 31+ contender (misses Tier 3–4 ACT items) | Exponential growth & sequences · Circles · Domain, range & piecewise functions · Matrices, vectors & imaginary numbers ($i$) | Surfaces upper-level topics, though untested side branches (logs/trig) can only appear via priors/inference. |
+| Overwhelmed (blank past Grade 6) | Fractions · Decimals & percents · Factors, multiples & scaling · Negative numbers & order of operations | Starts cleanly at the core arithmetic foundations. |
 
-**Remaining UX limits (not fixed):**
-- Checklist bullets average 113 characters and many trap explanations run 130–240 characters—accurate, though dense on a phone screen.
-- There are no links to external practice resources (excluded by design choice Q8).
+**Remaining UX limits:**
+- There are no links to external practice resources (excluded by design choice Q8) and no per-question answer review on the final screen (cut deliberately for post-quiz bandwidth).
 
 ### Copy & code simplifications shipped
 
 - Progress bar: `"Results clarity: 8%"` → **`"Percent Complete: 0%"`** (monotonic with answered questions; internal clarity score kept only for early stopping).
-- Timing & ground rules: updated to **`"~10–15 min · no grades, no timer, no calculator"`** with a Question 1 scratch-paper / no-calculator tip strip, and de-jargoned the remaining `fnd_ies.json` word problems into everyday teen scenarios.
+- Timing & ground rules: updated to **`"~10–15 min · no grades, no timer, no calculator"`** with a Question 1 scratch-paper / no-calculator tip strip, and de-jargoned `fnd_ies.json` word problems into everyday teen scenarios.
 - Stages & escape hints: plain-English labels (**"Quick mix / Zooming in / Real ACT-style"**, **"Don't remember how to start? Skip guessing — tap one of these"**).
-- Report copy: softened unverified accuracy claims (`"Based on your answers, these look like the 4 highest-value math skills to review first."`), added honest `0`-gap and `1–3`-gap headings/empty-state card, and wired **"Retake with new questions"** to smart in-memory randomization.
-- Skill map & walkthroughs: plain titles instead of internal codes, **"Builds on / Leads to"**, **"~63% sure you know it"**, and **"What went wrong:"** callouts (plus fixed two raw Markdown `*` strings).
+- Minimalist final report: stripped the 30-skill map, answer walkthroughs, per-card badges/checklists/evidence boxes, and Print/Retake buttons down to **What to review first** (1–4 numbered topics + one short plain-English sentence each, plus **Copy link**).
 
 ---
 

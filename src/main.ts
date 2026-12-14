@@ -15,8 +15,6 @@ type ThemePref = 'auto' | 'light' | 'dark';
 
 interface AppState {
   history: AnsweredRecord[];
-  lastRunIds: Set<string>;
-  runSeed: number | null;
   isSharedView: boolean;
   currentItem: DiagnosticItem | null;
   currentStage: QuizStage;
@@ -66,8 +64,6 @@ function bootstrap(): void {
 
   const state: AppState = {
     history: sharedHistory ?? [],
-    lastRunIds: new Set(),
-    runSeed: null,
     isSharedView: Boolean(sharedHistory),
     currentItem: null,
     currentStage: 'screener',
@@ -109,14 +105,7 @@ function bootstrap(): void {
     });
   };
 
-  const startFreshRun = (randomizeFromPrevious: boolean) => {
-    if (randomizeFromPrevious && state.history.length > 0 && !state.isSharedView) {
-      state.lastRunIds = new Set(state.history.map((r) => r.itemId));
-      state.runSeed = Math.floor(Math.random() * 2147483647) || 1;
-    } else {
-      state.lastRunIds = new Set();
-      state.runSeed = null;
-    }
+  const startFreshRun = () => {
     state.history = [];
     state.isSharedView = false;
 
@@ -156,13 +145,9 @@ function bootstrap(): void {
 
   const renderApp = () => {
     const beliefs = replayHistory(state.history, ITEM_BY_ID);
-    const selectionOpts =
-      state.runSeed !== null
-        ? { avoidIds: state.lastRunIds, seed: state.runSeed }
-        : undefined;
     const decision = state.isSharedView
       ? null
-      : selectNextQuestion(ALL_ITEMS, beliefs, state.history, selectionOpts);
+      : selectNextQuestion(ALL_ITEMS, beliefs, state.history);
 
     if (!decision || decision.done || !decision.nextItem) {
       state.currentItem = null;
@@ -172,14 +157,11 @@ function bootstrap(): void {
         ? 'Shared results · ACT Math Gap Finder'
         : gapCount === 0
           ? 'No clear gaps · ACT Math Gap Finder'
-          : `Your top ${gapCount} · ACT Math Gap Finder`;
+          : 'What to review first · ACT Math Gap Finder';
       renderReportView(mainEl, {
-        history: state.history,
         ranked,
-        itemById: ITEM_BY_ID,
         isSharedView: state.isSharedView,
-        onRetake: () => startFreshRun(true),
-        onStartOwn: () => startFreshRun(false),
+        onStartOwn: state.isSharedView ? startFreshRun : undefined,
         onCopyShareLink: handleCopyShareLink,
       });
       return;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_ITEMS, ITEM_BY_ID } from '../src/bank';
+import { ALL_ITEMS } from '../src/bank';
 import type { AnsweredRecord } from '../src/bank/types';
 import {
   createAnswerRecord,
@@ -12,7 +12,7 @@ import { renderQuizView } from '../src/ui/quizView';
 import { renderReportView } from '../src/ui/reportView';
 
 describe('UI smoke (jsdom)', () => {
-  it('renders a quiz card and a full report without throwing', () => {
+  it('renders a quiz card and a minimalist report without throwing', async () => {
     const el = document.createElement('div');
     let beliefs = createInitialBeliefs();
     const history: AnsweredRecord[] = [];
@@ -70,20 +70,33 @@ describe('UI smoke (jsdom)', () => {
       history.push(createAnswerRecord(d.nextItem, d.stage, kind, idx));
     }
 
+    let copied = 0;
     renderReportView(el, {
-      history,
       ranked: rankClustersByROI(beliefs),
-      itemById: ITEM_BY_ID,
       isSharedView: false,
-      onRetake: () => {},
-      onCopyShareLink: async () => true,
+      onCopyShareLink: async () => {
+        copied += 1;
+        return true;
+      },
     });
-    const cards = el.querySelectorAll('.focus-card');
-    expect(cards.length).toBeGreaterThan(0);
-    expect(cards.length).toBeLessThanOrEqual(4);
-    expect(el.querySelectorAll('.cluster-chip-btn')).toHaveLength(30);
-    expect(el.querySelectorAll('.walkthrough-item')).toHaveLength(history.length);
+    const items = el.querySelectorAll('.gap-item');
+    expect(items.length).toBeGreaterThan(0);
+    expect(items.length).toBeLessThanOrEqual(4);
+    items.forEach((item) => {
+      expect(item.querySelector('.gap-title')?.textContent?.trim()).toBeTruthy();
+      expect(item.querySelector('.gap-summary')?.textContent?.trim()).toBeTruthy();
+    });
+    expect(el.querySelector('#copy-share-link-btn')).not.toBeNull();
+    expect(el.querySelectorAll('.cluster-chip-btn')).toHaveLength(0);
+    expect(el.querySelectorAll('.walkthrough-item')).toHaveLength(0);
+    expect(el.querySelector('#print-report-btn')).toBeNull();
+    expect(el.querySelector('#retake-fresh-btn')).toBeNull();
     expect(el.textContent).not.toMatch(/undefined|NaN/);
+
+    el.querySelector<HTMLButtonElement>('#copy-share-link-btn')!.click();
+    await new Promise((r) => setTimeout(r, 30));
+    expect(copied).toBe(1);
+    expect(el.querySelector('#share-toast')?.textContent).toBe('Copied');
   });
 
   it('renders an honest zero-gap report when every question is answered correctly', () => {
@@ -99,16 +112,36 @@ describe('UI smoke (jsdom)', () => {
     }
 
     renderReportView(el, {
-      history,
       ranked: rankClustersByROI(beliefs),
-      itemById: ITEM_BY_ID,
       isSharedView: false,
-      onRetake: () => {},
       onCopyShareLink: async () => true,
     });
 
-    expect(el.querySelectorAll('.focus-card')).toHaveLength(0);
-    expect(el.querySelector('.focus-empty-card')).not.toBeNull();
-    expect(el.querySelector('#main-heading')?.textContent).toBe('No clear gaps showed up!');
+    expect(el.querySelectorAll('.gap-item')).toHaveLength(0);
+    expect(el.querySelector('#main-heading')?.textContent).toBe('No clear gaps found');
+    expect(el.querySelector('#copy-share-link-btn')).not.toBeNull();
+  });
+
+  it('renders a shared report header and Take it yourself action when shared', () => {
+    const el = document.createElement('div');
+    const beliefs = createInitialBeliefs();
+    const item = ALL_ITEMS[0];
+    const nextBeliefs = updateBeliefsForResponse(beliefs, item, 'unlearned', null);
+    let startedOwn = 0;
+
+    renderReportView(el, {
+      ranked: rankClustersByROI(nextBeliefs),
+      isSharedView: true,
+      onStartOwn: () => {
+        startedOwn += 1;
+      },
+      onCopyShareLink: async () => true,
+    });
+
+    expect(el.textContent).toContain('Shared results');
+    const ownBtn = el.querySelector<HTMLButtonElement>('#start-own-quiz-btn');
+    expect(ownBtn).not.toBeNull();
+    ownBtn!.click();
+    expect(startedOwn).toBe(1);
   });
 });
