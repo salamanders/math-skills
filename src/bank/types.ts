@@ -24,6 +24,7 @@ export interface SkillCluster {
   /** Upstream prerequisite cluster IDs in the DAG */
   prereqs: string[];
   summary: string;
+  exampleQuestion: string;
   checklist: string[];
 }
 

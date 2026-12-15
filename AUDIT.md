@@ -76,7 +76,7 @@ Estimates assume a typical 16-year-old reading math at ~120–150 words per minu
 - Progress bar: `"Results clarity: 8%"` → **`"Percent Complete: 0%"`** (monotonic with answered questions; internal clarity score kept only for early stopping).
 - Timing & ground rules: updated to **`"~10–15 min · no grades, no timer, no calculator"`** with a Question 1 scratch-paper / no-calculator tip strip, and de-jargoned `fnd_ies.json` word problems into everyday teen scenarios.
 - Stages & escape hints: plain-English labels (**"Quick mix / Zooming in / Real ACT-style"**, **"Don't remember how to start? Skip guessing — tap one of these"**).
-- Minimalist final report: stripped the 30-skill map, answer walkthroughs, per-card badges/checklists/evidence boxes, and Print/Retake buttons down to **What to review first** (1–4 numbered topics + one short plain-English sentence each, plus **Copy link**).
+- Minimalist final report: stripped the 30-skill map, answer walkthroughs, per-card badges/checklists/evidence boxes, and Print/Retake buttons down to **What to review first** (1–4 numbered topics + one short plain-English sentence + one isolated single-skill example question each, plus **Copy link**).
 
 ---
 

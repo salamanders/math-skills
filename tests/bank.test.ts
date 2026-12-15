@@ -50,6 +50,7 @@ describe('Question bank rendering integrity', () => {
     for (const c of CLUSTERS) {
       errors.push(...katexErrors(`${c.id}.title`, c.title));
       errors.push(...katexErrors(`${c.id}.summary`, c.summary));
+      errors.push(...katexErrors(`${c.id}.exampleQuestion`, c.exampleQuestion));
       c.checklist.forEach((b, i) => errors.push(...katexErrors(`${c.id}.check${i}`, b)));
     }
     expect(errors).toEqual([]);
@@ -78,6 +79,7 @@ describe('Question bank rendering integrity', () => {
     for (const c of CLUSTERS) {
       check(`${c.id}.title`, c.title);
       check(`${c.id}.summary`, c.summary);
+      check(`${c.id}.exampleQuestion`, c.exampleQuestion);
       c.checklist.forEach((b, i) => check(`${c.id}.check${i}`, b));
     }
     for (const it of ALL_ITEMS) {

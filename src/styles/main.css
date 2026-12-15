@@ -830,6 +830,24 @@
     overflow-wrap: break-word;
   }
 
+  .gap-example {
+    margin-block-start: 0.35rem;
+    padding-inline-start: 0.7rem;
+    border-inline-start: 2px solid var(--border-hairline);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--ink-primary);
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .gap-example-label {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-inline-end: 0.3rem;
+  }
+
   .report-actions {
     display: flex;
     align-items: center;

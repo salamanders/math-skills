@@ -32,6 +32,7 @@ export function renderReportView(container: HTMLElement, props: ReportViewProps)
                 <div class="gap-copy">
                   <h2 class="gap-title">${renderMathText(entry.cluster.title)}</h2>
                   <p class="gap-summary">${renderMathText(entry.cluster.summary)}</p>
+                  <p class="gap-example"><span class="gap-example-label">Example:</span> ${renderMathText(entry.cluster.exampleQuestion)}</p>
                 </div>
               </li>`,
             )

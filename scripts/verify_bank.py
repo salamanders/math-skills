@@ -199,6 +199,8 @@ def main() -> int:
         if c["domain"] not in domains:
             errors.append(f"Cluster {cid} references unknown domain {c['domain']}")
         total_weight += float(c["actWeight"])
+        if not str(c.get("exampleQuestion", "")).strip():
+            errors.append(f"Cluster {cid} is missing exampleQuestion")
         if len(c.get("checklist", [])) < 3:
             errors.append(f"Cluster {cid} needs at least 3 checklist bullets")
 

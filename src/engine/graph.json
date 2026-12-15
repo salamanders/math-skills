@@ -53,6 +53,7 @@
       "tier": 1,
       "prereqs": [],
       "summary": "Adding and subtracting with common denominators, dividing by a fraction, and clearing fractions out of equations.",
+      "exampleQuestion": "What is $\\frac{2}{3} + \\frac{1}{4}$?",
       "checklist": [
         "Adding or subtracting fractions requires a common denominator—never add denominators straight across ($\\frac{1}{3} + \\frac{1}{4} = \\frac{7}{12}$, not $\\frac{2}{7}$)",
         "Dividing by a fraction multiplies by its reciprocal: $6 \\div \\frac{2}{3} = 6 \\times \\frac{3}{2} = 9$",
@@ -68,6 +69,7 @@
       "tier": 1,
       "prereqs": [],
       "summary": "Keeping decimal places straight when multiplying or squaring, and switching cleanly between decimals and percents.",
+      "exampleQuestion": "What is $0.3 \\times 0.4$?",
       "checklist": [
         "Counting total decimal places when multiplying or squaring decimals: $0.3 \\times 0.4 = 0.12$ and $(0.3)^2 = 0.09$ (not $0.9$)",
         "Shifting two places accurately for percents: $5\\% = 0.05$ (not $0.5$) and $0.4\\% = 0.004$",
@@ -83,6 +85,7 @@
       "tier": 1,
       "prereqs": [],
       "summary": "Knowing when to multiply instead of add to scale things up, plus spotting factor pairs, GCF, and LCM quickly.",
+      "exampleQuestion": "What is the greatest common factor of $24$ and $36$?",
       "checklist": [
         "Scaling recipes, diagrams, or rates multiplies by a ratio ($4 \\to 6$ scales by $\\times 1.5$), never adds a constant difference ($+2$)",
         "Fluent factor-pair recall (e.g., factors of $24$, $36$, $72$) which directly powers quadratic factoring and simplifying radicals",
@@ -98,6 +101,7 @@
       "tier": 1,
       "prereqs": [],
       "summary": "Keeping perimeter separate from area, converting minutes to hours, and squaring unit conversions for area.",
+      "exampleQuestion": "A rectangle is $3\\text{ ft}$ by $5\\text{ ft}$. What are its perimeter and area?",
       "checklist": [
         "Perimeter adds outer 1D boundary edges (units: $\\text{m}$), whereas area multiplies perpendicular dimensions (units: $\\text{m}^2$)",
         "Converting minutes to hours divides by $60$: $15\\text{ min} = \\frac{15}{60} = 0.25\\text{ hr}$ (never $0.15\\text{ hr}$!)",
@@ -113,6 +117,7 @@
       "tier": 1,
       "prereqs": ["FND1", "FND2"],
       "summary": "Handling double negatives, parentheses around negative numbers, and PEMDAS without sign slips.",
+      "exampleQuestion": "What is $8 - 2(3 - 5)$?",
       "checklist": [
         "Subtracting a negative adds ($4 - (-5) = 9$), and multiplying/dividing two negatives yields a positive",
         "Exponents bind tighter than a leading minus sign: $(-3)^2 = 9$, whereas $-3^2 = -(3^2) = -9$",
@@ -128,6 +133,7 @@
       "tier": 2,
       "prereqs": ["FND1", "FND2", "FND3"],
       "summary": "Solving unit-rate problems, turning ratios into fractions of a whole, and chaining back-to-back percent changes.",
+      "exampleQuestion": "A \\$50 jacket goes up $20\\%$, then drops $20\\%$. What is the final price?",
       "checklist": [
         "Successive percent changes multiply multipliers: $+20\\%$ then $-20\\%$ is $1.20 \\times 0.80 = 0.96$ ($4\\%$ net loss, not $0\\%$!)",
         "Part-to-part ratio $3:5$ means $8$ total parts, so the shares are $\\frac{3}{8}$ and $\\frac{5}{8}$ of the whole (not $\\frac{3}{5}$)",
@@ -143,6 +149,7 @@
       "tier": 2,
       "prereqs": ["IES1", "FND2"],
       "summary": "Combining powers with exponent rules, handling negative and fractional exponents, and working in scientific notation.",
+      "exampleQuestion": "Simplify $2^3 \\cdot 2^{-5}$.",
       "checklist": [
         "Multiplying same-base powers adds exponents ($x^a \\cdot x^b = x^{a+b}$); raising a power to a power multiplies ($(x^a)^b = x^{ab}$)",
         "Negative exponents flip to reciprocals ($2^{-3} = \\frac{1}{8}$)—they never make a positive number negative",
@@ -158,6 +165,7 @@
       "tier": 2,
       "prereqs": ["NQ1", "FND3"],
       "summary": "Simplifying roots by pulling out perfect squares, combining like radicals, and clearing roots from denominators.",
+      "exampleQuestion": "Simplify $\\sqrt{72}$.",
       "checklist": [
         "Factoring out perfect squares ($\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}$) and only adding/subtracting radicals with identical radicands",
         "Never splitting roots across addition or subtraction: $\\sqrt{9 + 16} = \\sqrt{25} = 5 \\neq 3 + 4$",
@@ -173,6 +181,7 @@
       "tier": 4,
       "prereqs": ["NQ2", "ALG1"],
       "summary": "Multiplying matrices, adding 2D vectors, and simplifying powers of $i$ using $i^2 = -1$.",
+      "exampleQuestion": "Multiply $\\begin{bmatrix} 1 & 2 \\\\ 0 & 3 \\end{bmatrix} \\begin{bmatrix} 4 \\\\ 5 \\end{bmatrix}$.",
       "checklist": [
         "Simplifying powers of $i$ via $i^2 = -1$, $i^4 = 1$, and multiplying by conjugate $(a - bi)$ to clear $i$ from denominators",
         "Matrix product $A_{m \\times n} B_{n \\times p}$ is defined only when inner sizes match ($n = n$) and produces an $m \\times p$ matrix",
@@ -188,6 +197,7 @@
       "tier": 2,
       "prereqs": ["IES1", "FND1"],
       "summary": "Solving multi-step equations for $x$, isolating a variable in a formula, and setting up word problems.",
+      "exampleQuestion": "Solve for $x$: $3x - 5 = 16$.",
       "checklist": [
         "Distributing minus signs across every term inside parentheses: $10 - 3(2x - 4) = 10 - 6x + 12$",
         "Translating 'fixed fee $b$ plus rate $m$ per unit' into $C = mx + b$ and reversing 'A is $5$ less than B' as $A = B - 5$",
@@ -203,6 +213,7 @@
       "tier": 2,
       "prereqs": ["ALG1"],
       "summary": "Flipping the inequality sign when dividing by a negative, and splitting absolute-value equations into two cases.",
+      "exampleQuestion": "Solve for $x$: $-2x + 4 > 10$.",
       "checklist": [
         "Flipping $<$ to $>$ (and $\\le$ to $\\ge$) every time you multiply or divide both sides by a negative value",
         "Splitting $|ax + b| = c$ ($c > 0$) into two equations ($ax + b = c$ and $ax + b = -c$); $|\\text{expr}| = -3$ has zero solutions",
@@ -218,6 +229,7 @@
       "tier": 2,
       "prereqs": ["ALG1", "FNC1"],
       "summary": "Solving two equations with two unknowns by elimination or substitution, and spotting parallel lines with no solution.",
+      "exampleQuestion": "Solve for $x$ and $y$: $x + y = 10$ and $x - y = 4$.",
       "checklist": [
         "Adding or subtracting equations directly when ACT asks for a combined target like $x + y$ or $2x - y$",
         "Writing two distinct totals for word problems: one equation for item count ($x + y = N$) and one for total value ($p_1 x + p_2 y = V$)",
@@ -233,6 +245,7 @@
       "tier": 2,
       "prereqs": ["ALG1", "FND3"],
       "summary": "Expanding expressions like $(x + a)^2$, factoring quadratics, and solving equations set equal to zero.",
+      "exampleQuestion": "Factor $x^2 + 5x + 6$.",
       "checklist": [
         "Expanding $(x + a)^2 = x^2 + 2ax + a^2$—never forget the middle $2ax$ cross-term!",
         "Recognizing difference of squares $a^2 - b^2 = (a - b)(a + b)$ in disguised forms like $4x^2 - 25$",
@@ -248,6 +261,7 @@
       "tier": 3,
       "prereqs": ["ALG4", "NQ2"],
       "summary": "Using the quadratic formula, checking how many real solutions exist, and finding a parabola's vertex.",
+      "exampleQuestion": "Solve $x^2 - 4x + 1 = 0$ using the quadratic formula.",
       "checklist": [
         "Vertex form $y = a(x - h)^2 + k$ puts the max/min at $(h, k)$; standard form puts vertex $x$-coordinate at $x = -\\frac{b}{2a}$",
         "Discriminant $b^2 - 4ac$ tells real root count: positive $\\to 2$, zero $\\to 1$ (tangent to $x$-axis), negative $\\to 0$",
@@ -263,6 +277,7 @@
       "tier": 3,
       "prereqs": ["ALG4", "FND1"],
       "summary": "Factoring algebraic fractions before canceling, finding values that make a denominator zero, and checking for extraneous answers.",
+      "exampleQuestion": "Simplify $\\frac{x^2 - 9}{x - 3}$ (for $x \\neq 3$).",
       "checklist": [
         "Factor completely before canceling—never cancel individual added terms like $x$ out of $\\frac{x + 6}{x}$!",
         "Excluded domain / undefined values occur wherever the original denominator equals $0$",
@@ -278,6 +293,7 @@
       "tier": 2,
       "prereqs": ["ALG1", "FND1"],
       "summary": "Finding slope and midpoint from two points, using $y = mx + b$, and writing parallel or perpendicular lines.",
+      "exampleQuestion": "Find the slope of the line through $(1, 2)$ and $(5, 10)$.",
       "checklist": [
         "Slope $m = \\frac{y_2 - y_1}{x_2 - x_1}$ ($\\Delta y$ on top, $\\Delta x$ on bottom!) and isolating $y$ in $Ax + By = C$ before reading slope",
         "Parallel lines keep the exact same slope ($m$); perpendicular lines flip and negate the slope ($-1/m$)",
@@ -293,6 +309,7 @@
       "tier": 2,
       "prereqs": ["ALG1", "IES1"],
       "summary": "Plugging numbers into function notation $f(x)$ and working inside-out on nested functions like $f(g(x))$.",
+      "exampleQuestion": "If $f(x) = 2x + 3$, what is $f(4)$?",
       "checklist": [
         "$f(x)$ means 'output of $f$ at input $x$' (never multiplication $f \\times x$!), wrapping negative inputs in parentheses",
         "Compositions work strictly inside-out: for $f(g(2))$, find $k = g(2)$ first, then evaluate $f(k)$",
@@ -308,6 +325,7 @@
       "tier": 3,
       "prereqs": ["FNC1", "FNC2"],
       "summary": "Finding allowed $x$-values, reading range off a graph, and picking the right rule in a piecewise function.",
+      "exampleQuestion": "What values of $x$ are in the domain of $f(x) = \\frac{1}{x - 5}$?",
       "checklist": [
         "Real-valued domain requires every denominator $\\neq 0$ and every expression inside an even root $\\ge 0$",
         "Domain scans horizontal $x$-extent (left to right); range scans vertical $y$-extent (lowest to highest)",
@@ -323,6 +341,7 @@
       "tier": 3,
       "prereqs": ["FNC2", "ALG5"],
       "summary": "Seeing how changes inside or outside $f(x)$ shift, flip, or stretch a graph.",
+      "exampleQuestion": "How does the graph of $y = f(x - 4) + 2$ shift compared to $y = f(x)$?",
       "checklist": [
         "Horizontal shifts inside $f(\\,)$ act opposite the sign: $f(x - 4)$ shifts right $4$; $f(x + 4)$ shifts left $4$",
         "Vertical changes outside $f(\\,)$ act directly: $f(x) - 3$ shifts down $3$; $-f(x)$ flips vertically over the $x$-axis",
@@ -338,6 +357,7 @@
       "tier": 3,
       "prereqs": ["NQ1", "FNC2"],
       "summary": "Setting up percent growth and decay models, plus finding terms in arithmetic and geometric sequences.",
+      "exampleQuestion": "A population of $100$ doubles every hour. What is it after $4$ hours?",
       "checklist": [
         "Arithmetic sequence (+constant $d$): $a_n = a_1 + (n - 1)d$; geometric ($\\times$ ratio $r$): $a_n = a_1 \\cdot r^{n-1}$",
         "Exponential growth by $r\\%$ per period multiplies by $(1 + r)^t$; decay by $r\\%$ multiplies by $(1 - r)^t$",
@@ -353,6 +373,7 @@
       "tier": 4,
       "prereqs": ["FNC5"],
       "summary": "Rewriting logs as exponents and combining or expanding logs with the product, quotient, and power rules.",
+      "exampleQuestion": "What is $\\log_2(32)$?",
       "checklist": [
         "Read $\\log_b(N)$ as 'what exponent on base $b$ produces $N$?' (e.g., $\\log_2(32) = 5$ because $2^5 = 32$)",
         "Sum of logs multiplies insides ($\\log_b x + \\log_b y = \\log_b(xy)$); difference divides ($\\log_b x - \\log_b y = \\log_b(x/y)$)",
@@ -368,6 +389,7 @@
       "tier": 2,
       "prereqs": ["ALG1", "FND4"],
       "summary": "Finding missing angles on parallel lines, using triangle rules, and finding interior angles of polygons.",
+      "exampleQuestion": "Two angles of a triangle are $40^\\circ$ and $65^\\circ$. What is the third angle?",
       "checklist": [
         "Parallel lines + transversal produce only two angle measures: acute = acute, obtuse = obtuse, and acute + obtuse $= 180^\\circ$",
         "Isosceles triangles have equal base angles opposite equal sides; exterior angle equals sum of the two remote interior angles",
@@ -383,6 +405,7 @@
       "tier": 2,
       "prereqs": ["GEO1", "FND4", "FND3"],
       "summary": "Finding areas of triangles, trapezoids, and shaded regions, and scaling area when shapes are similar.",
+      "exampleQuestion": "A triangle has base $8$ and height $5$. What is its area?",
       "checklist": [
         "Must-know unprovided ACT formulas: triangle $A = \\frac{1}{2}bh$, trapezoid $A = \\frac{b_1 + b_2}{2}h$",
         "Shaded composite area = outer bounding shape area minus unshaded inner pieces",
@@ -398,6 +421,7 @@
       "tier": 2,
       "prereqs": ["GEO1", "NQ2"],
       "summary": "Finding missing sides with $a^2 + b^2 = c^2$, coordinate distance, and $30\\text{-}60\\text{-}90$ / $45\\text{-}45\\text{-}90$ triangle ratios.",
+      "exampleQuestion": "A right triangle has legs $6$ and $8$. How long is the hypotenuse?",
       "checklist": [
         "Hypotenuse $c$ is always alone on the right side of $a^2 + b^2 = c^2$ (subtract $c^2 - a^2$ when solving for a leg!)",
         "Spot triples fast: $(3,4,5)$, $(5,12,13)$, $(8,15,17)$ and their multiples like $(6,8,10)$ or $(9,12,15)$",
@@ -413,6 +437,7 @@
       "tier": 3,
       "prereqs": ["GEO2", "FNC1", "FND1"],
       "summary": "Using circumference and area formulas for arcs and sectors, and reading center and radius from a circle equation.",
+      "exampleQuestion": "A circle has radius $5$. What are its circumference and area?",
       "checklist": [
         "Keep circumference $C = 2\\pi r$ (1D length) separate from area $A = \\pi r^2$ (2D), then multiply by $\\frac{\\theta}{360^\\circ}$ for arcs/sectors",
         "In $(x - h)^2 + (y - k)^2 = r^2$, flip signs to read center $(h, k)$ and take the square root of the right side for radius $r$",
@@ -428,6 +453,7 @@
       "tier": 3,
       "prereqs": ["GEO2", "FND4"],
       "summary": "Finding volume and surface area of boxes and cylinders, and seeing how scaling affects 3D size.",
+      "exampleQuestion": "A rectangular box is $2\\text{ cm} \\times 3\\text{ cm} \\times 4\\text{ cm}$. What is its volume?",
       "checklist": [
         "Right prism & cylinder volume $= (\\text{Base Area}) \\times \\text{height}$: box $lwh$, cylinder $\\pi r^2 h$",
         "Closed rectangular box surface area sums 3 pairs of faces: $2(lw + lh + wh)$",
@@ -443,6 +469,7 @@
       "tier": 3,
       "prereqs": ["GEO3", "IES2"],
       "summary": "Setting up sine, cosine, and tangent ratios from a right triangle to solve for a missing side.",
+      "exampleQuestion": "In a right triangle, the side opposite angle $\\theta$ is $3$ and the hypotenuse is $5$. What is $\\sin(\\theta)$?",
       "checklist": [
         "SOH-CAH-TOA: $\\sin\\theta = \\frac{\\text{Opp}}{\\text{Hyp}}$, $\\cos\\theta = \\frac{\\text{Adj}}{\\text{Hyp}}$, $\\tan\\theta = \\frac{\\text{Opp}}{\\text{Adj}}$ (re-label Opp/Adj if the target corner changes!)",
         "When given one ratio like $\\cos\\theta = \\frac{4}{5}$, sketch a right triangle and use Pythagoras to get the third side ($3$)",
@@ -458,6 +485,7 @@
       "tier": 4,
       "prereqs": ["GEO6", "FNC4"],
       "summary": "Converting between degrees and radians, reading amplitude and period of sine/cosine graphs, and using basic trig identities.",
+      "exampleQuestion": "Convert $\\frac{\\pi}{3}$ radians to degrees.",
       "checklist": [
         "Convert radians $\\leftrightarrow$ degrees using $\\pi\\text{ rad} = 180^\\circ$ (e.g., $\\frac{5\\pi}{6} = 150^\\circ$)",
         "For $y = A\\sin(Bx) + D$ or $A\\cos(Bx) + D$: amplitude $= |A|$, period $= \\frac{2\\pi}{|B|}$, vertical midline $= D$",
@@ -473,6 +501,7 @@
       "tier": 2,
       "prereqs": ["IES2", "ALG1", "FND2"],
       "summary": "Using total sums for missing-score and weighted averages, finding medians, and comparing spread.",
+      "exampleQuestion": "Find the mean and median of $4, 7, 7, 10, 12$.",
       "checklist": [
         "Convert averages to totals immediately: $\\text{Sum} = \\text{Mean} \\times \\text{Count}$",
         "Weighted average weights each group by its size $\\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}$—never average two group means equally when $n_1 \\neq n_2$",
@@ -488,6 +517,7 @@
       "tier": 2,
       "prereqs": ["IES2", "FND1"],
       "summary": "Reading conditional probability from tables, avoiding double-counting in 'or' problems, and counting combinations.",
+      "exampleQuestion": "A bag has $3$ red and $5$ blue marbles. If you pick one at random, what is the probability it is red?",
       "checklist": [
         "'Given that...' restricts your denominator strictly to that condition's row or column subtotal, not the grand table total",
         "$P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$ (don't double-count the overlap!)",

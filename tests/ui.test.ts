@@ -85,6 +85,7 @@ describe('UI smoke (jsdom)', () => {
     items.forEach((item) => {
       expect(item.querySelector('.gap-title')?.textContent?.trim()).toBeTruthy();
       expect(item.querySelector('.gap-summary')?.textContent?.trim()).toBeTruthy();
+      expect(item.querySelector('.gap-example')?.textContent?.trim()).toContain('Example:');
     });
     expect(el.querySelector('#copy-share-link-btn')).not.toBeNull();
     expect(el.querySelectorAll('.cluster-chip-btn')).toHaveLength(0);
